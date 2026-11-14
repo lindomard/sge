@@ -21,7 +21,7 @@ object Frm_Venda_PayGo: TFrm_Venda_PayGo
     Top = 0
     Width = 1263
     Height = 620
-    ActivePage = tsVendas
+    ActivePage = tsConfiigPos
     Align = alClient
     TabOrder = 0
     object tsVendas: TTabSheet
@@ -850,7 +850,7 @@ object Frm_Venda_PayGo: TFrm_Venda_PayGo
           Left = 100
           Top = 59
           Width = 60
-          Height = 21
+          Height = 24
           Ctl3D = False
           MaxValue = 10
           MinValue = 1

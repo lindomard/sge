@@ -201,6 +201,26 @@ type
     cds_aliquotasal_ibs_uf: TFloatField;
     cds_aliquotasal_ibs_mun: TFloatField;
     cds_aliquotasal_cbs: TFloatField;
+    tb_ped02s_preP2SCBS_CST: TStringField;
+    tb_ped02s_preP2SCODCLASSTRIB: TStringField;
+    tb_ped02s_preP2SCBS_ALIQ: TFloatField;
+    tb_ped02s_preP2SCBS_BC: TFloatField;
+    tb_ped02s_preP2SCBS_VALOR: TFloatField;
+    tb_ped02s_preP2SIBS_UF_ALIQ: TFloatField;
+    tb_ped02s_preP2SIBS_UF_VALOR: TFloatField;
+    tb_ped02s_preP2SIBS_MUN_ALIQ: TFloatField;
+    tb_ped02s_preP2SIBS_MUN_VALOR: TFloatField;
+    tb_ped02s_preP2SCBS_DEV_TRIB: TFloatField;
+    tb_ped02s_preP2SINDOP_IBSCBS: TStringField;
+    tb_ped02s_preP2SCST_PIS: TStringField;
+    tb_ped02s_preP2SCODNBS: TStringField;
+    tb_ped02s_preP2SPCSLL: TFloatField;
+    tb_ped02s_preP2SPISSQN: TFloatField;
+    tb_ped02s_preP2SPIR: TFloatField;
+    tb_ped02s_preP2SPCOFINS: TFloatField;
+    tb_ped02s_preP2SCODTRIB_MUN: TStringField;
+    tb_ped02s_preP2SCODTRIB_NAC: TStringField;
+    tb_ped02s_preP2SCODCNAE: TStringField;
     procedure CODCLIKeyPress(Sender: TObject; var Key: Char);
     procedure CODCLIExit(Sender: TObject);
     procedure DIAVIExit(Sender: TObject);
@@ -306,8 +326,35 @@ var
   mm, yyyy : Integer;
   dataf : TDate;
 mDadosParametros: tDadosParametros;
+ query_cademp_cnae: tQuery;
 
 begin
+query_cademp_cnae:=tQuery.create(nil);
+query_cademp_cnae.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+
+query_cademp_cnae.SQL.add('SELECT PDCODIGO_CNAE,CADEMP_CNAE.* FROM CADPRO '
+                         +' ,CADEMP_CNAE WHERE ECNAE_ID_CNAE=PDCODIGO_CNAE '
+                         +'  AND PDCODPRO='+Tb_CServ01CS_CODSER.AsString);
+try
+   query_cademp_cnae.open
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_cademp_cnae,342,'_con_serv'+e.Message ,'CADTHRED_DOCSPEND');
+   result:=false;
+   exit;
+   end;
+   end;
+if query_cademp_cnae.IsEmpty then
+   begin
+   MessageDlg('Nao Encontrado Configuração ->Sistema->Empresa->Cadastro de Cnae Para o Cnae do Servico/Produto ' +  Tb_CServ01CS_CODSER.AsString,mtWarning,[MbOk],0 );
+   exit;
+   end;
+
+
+
+
+
+
 
 Application.CreateForm(TFrm_Vendas_GravarPedido,mVenda_GP);
 cds_aliquotas.EmptyDataSet;
@@ -417,6 +464,30 @@ tb_ped02s_preP2SPDESC01.AsFloat    :=0;
 tb_ped02s_preP2SPDESC02.AsFloat    :=0;
 tb_ped02s_preP2SPDESC03.AsFloat    :=0;
 tb_ped02s_preP2SPCOMIS.AsFloat     :=0;
+
+
+
+Tb_ped02S_preP2SCBS_CST.Value          := query_cademp_cnae.fieldByName('ECNAE_CST_IBS_CBS').AsString;
+Tb_ped02S_preP2SCODCLASSTRIB.Value     := query_cademp_cnae.fieldByName('ECNAE_CADCLASSTRIB').AsString;
+Tb_ped02S_preP2SCBS_ALIQ.AsFloat       := 0;
+Tb_ped02S_preP2SCBS_BC.AsFloat         := 0;
+Tb_ped02S_preP2SCBS_VALOR.AsFloat      := 0;
+Tb_ped02S_preP2SIBS_UF_ALIQ.AsFloat    := 0;
+Tb_ped02S_preP2SIBS_UF_VALOR.AsFloat   := 0;
+Tb_ped02S_preP2SIBS_MUN_ALIQ.AsFloat   := 0;
+Tb_ped02S_preP2SIBS_MUN_VALOR.AsFloat  := 0;
+Tb_ped02S_preP2SCBS_DEV_TRIB.AsFloat   := 0;
+Tb_ped02S_preP2SINDOP_IBSCBS.Value     := query_cademp_cnae.fieldByName('ECNAE_IND_OP').AsString;
+Tb_ped02S_preP2SCST_PIS.Value          := query_cademp_cnae.fieldByName('ECNAE_CST_PIS_COFINS').AsString;
+Tb_ped02S_preP2SCODNBS.Value           := query_cademp_cnae.fieldByName('ECNAE_CODNBS').AsString;
+Tb_ped02S_preP2SPCSLL.Value            := query_cademp_cnae.fieldByName('ECNAE_PCLSS').AsFloat;
+Tb_ped02S_preP2SPISSQN.Value           := query_cademp_cnae.fieldByName('ECNAE_PISSQN').AsFloat;
+Tb_ped02S_preP2SPIR.Value              := query_cademp_cnae.fieldByName('ECNAE_PIR').AsFloat;
+Tb_ped02S_preP2SPCOFINS.Value          := query_cademp_cnae.fieldByName('ECNAE_PCOFINS').AsFloat;
+Tb_ped02S_preP2SCODTRIB_MUN.Value      := query_cademp_cnae.fieldByName('ECNAE_COD_ATIV').AsString;
+Tb_ped02S_preP2SCODTRIB_NAC.Value      := query_cademp_cnae.fieldByName('ECNAE_TRIB_NAC').AsString;
+Tb_ped02S_preP2SCODCNAE.Value          := query_cademp_cnae.fieldByName('ECNAE_TRIB_NAC').AsString;
+
 
 if (Tb_CServ01TOTAL_VALOR_CONT_DESC.AsFloat>0) then
    tb_ped02s_preP2SDESCFIN_PERC.Value:=Arredonda( ((Tb_CServ01TOTAL_VALOR_CONT_DESC.AsFloat*100) /Tb_CServ01TOTAL_VALOR_CONT.AsFloat) ,5)

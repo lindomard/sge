@@ -275,7 +275,8 @@ if ((query_nfe.FieldByName('P1CUPOM').Value>0) and
     end
 else
    begin
-   if mTipoTef<>-1 then
+//   if mTipoTef<>-1 then
+   if mTipoTef=0 then
       begin
       mValidarRecebimentosTef:=tValidarRecebimentosTef.create;
 
@@ -606,6 +607,7 @@ ParametrosNfce: tParametrosNfce;
 // nao existe nfce
 
    function fExisteFormasTef: boolean;
+
    var
       query_fpgto: tQuery;
    begin
@@ -613,17 +615,18 @@ ParametrosNfce: tParametrosNfce;
    result:=false;
    query_fpgto:=TQuery.create(nil);
    query_fpgto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+{
    if mTipoTef=1 then
       begin
       query_fpgto.SQL.ADD('SELECT sum(case when PFPVINCULO IN ('+inttostr(mCartaoCreditoPos)+','+inttostr(mCartaoDebitoPos)+','+inttostr(mPixPos)+') THEN PFPVALOR ELSE 0 END) as total ');
 
       end
    else
+   }
       begin
       query_fpgto.SQL.ADD('SELECT sum(case when PFPVINCULO IN ('+inttostr(mCartaoCreditoTef)+','+inttostr(mCartaoDebitoTef)+','+inttostr(mPixTef)+') THEN PFPVALOR ELSE 0 END) as total ');
       end;
    query_fpgto.SQL.ADD('  FROM CADPFP  WHERE PFPID_PED01_NEW ='+intToStr(pDadosPedidoBuscar.pIdNew));
-
    try
       query_fpgto.open;
       result:=query_fpgto.fields[0].asfloat>0;

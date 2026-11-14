@@ -1,3 +1,4 @@
+
 // {"type":"VORecebeXMLNFE.TVORecebeXMLNFE","id":1,"fields":{"Servico":99,"CnpjEmitente":"28.194.914/0002-30","Xml_Entrada":"","OutrasInformacoes":"","nfsEmLote":[{"xmlEntrada":"xml01"},{"xmlEntrada":"xml02"}],"nfeEmLote":[{"xmlEntrada":"xml01"},{"xmlEntrada":"xml02"}]}}
 
 
@@ -6,8 +7,11 @@ unit func_emitir_notas;
 interface
 
 uses Forms, SysUtils, Dialogs, Mask, DB, DBTables, Messages, Windows ,Classes,
-     Graphics, Controls, StdCtrls, ExtCtrls, checklst, func,  S_DM1,dateutils,
-     lerarq, xmldom, XMLIntf, msxmldom, XMLDoc,RlPrinters,printers, DBClient, s_nfce,ShellAPI;
+     Graphics, Controls, StdCtrls, ExtCtrls, checklst, func,  S_DM1,dateutils,Variants, ActiveX,
+
+     lerarq, xmldom, XMLIntf,ComObj, msxmldom, XMLDoc,RlPrinters,printers, DBClient, s_nfce,ShellAPI
+
+  , DelphiZXingQRCode;
 
 
 type
@@ -53,9 +57,10 @@ function fImprimirNotadeServicoV03(ParametrosNfce: tParametrosNfce): tRetornoNfc
 
 
 function fGerarXmlNotadeServico(ParametrosNfce: tParametrosNfce): tRetornoNfce;
+function fPegarChaveDeAcesso(pNFSe: String): string;
 
 
-function fSoGerarXmlNFCE(ParametrosNfce: tParametrosNfce): tRetornoNfce;
+//function fSoGerarXmlNFCE(ParametrosNfce: tParametrosNfce): tRetornoNfce;
 
 
 function fPedidoEstaBloqueado(ParametrosNfce: tParametrosNfce): tRetornoNfce;
@@ -74,7 +79,7 @@ implementation
 
 uses S_Ocorrencias, S_DM4, Func2, func_excecoes, s_Nfe_Aguarde,
   S_Sintegra_Advert, S_NFE_Impressao, S_Pedido_Fortes, S_EBol, SR_Dup,
-  S_DM2, s_NFCE_Duplicada, s_nfse;
+  S_DM2, s_NFCE_Duplicada, s_nfse, s_DanfeNFSe;
 
 
 
@@ -313,32 +318,51 @@ end;
 
 
 function fImprimirNotadeServicoV03(ParametrosNfce: tParametrosNfce): tRetornoNfce;
-
-
 var
-  mResposta: TResposta;
-  mNfse: tNfse;
-  mExecutar: String;
+mNomeXml: String;
+query_ns: tQuery;
+
+mNfse: tNfse;
+
+
 
 begin
+query_ns:=tQuery.create(nil);
+query_ns.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+query_ns.SQL.add('select NSNFSERV_DATHORREC,NSNFSERV_CH_ACESSO,NSNFSERV_NUMNF,NSNFSERV_NUMNF_RPS,NSID_NEW,NSNFE_XML_CLIENTE,NSNFSERV_LINK_DANFE FROM CADNS WHERE NSCHAVEP=:CHAVEP AND NSLOTSEQ_CP=:LOTSEQ_CP AND NSCODEMP=:CODEMP');
+query_ns.parambyName('CHAVEP').AsInteger:= ParametrosNfce.pChave;
+query_ns.parambyName('LOTSEQ_CP').AsInteger:= ParametrosNfce.pChave_ano;
+query_ns.parambyName('CODEMP').AsInteger:= ParametrosNfce.pCodemp;
+try
+   query_ns.open;
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_ns,332,'SGE','CADNS');
+   end;
+   end;
  mNfse :=tNfse.create;
 
-mResposta :=  mNfse.fConsultarURL(ParametrosNfce.pNumNfse,inttostr(ParametrosNfce.pAmbiente));
+if (dm1.Tb_EmpEMP_OPTSIMPLES.AsInteger<>3) AND (query_ns.fieldbyname('NSNFSERV_DATHORREC').AsDateTime>StrToDate('30/10/2026'))  then
+   mNfse.fConsultarNfseSimplesApartir01112026(query_ns.fieldbyname('NSNFSERV_CH_ACESSO').asstring,inttostr(ParametrosNfce.pAmbiente),true)
+else
+   begin
+   mNfse.fConsultarNfseSimplesAntes31102026(query_ns.fieldbyname('NSNFSERV_NUMNF').asinteger,inttostr(ParametrosNfce.pAmbiente),true)
+   end;
 
-mExecutar:=trim(StringReplace(mResposta.motivoResp, 'Url da NFSe encontrado : ','', [rfReplaceAll, rfIgnoreCase]));
-fExecutarArquivo(mExecutar);
 
 {
-  ShellExecute(
-    Handle,                    // Handle da janela atual
-    'open',                    // Ação (abrir)
-    PChar(mExecutar ),   // URL ou caminho do arquivo
-    nil,                       // Parâmetros (não necessários aqui)
-    nil,                       // Diretório padrão (não necessário aqui)
-    SW_SHOWNORMAL              // Como a janela deve ser exibida
-  );
+mNomeXml := fExisteXml(true, query_ns.fieldbyName('NSID_NEW').AsInteger);
+if length(mnomeXml)>0 then
+   begin
+   Application.CreateForm(TFrm_DanfeNFSe, Frm_DanfeNFSe);
+   Frm_DanfeNFSe.CarregaXMLNFSe(mNomeXml);
+   Frm_DanfeNFSe.RLReport1.PreviewModal;
+   freeandnil(Frm_DanfeNFSe);
+   end;
+}
+query_ns.close;
+freeandnil(query_ns);
 
- }
 end;
 
 
@@ -696,7 +720,8 @@ While not Query_Nfe.Eof do
       end
    else if fGerarXmlNotadeServico(ParametrosNfce).pOk=true then
       begin
-      fImprimirNotadeServico(ParametrosNfce);
+      fImprimirNotadeServicoV03(ParametrosNfce);
+//      fImprimirNotadeServico(ParametrosNfce);
       end;
 
   fTestarDocumentosOnline_dup(ParametrosNfce.pChave,ParametrosNfce.pChave_ano,ParametrosNfce.pcodemp,1);
@@ -727,6 +752,7 @@ else
    result.pok:=false;
 end;
 
+{
 function fSoGerarXmlNFCE(ParametrosNfce: tParametrosNfce): tRetornoNfce;
 var
 
@@ -847,6 +873,96 @@ const
 
     end;
 
+        function fAbrirPedido: boolean;
+    begin
+
+    query_serv.Close;
+    query_serv.SQL.Clear;
+    query_serv.SQL.Add(' Select P2SQTD,P2SITEM '
+                      +' , round(   (  (P2SBCISSQN-P2SVDESCF)*P2SALIQ/100),2) as P2SVISSQN '
+                      +' ,P2SALIQ  as ALIQ_ISSQN '
+                        +' ,P2SBCISSQN-P2SVDESCF AS  P2SBCISSQN'
+                        +' ,P2STOTDES'
+                        +' ,P2SISENTAS'
+                        +' ,P2SCODPRO '
+                        +' ,(P2SPRECO-P2SVDESCF) AS P2SPRECO '
+                        +' ,p2SSIT,P2SDESC1,P2SDESC2'
+                        +' ,P2SCFO AS P2SCFO,P2SLISTA,P2SALIQ,PDNOME,PDUND,PDCODBAR'
+                        +' ,PDMARCA,PDREFER'
+                        +' ,PDCODIGO_CNAE '
+                        +' ,PDCODLC_116_03'
+                        +' ,P2SCODNBS '
+                        +' ,(P2SBCINSS-P2SVDESCF) AS P2SBCINSS '
+                        +' ,P2SREDINSS '
+                        +' ,P2SVINSS '
+                        +' ,P2SALIQINSS '
+                        +' ,P2SREDIRRF '
+                        +' ,P2SCST_PIS '
+                        +' ,P2SBCIRRF '
+                        +' ,P2SVIRRF '
+                        +' ,P2SALIQIRRF '
+                        +' ,(P2STOTLIQ-P2SVDESCF) AS P2STOTLIQ '
+                        +' ,P2STOTDES '
+                        +' ,(P1TOTSERLIQ-P1DESCFIN) AS P1TOTSERLIQ '
+                        +' ,CRAZAO '
+                        +' ,CISSRETIDO'
+                        +' ,CSUPERMICRO'
+                        +' ,CCNPJ '
+                        +' ,CCPF '
+                        +' ,CIE '
+                        +' ,CIM '
+                        +' ,P1DATANF_SERV '
+                        +',P1SERIE_SERV '
+                        +',P1MODELO_SERV'
+                        +' ,P1NUMNF_SERV '
+                        +', P1NFS_CHACESSO'
+                        +' ,P1TOTPIS '
+                        +',P1TPEMIS,P1CODSER '
+                        +' ,P1TOTCOFINS '
+                        +' ,P1VINSS'
+                        +' ,P1VIRRF'
+                        +' ,0 AS P1VCSLL '
+                        +' ,0 AS P1VISSQNRET '
+                        +' ,P1VISSQN '
+                        +' ,P1BCISSQN '
+                        +' ,0 AS P1TOTDES_INCOND '
+                        +' ,P1TOTDES '
+                        +' ,PDNOME '
+                        +', CLOG '
+                        +' ,CNUM '
+                        +' ,CCOMPL '
+                        +' ,CBAIRRO '
+                        +' ,LCODMUN_IBGE '
+                        +' ,LNOME '
+                        +' ,LUF '
+                        +' ,CCEP '
+                        +',CFONE01,CEMAIL'
+                        +',CASE WHEN LENGTH( P2SDESC_COMP)>2 THEN  P2SDESC_COMP ELSE PDNOME END AS DESCRICAO '
+                        +' ,PDCODIGO_CNAE,PDCODIGO_SERVICO,P1SERVICO_OBS_CORPO,P1SERVICO_OBS_INF_ADIC '
+                        +' from CADP01 '+iif(la_tabelas='','',',')+la_tabelas
+                        +'       '+la_Join
+                        +'       where '+iif(la_Empresas='','',la_Empresas+' and ')
+                        +'      '+        iif(la_instrucao='','',la_instrucao+' and ')
+                        +' P1CODEMP=0'+floatToStr(ParametrosNfce.pcodemp)
+                        +'       and P1LOTSEQ=0'+FloatTostr(ParametrosNfce.pChave_ano)
+                        +'       and P1CHAVE=0'+FloatTostr(ParametrosNfce.pChave));
+    query_serv.SQL.Add(' order by P2SITEM ');
+
+
+
+
+    //   ex_erroSql_Novo(query_serv,27064,'func2 ','CADEMP');
+    try
+       query_serv.Open;
+       result:=true;
+    except
+       query_serv.SQL.SaveToFile(mpastatemp +'sqlERR25682.TXT');
+       result:=false;
+       end;
+
+    end;
+
+
 begin
 mXml_servico:=TStringList.Create;
 
@@ -870,88 +986,14 @@ fInnerJoin4(0,'CADP02S','P2SCODEMP','P1CODEMP','P2SLOTSEQ','P1LOTSEQ','P2SCHAVE'
 
 query_serv:=TQuery.create(nil);
 query_serv.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
-
-query_serv.Close;
-query_serv.SQL.Clear;
-query_serv.SQL.Add(' Select P2SQTD,P2SITEM '
-                  +' , round(   (  (P2SBCISSQN-P2SVDESCF)*P2SALIQ/100),2) as P2SVISSQN '
-                  +' ,P2SALIQ  as ALIQ_ISSQN '
-                    +' ,P2SBCISSQN-P2SVDESCF AS  P2SBCISSQN'
-                    +' ,P2STOTDES'
-                    +' ,P2SISENTAS'
-                    +' ,P2SCODPRO '
-                    +' ,(P2SPRECO-P2SVDESCF) AS P2SPRECO '
-                    +' ,p2SSIT,P2SDESC1,P2SDESC2'
-                    +' ,P2SCFO AS P2SCFO,P2SLISTA,P2SALIQ,PDNOME,PDUND,PDCODBAR'
-                    +' ,PDMARCA,PDREFER'
-                    +' ,PDCODIGO_CNAE '
-                    +' ,PDCODLC_116_03'
-                    +' ,P2SCODNBS '
-                    +' ,(P2SBCINSS-P2SVDESCF) AS P2SBCINSS '
-                    +' ,P2SREDINSS '
-                    +' ,P2SVINSS '
-                    +' ,P2SALIQINSS '
-                    +' ,P2SREDIRRF '
-                    +' ,P2SCST_PIS '
-                    +' ,P2SBCIRRF '
-                    +' ,P2SVIRRF '
-                    +' ,P2SALIQIRRF '
-                    +' ,(P2STOTLIQ-P2SVDESCF) AS P2STOTLIQ '
-                    +' ,P2STOTDES '
-                    +' ,(P1TOTSERLIQ-P1DESCFIN) AS P1TOTSERLIQ '
-                    +' ,CRAZAO '
-                    +' ,CISSRETIDO'
-                    +' ,CSUPERMICRO'
-                    +' ,CCNPJ '
-                    +' ,CCPF '
-                    +' ,CIE '
-                    +' ,CIM '
-                    +' ,P1DATANF_SERV '
-                    +',P1SERIE_SERV '
-                    +',P1MODELO_SERV'
-                    +' ,P1NUMNF_SERV '
-                    +', P1NFS_CHACESSO'
-                    +' ,P1TOTPIS '
-                    +',P1TPEMIS,P1CODSER '
-                    +' ,P1TOTCOFINS '
-                    +' ,P1VINSS'
-                    +' ,P1VIRRF'
-                    +' ,0 AS P1VCSLL '
-                    +' ,0 AS P1VISSQNRET '
-                    +' ,P1VISSQN '
-                    +' ,P1BCISSQN '
-                    +' ,0 AS P1TOTDES_INCOND '
-                    +' ,P1TOTDES '
-                    +' ,PDNOME '
-                    +', CLOG '
-                    +' ,CNUM '
-                    +' ,CCOMPL '
-                    +' ,CBAIRRO '
-                    +' ,LCODMUN_IBGE '
-                    +' ,LNOME '
-                    +' ,LUF '
-                    +' ,CCEP '
-                    +',CFONE01,CEMAIL'
-                    +',CASE WHEN LENGTH( P2SDESC_COMP)>2 THEN  P2SDESC_COMP ELSE PDNOME END AS DESCRICAO '
-                    +' ,PDCODIGO_CNAE,PDCODIGO_SERVICO,P1SERVICO_OBS_CORPO,P1SERVICO_OBS_INF_ADIC '
-                    +' from CADP01 '+iif(la_tabelas='','',',')+la_tabelas
-                    +'       '+la_Join
-                    +'       where '+iif(la_Empresas='','',la_Empresas+' and ')
-                    +'      '+        iif(la_instrucao='','',la_instrucao+' and ')
-                    +' P1CODEMP=0'+floatToStr(ParametrosNfce.pcodemp)
-                    +'       and P1LOTSEQ=0'+FloatTostr(ParametrosNfce.pChave_ano)
-                    +'       and P1CHAVE=0'+FloatTostr(ParametrosNfce.pChave));
-query_serv.SQL.Add(' order by P2SITEM ');
-
-
-
-
-//   ex_erroSql_Novo(query_serv,27064,'func2 ','CADEMP');
-try
-   query_serv.Open;
-except
-   query_serv.SQL.SaveToFile(mpastatemp +'sqlERR25682.TXT');
+if not fAbrirPedido then
+   begin
+   query_serv.close;
+   freeandnil(query_serv);
+   exit;
    end;
+
+
 query_dados_emp:=TQuery.create(nil);
 query_dados_emp.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 query_dados_emp.SQL.Clear;
@@ -959,7 +1001,6 @@ query_dados_emp.SQL.Add('SELECT RAZAO,FANTASIA, LNOME,LUF '
                        +',LCODMUN_IBGE '
                        +',ENDERECO,NUMERO,BAIRRO,CGC '
                        +',INSCMUNIC,INSCRICAO,CEP,FONE'
-                       +',EMP_CODTRIB_MUN'
                        +',E_MAIL'
                        +',EMP_CNAE'
                        +',EMP_OPTSIMPLES'
@@ -1338,7 +1379,7 @@ Result.pOk:=true;
 end;
 
 
-
+ }
 
 function fGerarXmlNotadeServico(ParametrosNfce: tParametrosNfce): tRetornoNfce;
 var
@@ -1392,13 +1433,21 @@ const
     procedure fAtualizarCadns();
     var
     query_atuns: tQuery;
+    chaveDeAcesso: string;
+       // INICIO
+
+
+
+
     begin
 
-//    fbuscart form_nfe_aguarde.mNFEretorno.mentra_operacao:=Nfse_Autorizacao;
+
+
 
 
     query_atuns := TQuery.Create(nil);
     query_atuns.DatabaseName:='SG_ASSOC';
+    chaveDeAcesso :=fPegarChaveDeAcesso(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado);
 
 
     query_atuns.sql.add('Update cadns set NSNFSERV_NUMNF_RPS='+query_serv.fieldbyname('P1NUMNF_SERV').AsString
@@ -1408,17 +1457,24 @@ const
                        +',NSNFSERV_PROTOCOLO=:NSNFSERV_PROTOCOLO '
                        +',NSNFSERV_NUMNF=:NSNFSERV_NUMNF '
 
+                       +',NSNFSERV_CH_ACESSO=:NSNFSERV_CH_ACESSO '
+                       +',NSNFSERV_LINK_DANFE=:NSNFSERV_LINK_DANFE '
 
                        +' where NSCHAVEP='+FloattoStr(ParametrosNfce.pChave)
                        +' and NSLOTSEQ_CP='+FloattoStr(ParametrosNfce.pChave_ano)
                        +' and NSCODEMP='+FloattoStr(ParametrosNfce.pcodemp));
 
-    query_atuns.ParamByName('NSNFSERV_DATHORREC').AsDateTime:=fSairDataHoraXml('A', getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'DataEmissao','InfNfse','',''));
-    query_atuns.ParamByName('NSNFSERV_PROTOCOLO').AsString  :=getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'CodigoVerificacao','InfNfse','','');
-    query_atuns.ParamByName('NSNFSERV_NUMNF').AsInteger     :=valint(getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'Numero','InfNfse','',''));
+    query_atuns.ParamByName('NSNFSERV_DATHORREC').AsDateTime:=fSairDataHoraXml('A', getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'dhEmi','infDPS','',''));
+    query_atuns.ParamByName('NSNFSERV_PROTOCOLO').AsString  :=getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'nDFSe','infDPS','','');
+    query_atuns.ParamByName('NSNFSERV_NUMNF').AsInteger     :=valint(getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'nNFSe','infNFSe','',''));
 
 
+    query_atuns.ParamByName('NSNFSERV_CH_ACESSO').AsString  :=chaveDeAcesso;
 
+    if DM1.Tb_EmpEMP_OPTSIMPLES.AsInteger=3 then
+        query_atuns.ParamByName('NSNFSERV_LINK_DANFE').AsString  :='https://www.nfse.gov.br/consultar/' + chaveDeAcesso
+    else
+       query_atuns.ParamByName('NSNFSERV_LINK_DANFE').AsString  :='https://www.nfse.gov.br/ConsultaPublica?tpc=1&chave='+chaveDeAcesso;
     try
 
        query_atuns.ExecSQL;
@@ -1435,11 +1491,16 @@ const
     query_atuns.close;
     query_atuns.sql.clear;
     query_atuns.sql.add('Update cadp01 set P1NFS_NPROT=:P1NFS_NPROT '
+                       +',P1NFE_ENVXML = 9 '
+                       +',P1TPAMB_SERV = :P1TPAMB_SERV '
+
 
                        +' where P1CHAVE='+FloattoStr(ParametrosNfce.pChave)
                        +' and P1LOTSEQ='+FloattoStr(ParametrosNfce.pChave_ano)
                        +' and P1CODEMP='+FloattoStr(ParametrosNfce.pcodemp));
-    query_atuns.ParamByName('P1NFS_NPROT').AsString  :=getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'CodigoVerificacao','InfNfse','','');
+
+    query_atuns.ParamByName('P1NFS_NPROT').AsString  :=getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'nDFSe','InfNfse','','');
+    query_atuns.ParamByName('P1TPAMB_SERV').AsString  :=getConteudoTAG(Form_Nfe_Aguarde.MNFERetorno.msaida_xml_protocolado,'tpAmb','infDPS','','');
 
 
     try
@@ -1755,6 +1816,7 @@ const
 
     procedure fGerarModeloAmbienteNacional;
     begin
+    mXml_servico.clear;
 
     mXml_servico.Add('<?xml version="1.0" encoding="UTF-8"?>');
     mXml_servico.Add('<NotaServico>');
@@ -2054,7 +2116,10 @@ const
     mXml_servico.Add(fGeraXMLString(0,'tpOper',query_dados_emp.fieldbyname('EMP_IBS_CBS_TP_OPER').AsString));
 
 
-    mXml_servico.Add(fGeraXMLString(0,'tpEnteGov',query_dados_emp.fieldbyname('EMP_IBS_CBS_TP_ENTE_GOV').AsString));
+       if fsonumero(query_serv.fieldbyname('CCNPJ').AsString)=0 then
+           mXml_servico.Add(fGeraXMLString(0,'tpEnteGov','0'))
+       else
+           mXml_servico.Add(fGeraXMLString(0,'tpEnteGov',query_dados_emp.fieldbyname('EMP_IBS_CBS_TP_ENTE_GOV').AsString));
     mXml_servico.Add(fGeraXMLString(0,'indDest',query_dados_emp.fieldbyname('EMP_IBS_CBS_IND_DEST').AsString));
 
 //   mXml_servico.Add(fGeraXMLstring(0,'tpEnteGov','1'));
@@ -2067,7 +2132,149 @@ const
 
     end;
 
-//******************************************* modelo novo ambiente nacional termino *******************************************
+
+   function fAbrirPedidoV03: boolean;
+   begin
+   query_serv.Close;
+    query_serv.SQL.Clear;
+    query_serv.SQL.Add(' Select P2SQTD,P2SITEM '
+                      +' , round(   (  (P2SBCISSQN-P2SVDESCF)*P2SALIQ/100),2) as P2SVISSQN '
+                      +' ,P2SALIQ  as ALIQ_ISSQN '
+                        +' ,P2SBCISSQN-P2SVDESCF AS  P2SBCISSQN'
+                        +' ,P2STOTDES'
+                        +' ,P2SISENTAS'
+                        +' ,P2SCODPRO '
+                        +' ,(P2SPRECO-P2SVDESCF) AS P2SPRECO '
+                        +' ,p2SSIT,P2SDESC1,P2SDESC2'
+                        +' ,P2SCFO AS P2SCFO,P2SLISTA,P2SALIQ,PDNOME,PDUND,PDCODBAR'
+                        +' ,PDMARCA,PDREFER'
+                        +' ,PDCODIGO_CNAE '
+                        +' ,P2SCODTRIB_NAC'
+                        +' ,P2SCODNBS '
+                        +' ,(P2SBCINSS-P2SVDESCF) AS P2SBCINSS '
+                        +' ,P2SREDINSS '
+                        +' ,P2SVINSS '
+                        +' ,P2SALIQINSS '
+                        +' ,P2SREDIRRF '
+                        +' ,P2SCST_PIS '
+                        +' ,P2SBCIRRF '
+                        +' ,P2SVIRRF '
+                        +' ,P2SCBS_CST'
+                        +' ,P2SCODCLASSTRIB'
+                        +' ,P2SINDOP_IBSCBS '
+                        +' ,P2SALIQIRRF '
+                        +' ,(P2STOTLIQ-P2SVDESCF) AS P2STOTLIQ '
+                        +' ,P2STOTDES '
+                        +' ,(P1TOTSERLIQ-P1DESCFIN) AS P1TOTSERLIQ '
+                        +' ,CRAZAO '
+                        +' ,CISSRETIDO'
+                        +' ,CSUPERMICRO'
+
+
+                        +' ,CCNPJ '
+                        +' ,CCPF '
+                        +' ,CIE '
+                        +' ,CIM '
+                        +' ,P1DATANF_SERV '
+                        +',P1SERIE_SERV '
+                        +',P1MODELO_SERV'
+                        +' ,P1NUMNF_SERV '
+                        +', P1NFS_CHACESSO'
+                        +' ,P1TOTPIS '
+                        +',P1TPEMIS,P1CODSER '
+                        +' ,P1TOTCOFINS '
+                        +' ,P1VINSS'
+                        +' ,P1VIRRF'
+                        +' ,0 AS P1VCSLL '
+                        +' ,0 AS P1VISSQNRET '
+                        +' ,P1VISSQN '
+                        +' ,P1BCISSQN '
+                        +' ,0 AS P1TOTDES_INCOND '
+                        +' ,P1TOTDES '
+                        +' ,PDNOME '
+                        +', CLOG '
+                        +' ,CNUM '
+                        +' ,CCOMPL '
+                        +' ,CBAIRRO '
+                        +' ,LCODMUN_IBGE '
+                        +' ,LNOME '
+                        +' ,LUF '
+                        +' ,CCEP '
+                        +',CFONE01,CEMAIL'
+                        +',CASE WHEN LENGTH( P2SDESC_COMP)>2 THEN  P2SDESC_COMP ELSE PDNOME END AS DESCRICAO '
+                        +' ,PDCODIGO_CNAE,P2SCODTRIB_MUN,P2SCODTRIB_NAC,P1SERVICO_OBS_CORPO,P1SERVICO_OBS_INF_ADIC '
+                        +', P2SCODCNAE '
+
+                        +' from CADP01 '+iif(la_tabelas='','',',')+la_tabelas
+                        +'       '+la_Join
+                        +'       where '+iif(la_Empresas='','',la_Empresas+' and ')
+                        +'      '+        iif(la_instrucao='','',la_instrucao+' and ')
+                        +' P1CODEMP=0'+floatToStr(ParametrosNfce.pcodemp)
+                        +'       and P1LOTSEQ=0'+FloatTostr(ParametrosNfce.pChave_ano)
+                        +'       and P1CHAVE=0'+FloatTostr(ParametrosNfce.pChave));
+    query_serv.SQL.Add(' order by P2SITEM ');
+
+
+
+
+    //   ex_erroSql_Novo(query_serv,27064,'func2 ','CADEMP');
+    try
+       query_serv.Open;
+       result:=true;
+    except
+       begin
+       query_serv.SQL.SaveToFile(mpastatemp +'sqlERR25682.TXT');
+       result:=false;
+       end;
+       end;
+
+    query_vcto.Close;
+    query_vcto.SQL.Clear;
+
+    query_vcto.SQL.Add('SELECT P1VVALOR,P1VDATAV  from cadp01v '
+                      +' where P1VCHAVE=:CHAVE '
+                      +' and P1VLOTSEQ=:LOTSEQ '
+                      +' and P1VCODEMP=:CODEMP ');
+    query_vcto.ParamByName('CHAVE').AsInteger :=ParametrosNfce.pChave;
+    query_vcto.ParamByName('LOTSEQ').AsInteger:=ParametrosNfce.pChave_ano;
+    query_vcto.ParamByName('CODEMP').AsInteger:=ParametrosNfce.pcodemp;
+    try
+       query_vcto.Open;
+    except on e : exception do
+       ex_erroSql_Novo(query_vcto,27220,'func2 '+e.Message,'CADP01V');
+       end;
+
+
+   mtotBcINSS  :=0;
+   mtotINSS    :=0;
+   mTotBcCOFINS:=0;
+   mTotCOFINS  :=0;
+
+   mTotBcPIS   :=0;
+   mTotPIS     :=0;
+
+   mTotBcCSLL  :=0;
+   mTotCSLL    :=0;
+
+   mTotBcIR    :=0;
+   mTotIR      :=0;
+
+   mTotBcISSQN :=0;
+   mTotISSQN   :=0;
+
+   mTotBcISSRetido:=0;
+   mTotTotLiq     :=0;
+
+   mTotDescIncond :=0;
+   mTotDescCond   :=0;
+   mTotDeducoes   :=0;
+
+   x_tent         :=0;
+   mItem:=0;
+   query_serv.First;
+   end;
+
+   //******************************************* modelo novo ambiente nacional termino *******************************************
 
 
    function fVerificaNovoNumero: boolean;
@@ -2079,6 +2286,13 @@ const
    begin
 
    Application.CreateForm(TFrm_NFCE_Duplicada,Frm_NFCE_Duplicada);
+
+   Frm_NFCE_Duplicada.label1.caption:='Erro no NFS-e com possivel correção';
+
+   Frm_NFCE_Duplicada.edt_ch_Acesso.Text := pDadosNFCEChvAcesso.pchv_acesso;
+   Frm_NFCE_Duplicada.Memo_motivo.Lines.Clear;
+
+
    Frm_NFCE_Duplicada.Memo_motivo.Lines.Clear;
    Frm_NFCE_Duplicada.Memo_motivo.Lines.Add('Status '+inttostr(form_nfe_aguarde.mNFEretorno.msaida_cstat));
    Frm_NFCE_Duplicada.Memo_motivo.Lines.Add('Motivo '+form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo);
@@ -2086,6 +2300,7 @@ const
    Frm_NFCE_Duplicada.edt_numnf_novo.Text:=inttostr(pDadosNFCEChvAcesso.pNumdoc+1);;
    Frm_NFCE_Duplicada.edt_cnf_ant.Text  :=pDadosNFCEChvAcesso.pCNF;
    Frm_NFCE_Duplicada.edt_serie_ant.Text:=pDadosNFCEChvAcesso.pSerieDoc;
+   Frm_NFCE_Duplicada.edt_serie_nova.Text:=pDadosNFCEChvAcesso.pSerieDoc;
 
    Frm_NFCE_Duplicada.ShowModal;
    if Frm_NFCE_Duplicada.mAtualizarNFE=true then
@@ -2096,13 +2311,17 @@ const
       pDadosNFCEChvAcesso.pSerieDoc            := inttostr(mNovo_serie);
       pDadosNFCEChvAcesso.pNumdoc              := mNovo_Numero;
       pDadosNFCEChvAcesso.pContigencia_xJust   :='';
+      pDadosNFCEChvAcesso.pDataDoc              := date();
 
-      fSetarNovoNumeroNFce(formatfloat('000',valint(pDadosNFCEChvAcesso.pSerieDoc))+Inttostr(pDadosNFCEChvAcesso.pTpAmb),mNovo_Numero+1) ;
+
+      fSetarNovoNumeroNFse(pDadosNFCEChvAcesso.pSerieDoc,mNovo_Numero+1);
 
       fAtualizarCadp01(pDadosNFCEChvAcesso);
+      fAbrirPedidoV03;
 
 
-      fGerarModeloAmbienteNacional;
+//      fGerarModeloAmbienteNacional;
+
 
 
 //       mDadosPedido.pChave,mDadosPedido.pLotSeq,mDadosPedido.pCodEmp,mNFCE,mMensagem);
@@ -2113,7 +2332,6 @@ const
    else
       result:=false;
    end;
-
 
 begin
 mXml_servico:=TStringList.Create;
@@ -2138,95 +2356,11 @@ fInnerJoin4(0,'CADP02S','P2SCODEMP','P1CODEMP','P2SLOTSEQ','P1LOTSEQ','P2SCHAVE'
 
 query_serv:=TQuery.create(nil);
 query_serv.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+query_vcto:=TQuery.create(nil);
+query_vcto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 
-query_serv.Close;
-query_serv.SQL.Clear;
-query_serv.SQL.Add(' Select P2SQTD,P2SITEM '
-                  +' , round(   (  (P2SBCISSQN-P2SVDESCF)*P2SALIQ/100),2) as P2SVISSQN '
-                  +' ,P2SALIQ  as ALIQ_ISSQN '
-                    +' ,P2SBCISSQN-P2SVDESCF AS  P2SBCISSQN'
-                    +' ,P2STOTDES'
-                    +' ,P2SISENTAS'
-                    +' ,P2SCODPRO '
-                    +' ,(P2SPRECO-P2SVDESCF) AS P2SPRECO '
-                    +' ,p2SSIT,P2SDESC1,P2SDESC2'
-                    +' ,P2SCFO AS P2SCFO,P2SLISTA,P2SALIQ,PDNOME,PDUND,PDCODBAR'
-                    +' ,PDMARCA,PDREFER'
-                    +' ,PDCODIGO_CNAE '
-                    +' ,P2SCODTRIB_NAC'
-                    +' ,P2SCODNBS '
-                    +' ,(P2SBCINSS-P2SVDESCF) AS P2SBCINSS '
-                    +' ,P2SREDINSS '
-                    +' ,P2SVINSS '
-                    +' ,P2SALIQINSS '
-                    +' ,P2SREDIRRF '
-                    +' ,P2SCST_PIS '
-                    +' ,P2SBCIRRF '
-                    +' ,P2SVIRRF '
-                    +' ,P2SCBS_CST'
-                    +' ,P2SCODCLASSTRIB'
-                    +' ,P2SINDOP_IBSCBS '
-                    +' ,P2SALIQIRRF '
-                    +' ,(P2STOTLIQ-P2SVDESCF) AS P2STOTLIQ '
-                    +' ,P2STOTDES '
-                    +' ,(P1TOTSERLIQ-P1DESCFIN) AS P1TOTSERLIQ '
-                    +' ,CRAZAO '
-                    +' ,CISSRETIDO'
-                    +' ,CSUPERMICRO'
-
-
-                    +' ,CCNPJ '
-                    +' ,CCPF '
-                    +' ,CIE '
-                    +' ,CIM '
-                    +' ,P1DATANF_SERV '
-                    +',P1SERIE_SERV '
-                    +',P1MODELO_SERV'
-                    +' ,P1NUMNF_SERV '
-                    +', P1NFS_CHACESSO'
-                    +' ,P1TOTPIS '
-                    +',P1TPEMIS,P1CODSER '
-                    +' ,P1TOTCOFINS '
-                    +' ,P1VINSS'
-                    +' ,P1VIRRF'
-                    +' ,0 AS P1VCSLL '
-                    +' ,0 AS P1VISSQNRET '
-                    +' ,P1VISSQN '
-                    +' ,P1BCISSQN '
-                    +' ,0 AS P1TOTDES_INCOND '
-                    +' ,P1TOTDES '
-                    +' ,PDNOME '
-                    +', CLOG '
-                    +' ,CNUM '
-                    +' ,CCOMPL '
-                    +' ,CBAIRRO '
-                    +' ,LCODMUN_IBGE '
-                    +' ,LNOME '
-                    +' ,LUF '
-                    +' ,CCEP '
-                    +',CFONE01,CEMAIL'
-                    +',CASE WHEN LENGTH( P2SDESC_COMP)>2 THEN  P2SDESC_COMP ELSE PDNOME END AS DESCRICAO '
-                    +' ,PDCODIGO_CNAE,P2SCODTRIB_MUN,P2SCODTRIB_NAC,P1SERVICO_OBS_CORPO,P1SERVICO_OBS_INF_ADIC '
-                    +', P2SCODCNAE '
-
-                    +' from CADP01 '+iif(la_tabelas='','',',')+la_tabelas
-                    +'       '+la_Join
-                    +'       where '+iif(la_Empresas='','',la_Empresas+' and ')
-                    +'      '+        iif(la_instrucao='','',la_instrucao+' and ')
-                    +' P1CODEMP=0'+floatToStr(ParametrosNfce.pcodemp)
-                    +'       and P1LOTSEQ=0'+FloatTostr(ParametrosNfce.pChave_ano)
-                    +'       and P1CHAVE=0'+FloatTostr(ParametrosNfce.pChave));
-query_serv.SQL.Add(' order by P2SITEM ');
-
-
-
-
-//   ex_erroSql_Novo(query_serv,27064,'func2 ','CADEMP');
-try
-   query_serv.Open;
-except
-   query_serv.SQL.SaveToFile(mpastatemp +'sqlERR25682.TXT');
-   end;
+if not fAbrirPedidoV03 then
+   exit;
 query_dados_emp:=TQuery.create(nil);
 query_dados_emp.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 query_dados_emp.SQL.Clear;
@@ -2234,7 +2368,6 @@ query_dados_emp.SQL.Add('SELECT RAZAO,FANTASIA, LNOME,LUF '
                        +',LCODMUN_IBGE '
                        +',ENDERECO,NUMERO,BAIRRO,CGC '
                        +',INSCMUNIC,INSCRICAO,CEP,FONE'
-                       +',EMP_CODTRIB_MUN'
                        +',E_MAIL'
                        +',EMP_CNAE'
                        +',EMP_OPTSIMPLES'
@@ -2279,59 +2412,17 @@ if length((query_dados_emp.fieldbyname('EMP_CNAE').asstring))<1 then
    end;
 fGerarEvento('726 codio cnae '+query_dados_emp.fieldbyname('EMP_CNAE').asstring);
 
-mtotBcINSS  :=0;
-mtotINSS    :=0;
-mTotBcCOFINS:=0;
-mTotCOFINS  :=0;
-
-mTotBcPIS   :=0;
-mTotPIS     :=0;
-
-mTotBcCSLL  :=0;
-mTotCSLL    :=0;
-
-mTotBcIR    :=0;
-mTotIR      :=0;
-
-mTotBcISSQN :=0;
-mTotISSQN   :=0;
-
-mTotBcISSRetido:=0;
-mTotTotLiq     :=0;
-
-mTotDescIncond :=0;
-mTotDescCond   :=0;
-mTotDeducoes   :=0;
-
-x_tent         :=0;
 
 
 
-query_serv.First;
 
-query_vcto:=TQuery.create(nil);
-query_vcto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 
-query_vcto.Close;
-query_vcto.SQL.Clear;
 
-query_vcto.SQL.Add('SELECT P1VVALOR,P1VDATAV  from cadp01v '
-                  +' where P1VCHAVE=:CHAVE '
-                  +' and P1VLOTSEQ=:LOTSEQ '
-                  +' and P1VCODEMP=:CODEMP ');
-query_vcto.ParamByName('CHAVE').AsInteger :=ParametrosNfce.pChave;
-query_vcto.ParamByName('LOTSEQ').AsInteger:=ParametrosNfce.pChave_ano;
-query_vcto.ParamByName('CODEMP').AsInteger:=ParametrosNfce.pcodemp;
-try
-   query_vcto.Open;
-except on e : exception do
-   ex_erroSql_Novo(query_vcto,27220,'func2 '+e.Message,'CADP01V');
-   end;
-mItem:=0;
 
 //GerarModeloTradicional;
 
 
+result.pok:=true;
 
 Application.createform(TFrm_Nfe_Aguarde, Form_Nfe_Aguarde);
 for x_tent:=1 to 20 do
@@ -2377,12 +2468,30 @@ for x_tent:=1 to 20 do
 
 
 
+   pDadosNFCEChvAcesso.pNumdoc   := query_serv.fieldbyname('P1NUMNF_SERV').AsInteger;
+   pDadosNFCEChvAcesso.pSerieDoc := query_serv.fieldbyname('P1SERIE_SERV').AsString;
+
+   pDadosNFCEChvAcesso.pCodemp    :=ParametrosNfce.pCodEmp;
+   pDadosNFCEChvAcesso.pChave     :=ParametrosNfce.pChave;
+   pDadosNFCEChvAcesso.pChaveAno  :=ParametrosNfce.pChave_ano;
+   pDadosNFCEChvAcesso.pModeloDoc := query_serv.fieldbyname('P1MODELO_SERV').AsString;
+
+
+
    if (form_nfe_aguarde.mNFEretorno.msaida_cstat=539) then
       begin
       if not fVerificaNovoNumero then
+         begin
+         fVoltarPedidoComoPendente(pDadosNFCEChvAcesso);
+         result.pok:=false;
          break
+         end
       else
+         begin
+         if not fAbrirPedidoV03 then
+            exit;
          continue;
+         end;
       end
    else if  (((form_nfe_aguarde.mNFEretorno.msaida_cstat=0)
              or (form_nfe_aguarde.mNFEretorno.msaida_num_protocolo='') )       )
@@ -2405,6 +2514,8 @@ for x_tent:=1 to 20 do
       Frm_Sintegra_Advert.tsXml.TabVisible:=true;
       Frm_Sintegra_Advert.TabSheet1.TabVisible:=true;
       Frm_Sintegra_Advert.Memo_xmlRet.Lines.Text:=form_nfe_aguarde.mNFEretorno.msaida_xml_Resposta;
+      Frm_Sintegra_Advert.memo_xml_assinado.Lines.Text:=form_nfe_aguarde.mNFEretorno.msaida_xml_assinado;
+      Frm_Sintegra_Advert.tsXmlAssinado.TabVisible:=true;
 
       pDadosNFCEChvAcesso.pRetObs:=form_nfe_aguarde.mNFEretorno.msaida_ret_observacao;
       pDadosNFCEChvAcesso.pcStat :=form_nfe_aguarde.mNFEretorno.msaida_cstat;
@@ -2442,6 +2553,7 @@ for x_tent:=1 to 20 do
       pDadosNFCEChvAcesso.pNumProt :=form_nfe_aguarde.mNFEretorno.msaida_num_protocolo;
       pDadosNFCEChvAcesso.pNumRecibo :=form_nfe_aguarde.mNFEretorno.msaida_Num_Recibo;
       pDadosNFCEChvAcesso.seqeve :=form_nfe_aguarde.mNFEretorno.mentra_Evento;
+      fAtualizarCadns();
 
       break;
       end;
@@ -2471,8 +2583,7 @@ for x_tent:=1 to 20 do
       result.pok:=false;
       exit;
       end;
-
-fAtualizarCadns();
+   end;
 
 
 
@@ -2486,9 +2597,8 @@ freeandnil(mXml_servico);
 
 
 
-result.pok:=true;
 
-end;
+
 end;
 
 
@@ -3063,14 +3173,12 @@ begin
 query_ped01:=TQuery.create(nil);
 query_ped01.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 query_ped01.SQL.add('Update cadp01 set '
-                    +' P1TPAMB_SERV = :P1TPAMB_SERV '
-                    +',P1SERV_VERSAOXML = :P1SERV_VERSAOXML '
-                    +',P1DATANF_SERV = :P1DATANF_SERV '
+                    +' P1DATANF_SERV = :P1DATANF_SERV '
                     +',P1DATDOC = :P1DATDOC '
+                    +',P1NFE_ENVXML = 9 '
                     +',P1NUMNF_SERV = :P1NUMNF_SERV '
                     +',P1NUMNF_SERV_NFSE = :P1NUMNF_SERV_NFSE '
-                    +',P1SERIE_SERV = :P1SERIE_SERV '
-                    +',P1MODELO_SERV = :P1MODELO_SERV ');
+                    +',P1SERIE_SERV = :P1SERIE_SERV ');
 
 if pDadosNFCEChvAcesso.pStatusPed>-1 then
    Query_ped01.SQL.add(',P1STATUS = '+inttostr(pDadosNFCEChvAcesso.pStatusPed));
@@ -3082,14 +3190,11 @@ Query_ped01.SQL.add(',P1EMIDOC = 1 ');
 query_ped01.SQL.add(' where P1CODEMP=:CODEMP '
                     +' and P1CHAVE=:CHAVE '
                     +' and P1LOTSEQ=:LOTSEQ');
-query_ped01.ParamByName('P1TPAMB_SERV').AsInteger       := pDadosNFCEChvAcesso.pTpAmb;
-query_ped01.ParamByName('P1SERV_VERSAOXML').AsString    := DM4.Tb_ParGer02PG2VERSAOXML.AsString;
 query_ped01.ParamByName('P1DATANF_SERV').AsDateTime     := pDadosNFCEChvAcesso.pDataDoc;
 query_ped01.ParamByName('P1DATDOC').AsDateTime          := pDadosNFCEChvAcesso.pDataDoc;
 query_ped01.ParamByName('P1NUMNF_SERV').AsInteger       := pDadosNFCEChvAcesso.pNumdoc;
 query_ped01.ParamByName('P1NUMNF_SERV_NFSE').AsInteger  := pDadosNFCEChvAcesso.pNumdoc;
 query_ped01.ParamByName('P1SERIE_SERV').AsString        := pDadosNFCEChvAcesso.pSerieDoc;
-query_ped01.ParamByName('P1MODELO_SERV').AsInteger      := valint(pDadosNFCEChvAcesso.pModeloDoc);
 query_ped01.ParamByName('CODEMP').AsInteger             := pDadosNFCEChvAcesso.pCodEmp;
 query_ped01.ParamByName('CHAVE').AsInteger              := pDadosNFCEChvAcesso.pChave;
 query_ped01.ParamByName('LOTSEQ').AsInteger             := pDadosNFCEChvAcesso.pChaveAno;
@@ -3173,15 +3278,14 @@ fVoltarNumeroCasoNaoTenhaSidoUsado(valint(pDadosNFCEChvAcesso.pSerieDoc),pDadosN
 query_ped01:=TQuery.create(nil);
 query_ped01.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 query_ped01.SQL.add('Update cadp01 set '
-                    +' P1NFCE_DATA = :P1NFCE_DATA '
+                    +' P1DATANF_SERV = :P1NFCE_DATA '
                     +',P1DATDOC = :P1DATDOC '
-                    +',P1NFCE_NUMERO = :P1NFCE_NUMERO '
-                    +',P1NFCE_CHV_ACESSO = :P1NFCE_CHV_ACESSO '
-                    +',P1NFCE_TPEMIS = 0 ');
-Query_ped01.SQL.add(',P1CUPOM = 0');
+                    +',P1NFE_ENVXML = 0 '
+                    +',P1NUMNF_SERV = :P1NFCE_NUMERO '
+                    +',P1NUMNF_SERV_NFSE = :P1NFCE_NUMERO '
+                    +',P1NFS_CHACESSO = :P1NFCE_CHV_ACESSO ');
 Query_ped01.SQL.add(',P1STATUS = 0');
-Query_ped01.SQL.add(',P1NFCE_CONTIGENCIA_XJUST = '+QuotedStr(''));
-Query_ped01.SQL.add(',P1NFCE_CONTIGENCIA_DH = null');
+
 
 
 
@@ -3210,6 +3314,80 @@ freeandnil(query_ped01);
 end;
 
 
+
+function fPegarChaveDeAcesso(pNFSe: String): string;
+var
+XMLDoc: IXMLDocument;
+infNFSe,root: IXMLNode;
+streStream: TStringStream;
+    chaveDeAcesso: string;
+
+
+     function FindNode(pai: IXMLNode; nome: string): IXMLNode;
+      var
+        i: Integer;
+        sName: string;
+      begin
+        Result := nil;
+        if (pai = nil) or (not pai.HasChildNodes) then Exit;
+
+        for i := 0 to pai.ChildNodes.Count - 1 do
+        begin
+          sName := pai.ChildNodes[i].NodeName;
+          if Pos(UpperCase(nome), UpperCase(sName)) > 0 then
+          begin
+            Result := pai.ChildNodes[i];
+            Exit;
+          end;
+        end;
+        // Se não achou no nível, procura nos filhos
+        for i := 0 to pai.ChildNodes.Count - 1 do
+        begin
+          Result := FindNode(pai.ChildNodes[i], nome);
+          if Result <> nil then Exit;
+        end;
+      end;
+
+
+begin
+result:='';
+
+XMLDoc := NewXMLDocument; // NUNCA Create(nil)
+try
+   streStream := TStringStream.Create(pNFSe);
+   XMLDoc.Active := True;
+   XMLDoc.LoadFromStream(streStream);
+
+   root := XMLDoc.DocumentElement;
+   if root = nil then
+      begin
+      MessageDlg('XML.DocumentElement = nil - Arquivo invalido: ' + pNFSe,mtWarning,[mbOk],0);
+      freeandnil(streStream);
+      freeandnil(XMLDoc);
+      result:='';
+      exit;
+      end;
+// Acha infNFSe em qualquer lugar do XML
+   infNFSe := FindNode(root, 'infNFSe');
+   if infNFSe = nil then
+      begin
+      MessageDlg('Tag infNFSe nao encontrada no XML' + pNFSe,mtWarning,[mbOk],0);
+      freeandnil(streStream);
+      freeandnil(XMLDoc);
+      result:='';
+      exit;
+      end;
+   chaveDeAcesso := infNFSe.Attributes['Id']; // vem "NFS52087..."
+   if Copy(chaveDeAcesso, 1, 3) = 'NFS' then
+      Delete(chaveDeAcesso, 1, 3);
+   result:=chaveDeAcesso;
+except on e : exception do
+   MessageDlg('Erro ao procurar chave de acesso no  XML' + pNFSe + mQuebraLinha+e.Message ,mtWarning,[mbOk],0);
+   end;
+freeandnil(streStream);
+//freeandnil(XMLDoc);
+
+end;
 
 end.
 

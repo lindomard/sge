@@ -22990,7 +22990,7 @@ object frm_stru: Tfrm_stru
     FonteTamanhoPadrao = S10cpp
     FonteEstiloPadrao = []
     Orientacao = poPortrait
-    Left = 804
+    Left = 796
     Top = 328
   end
 end

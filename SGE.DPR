@@ -909,7 +909,11 @@ uses
   s_CstPisCofins in 's_CstPisCofins.pas' {frm_CstPisCofins},
   s_nbs in 's_nbs.pas' {frm_nbs},
   s_CorrelatoNfse in 's_CorrelatoNfse.pas' {frm_CorrelatoNfse},
-  s_nfse in 's_nfse.pas';
+  s_nfse in 's_nfse.pas',
+  s_DanfeNFSe in '..\s_DanfeNFSe.pas' {Frm_DanfeNFSe},
+  s_Pos in 's_Pos.pas' {Frm_Pos},
+  s_venda_pos in 's_venda_pos.pas' {Frm_Venda_Pos},
+  USplashCartao in 'USplashCartao.pas' {FormSplashCartao};
 
 //  S_RelNsCliXNcm in 'S_RelNsCliXNcm.pas' {Frm_RelNsCliXNcm};
 

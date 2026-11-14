@@ -1,0 +1,18 @@
+Build
+  [Error] s_venda_pos.pas(56): Undeclared identifier: 'TIdSSLIOHandlerSocketOpenSSL'
+  [Error] s_venda_pos.pas(74): Undeclared identifier: 'ATransacaoId'
+  [Error] s_venda_pos.pas(74): There is no overloaded version of 'Get' that can be called with these arguments
+  [Error] s_venda_pos.pas(87): Undeclared identifier: 'Result'
+  [Error] s_venda_pos.pas(88): BREAK or CONTINUE outside of loop
+  [Error] s_venda_pos.pas(93): BREAK or CONTINUE outside of loop
+  [Error] s_venda_pos.pas(162): Undeclared identifier: 'private'
+  [Error] s_venda_pos.pas(162): Undeclared identifier: 'fAtualizarDadosSmart'
+  [Error] s_venda_pos.pas(162): Undeclared identifier: 'pIdSmart'
+  [Error] s_venda_pos.pas(162): '(' expected but ')' found
+  [Error] s_venda_pos.pas(163): Missing operator or semicolon
+  [Error] s_venda_pos.pas(167): ';' expected but '.' found
+  [Error] s_venda_pos.pas(169): Declaration expected but end of file found
+  [Fatal Error] SGE.DPR(917): Could not compile used unit 's_venda_pos.pas'
+Search for 'PagamentoConfirmado'
+  C:\projetos\delphi 7\SGE\s_venda_pos.pas(55):     while (not FormSplashCartao.PagamentoConfirmado) and
+  C:\projetos\delphi 7\SGE\s_venda_pos.pas(71):     else if PagamentoConfirmado then

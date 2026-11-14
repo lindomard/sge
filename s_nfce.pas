@@ -197,7 +197,7 @@ type
 
    function fBuscareSetarDadosNFCE(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso): TDadosNFCEChvAcesso;
 
-   procedure fAtualizarCadp01(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
+   procedure fAtualizarCadp01(pOrigem: Integer; pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
 
    procedure fVoltarPedidoComoPendente(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
 
@@ -2628,7 +2628,7 @@ pDadosNFCEChvAcesso.pchv_acesso          :=fGerarChavedeAcesso(pDadosNFCEChvAces
 
 
 
-fAtualizarCadp01(pDadosNFCEChvAcesso);
+fAtualizarCadp01(0,pDadosNFCEChvAcesso);
 
 result:=pDadosNFCEChvAcesso;
 end;
@@ -2722,7 +2722,7 @@ x_tent: integer;
 
       fSetarNovoNumeroNFse(formatfloat('000',valint(pDadosNFCEChvAcesso.pSerieDoc))+Inttostr(pDadosNFCEChvAcesso.pTpAmb),mNovo_Numero+1) ;
 
-      fAtualizarCadp01(pDadosNFCEChvAcesso);
+      fAtualizarCadp01(0,pDadosNFCEChvAcesso);
 
 
 
@@ -2731,9 +2731,13 @@ x_tent: integer;
 
       mNFCE:=TStringList.create;
 
+      mDadosPedido.pChave := pDadosNFCEChvAcesso.pChave;
+      mDadosPedido.pLotSeq := pDadosNFCEChvAcesso.pChaveAno;
+      mDadosPedido.pCodemp := pDadosNFCEChvAcesso.pCodemp;
+
       mParamNFCeEnvio.pChave:=mDadosPedido.pChave;
-      mParamNFCeEnvio.pChave:=mDadosPedido.pLotSeq;
-      mParamNFCeEnvio.pChave:=mDadosPedido.pCodEmp;
+      mParamNFCeEnvio.pChave_ano:=mDadosPedido.pLotSeq;
+      mParamNFCeEnvio.pCodEmp:=mDadosPedido.pCodEmp;
 
       mParamNFCeRetorno:=fGerarXMLNFCE(mParamNFCeEnvio);
 
@@ -2760,7 +2764,7 @@ x_tent: integer;
    pDadosNFCEChvAcesso.pContigencia_xJust   :='INTERNET FORA DO AR NO MOMENTO';
    pDadosNFCEChvAcesso.pContigencia_DH      :=NOW()-1;
 
-   fAtualizarCadp01(pDadosNFCEChvAcesso);
+   fAtualizarCadp01(0,pDadosNFCEChvAcesso);
 
 
    mParamNFCeEnvio.pChave := pDadosNFCEChvAcesso.pChave;
@@ -3695,14 +3699,17 @@ end;
 
 
 
-procedure tNfce.fAtualizarCadp01(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
+procedure tNfce.fAtualizarCadp01(pOrigem: Integer; pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
+
 var
 query_ped01: TQuery;
 begin
 query_ped01:=TQuery.create(nil);
 query_ped01.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
-query_ped01.SQL.add('Update cadp01 set '
-                    +' P1TPAMB_SERV = :P1TPAMB_SERV '
+query_ped01.SQL.add('Update cadp01 set ');
+if pOrigem=1 then
+   begin
+   query_ped01.SQL.add(' P1TPAMB_SERV = :P1TPAMB_SERV '
                     +',P1SERV_VERSAOXML = :P1SERV_VERSAOXML '
                     +',P1DATANF_SERV = :P1DATANF_SERV '
                     +',P1DATDOC = :P1DATDOC '
@@ -3710,6 +3717,46 @@ query_ped01.SQL.add('Update cadp01 set '
                     +',P1NUMNF_SERV_NFSE = :P1NUMNF_SERV_NFSE '
                     +',P1SERIE_SERV = :P1SERIE_SERV '
                     +',P1MODELO_SERV = :P1MODELO_SERV ');
+    query_ped01.ParamByName('P1TPAMB_SERV').AsInteger       := pDadosNFCEChvAcesso.pTpAmb;
+    query_ped01.ParamByName('P1SERV_VERSAOXML').AsString    := DM4.Tb_ParGer02PG2VERSAOXML.AsString;
+    query_ped01.ParamByName('P1DATANF_SERV').AsDateTime     := pDadosNFCEChvAcesso.pDataDoc;
+    query_ped01.ParamByName('P1DATDOC').AsDateTime          := pDadosNFCEChvAcesso.pDataDoc;
+    query_ped01.ParamByName('P1NUMNF_SERV').AsInteger       := pDadosNFCEChvAcesso.pNumdoc;
+    query_ped01.ParamByName('P1NUMNF_SERV_NFSE').AsInteger  := pDadosNFCEChvAcesso.pNumdoc;
+    query_ped01.ParamByName('P1SERIE_SERV').AsString        := pDadosNFCEChvAcesso.pSerieDoc;
+    query_ped01.ParamByName('P1MODELO_SERV').AsInteger      := valint(pDadosNFCEChvAcesso.pModeloDoc);
+
+   end
+else
+   begin
+   query_ped01.SQL.add(' P1NFCE_TPAMB = :P1NFCE_TPAMB '
+                    +',P1NFCE_VERSAOXML = :P1NFCE_VERSAOXML '
+                    +',P1NFCE_DATA = :P1NFCE_DATA '
+                    +',P1DATDOC = :P1DATDOC '
+                    +',P1NFCE_NUMERO = :P1NFCE_NUMERO '
+                    +',P1NFCE_SERIE = :P1NFCE_SERIE '
+                    +',P1NFCE_CNF   = :P1NFCE_CNF '
+                    +',P1NFCE_MODELO = :P1NFCE_MODELO '
+                    +',P1NFCE_CHV_ACESSO = :P1NFCE_CHV_ACESSO'
+                    +',P1NFCE_TPEMIS = :P1NFCE_TPEMIS');
+
+
+   query_ped01.ParamByName('P1NFCE_TPAMB').AsInteger       := pDadosNFCEChvAcesso.pTpAmb;
+   query_ped01.ParamByName('P1NFCE_VERSAOXML').AsString    := DM4.Tb_ParGer02PG2VERSAOXML.AsString;
+   query_ped01.ParamByName('P1NFCE_DATA').AsDateTime       := pDadosNFCEChvAcesso.pDataDoc;
+   query_ped01.ParamByName('P1DATDOC').AsDateTime          := pDadosNFCEChvAcesso.pDataDoc;
+   query_ped01.ParamByName('P1NFCE_NUMERO').AsInteger      := pDadosNFCEChvAcesso.pNumdoc;
+   query_ped01.ParamByName('P1NFCE_SERIE').AsString        := pDadosNFCEChvAcesso.pSerieDoc;
+   query_ped01.ParamByName('P1NFCE_MODELO').AsInteger      := valint(pDadosNFCEChvAcesso.pModeloDoc);
+   query_ped01.ParamByName('P1NFCE_CHV_ACESSO').AsString   := pDadosNFCEChvAcesso.pchv_acesso;
+   query_ped01.ParamByName('P1NFCE_TPEMIS').Value          := pDadosNFCEChvAcesso.pTpEmis;
+   query_ped01.ParamByName('P1NFCE_CNF').Value             := pDadosNFCEChvAcesso.pCNF;
+
+
+   end;
+
+
+
 
 if pDadosNFCEChvAcesso.pStatusPed>-1 then
    Query_ped01.SQL.add(',P1STATUS = '+inttostr(pDadosNFCEChvAcesso.pStatusPed));
@@ -3721,14 +3768,6 @@ Query_ped01.SQL.add(',P1EMIDOC = 1 ');
 query_ped01.SQL.add(' where P1CODEMP=:CODEMP '
                     +' and P1CHAVE=:CHAVE '
                     +' and P1LOTSEQ=:LOTSEQ');
-query_ped01.ParamByName('P1TPAMB_SERV').AsInteger       := pDadosNFCEChvAcesso.pTpAmb;
-query_ped01.ParamByName('P1SERV_VERSAOXML').AsString    := DM4.Tb_ParGer02PG2VERSAOXML.AsString;
-query_ped01.ParamByName('P1DATANF_SERV').AsDateTime     := pDadosNFCEChvAcesso.pDataDoc;
-query_ped01.ParamByName('P1DATDOC').AsDateTime          := pDadosNFCEChvAcesso.pDataDoc;
-query_ped01.ParamByName('P1NUMNF_SERV').AsInteger       := pDadosNFCEChvAcesso.pNumdoc;
-query_ped01.ParamByName('P1NUMNF_SERV_NFSE').AsInteger  := pDadosNFCEChvAcesso.pNumdoc;
-query_ped01.ParamByName('P1SERIE_SERV').AsString        := pDadosNFCEChvAcesso.pSerieDoc;
-query_ped01.ParamByName('P1MODELO_SERV').AsInteger      := valint(pDadosNFCEChvAcesso.pModeloDoc);
 query_ped01.ParamByName('CODEMP').AsInteger             := pDadosNFCEChvAcesso.pCodEmp;
 query_ped01.ParamByName('CHAVE').AsInteger              := pDadosNFCEChvAcesso.pChave;
 query_ped01.ParamByName('LOTSEQ').AsInteger             := pDadosNFCEChvAcesso.pChaveAno;

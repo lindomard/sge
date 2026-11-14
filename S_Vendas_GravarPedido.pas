@@ -3722,7 +3722,8 @@ try
                              +',:P2T_CODTRIB_MUN '
                              +',:P2T_CODTRIB_NAC '
                              +',:P2T_CODNBS '
-                             +',:P2T_CODNAE '
+                             +',:P2T_CODCNAE '
+
                              +',:P2T_PCOFINS '
                              +',:P2T_PCSLL '
                              +',:P2T_PISSQN '
@@ -4450,11 +4451,11 @@ try
     }
 
 
-          Query_Exe.ParamByName('P2T_CBS_CST').AsString                    :=pTabela.FieldByName('P2CBS_CST').AsString;
-          Query_Exe.ParamByName('P2T_CODCLASSTRIB').AsString               :=pTabela.FieldByName('P2CODCLASSTRIB').AsString;
-          query_exe.ParamByName('P2T_CBS_ALIQ').AsFloat                    :=pTabela.FieldByName('P2CBS_ALIQ').AsFloat;
-          query_exe.ParamByName('P2T_IBS_UF_ALIQ').AsFloat                 :=pTabela.FieldByName('P2IBS_UF_ALIQ').AsFloat;
-          query_exe.ParamByName('P2T_IBS_MUN_ALIQ').AsFloat                :=pTabela.FieldByName('P2IBS_MUN_ALIQ').AsFloat;
+          Query_Exe.ParamByName('P2T_CBS_CST').AsString                    :=pTabela.FieldByName('P2SCBS_CST').AsString;
+          Query_Exe.ParamByName('P2T_CODCLASSTRIB').AsString               :=pTabela.FieldByName('P2SCODCLASSTRIB').AsString;
+          query_exe.ParamByName('P2T_CBS_ALIQ').AsFloat                    :=pTabela.FieldByName('P2SCBS_ALIQ').AsFloat;
+          query_exe.ParamByName('P2T_IBS_UF_ALIQ').AsFloat                 :=pTabela.FieldByName('P2SIBS_UF_ALIQ').AsFloat;
+          query_exe.ParamByName('P2T_IBS_MUN_ALIQ').AsFloat                :=pTabela.FieldByName('P2SIBS_MUN_ALIQ').AsFloat;
           query_exe.ParamByName('P2T_INDOP_IBSCBS').AsString               :='';
 
 

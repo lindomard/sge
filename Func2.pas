@@ -377,6 +377,7 @@ function fValida_PedidoCompra(pChave,pChave_ano,pCodemp: real) : Boolean;
 
 procedure fApresentarMensagem(pLocal, pObs: String);
 function fRequerPedidoDeOrigem(pUf: String; pTipoPed: integer): integer;
+function fSalvarTxtparaArquivo(pTextoEntra,pNomeArquivo: string ): string;
 
 // procedure fRedirecionarPoartaUsbparaLPT1(pNomeCompartilhamento: string);
 
@@ -23144,6 +23145,12 @@ else if fdadosconfig_geral('VERSAO_GERENCIADOR_NFE')='a partir maio/2017' then
       Frm_Sintegra_Advert.tsXml.TabVisible:=true;
       Frm_Sintegra_Advert.TabSheet1.TabVisible:=true;
       Frm_Sintegra_Advert.Memo_xmlRet.Lines.Text:=form_nfe_aguarde.mNFEretorno.msaida_xml_Resposta;
+      if trim(form_nfe_aguarde.mNFEretorno.msaida_xml_assinado)<>'' then
+         begin
+         Frm_Sintegra_Advert.memo_xml_assinado.Lines.Text:=form_nfe_aguarde.mNFEretorno.msaida_xml_assinado;
+         Frm_Sintegra_Advert.tsXmlAssinado.TabVisible:=true;
+
+         end;
 
 
 {
@@ -26900,6 +26907,92 @@ form_nfe_aguarde: TFrm_Nfe_Aguarde;
    var
       pMensagem: String;
       pAtivo: Boolean;
+
+      procedure fGerarXmlCancelamentoServico;
+      var
+        mAmbiente: Integer;
+      begin
+     if DM1.Tb_EmpEMP_OPTSIMPLES.AsInteger<>3 then
+        begin
+        pDatHor_Dig:=now;
+
+        mAmbiente:=2;
+        if flfilpad(0,'_NF_SERVICO','NF_TIPO') then
+           begin
+           mAmbiente := valint(DM4.Tb_FilPad2FPVALOR.AsString);
+           end;
+
+        mXmlString.Add('<pedRegEvento xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">');
+        mXmlString.Add('<infPedReg Id="PRE'+pchave_Acesso+'101101">');
+        mXmlString.Add(fGeraXMLreal(0,'tpAmb',mAmbiente)); // homologacao
+
+        mXmlString.Add('<verAplic>SefinNacional_1.0.1</verAplic>');
+        mXmlString.Add(fGeraXMLDataHoraFuso('dhEvento',pDatHor_Dig));
+        mXmlString.Add('<CNPJAutor>'+insere(DM1.Tb_EmpCGC.AsString,'0',14)+'</CNPJAutor>');
+        mXmlString.Add('<chNFSe>'+pChave_Acesso+'</chNFSe>');
+        mXmlString.Add('<e101101>');
+        mXmlString.Add('<xDesc>Cancelamento de NFS-e</xDesc>');
+        mXmlString.Add('<cMotivo>2</cMotivo>');
+        mXmlString.Add('<xMotivo>'+pMotivo+'.</xMotivo>');
+        mXmlString.Add('</e101101>');
+        mXmlString.Add('</infPedReg>');
+        mXmlString.Add('</pedRegEvento>');
+        end
+     else
+        begin
+
+        pDatHor_Dig:=now;
+
+        mAmbiente:=2;
+        if flfilpad(0,'_NF_SERVICO','NF_TIPO') then
+           begin
+           mAmbiente := valint(DM4.Tb_FilPad2FPVALOR.AsString);
+           end;
+           mXmlString.Clear;
+
+        mXmlString.Add('<CancelarNfseEnvio xmlns="http://www.sped.fazenda.gov.br/nfse">');
+        mXmlString.Add('<pedRegEvento versao="1.01">');
+        mXmlString.Add('<infPedReg Id="PRE'+pchave_Acesso+'101101">');
+        mXmlString.Add('<tpAmb>'+inttostr(mAmbiente)+'</tpAmb>');
+        mXmlString.Add('<verAplic>GerenteNetV1</verAplic>');
+        mXmlString.Add(fGeraXMLDataHoraFuso('dhEvento',pDatHor_Dig));
+        mXmlString.Add('<CNPJAutor>'+insere(DM1.Tb_EmpCGC.AsString,'0',14)+'</CNPJAutor>');
+        mXmlString.Add('<chNFSe>'+pchave_Acesso+'</chNFSe>');
+        mXmlString.Add('<CodigoMunicipio>'+DM1.Tb_Empcodloc_ibge.AsString+'</CodigoMunicipio>');
+        mXmlString.Add('<e101101>');
+        mXmlString.Add('<xDesc>Cancelamento de NFS-e</xDesc>');
+        mXmlString.Add('<cMotivo>1</cMotivo>');
+        mXmlString.Add('<xMotivo>'+pMotivo+'</xMotivo>');
+        mXmlString.Add('</e101101>');
+        mXmlString.Add('</infPedReg>');
+        mXmlString.Add('</pedRegEvento>');
+        mXmlString.Add('</CancelarNfseEnvio>');
+
+
+
+{
+
+        mXmlString.Add('<CancelarNfseEnvio xmlns="http://www.sped.fazenda.gov.br/nfse">');
+        mXmlString.Add('<pedRegEvento versao="1.01">');
+        mXmlString.Add('<infPedReg Id="PRE'+pchave_Acesso+'101101">');
+        mXmlString.Add(fGeraXMLreal(0,'tpAmb',mAmbiente)); // homologacao
+        mXmlString.Add('<verAplic>GerenteNetV1</verAplic>');
+        mXmlString.Add(fGeraXMLDataHoraFuso('dhEvento',pDatHor_Dig));
+        mXmlString.Add('<CNPJAutor>'+insere(DM1.Tb_EmpCGC.AsString,'0',14)+'</CNPJAutor>');
+        mXmlString.Add('<chNFSe>'+pChave_Acesso+'</chNFSe>');
+        mXmlString.Add('<CodigoMunicipio>'+DM1.Tb_Empcodloc_ibge.AsString+'</CodigoMunicipio>');
+        mXmlString.Add('<e101101>');
+        mXmlString.Add('<xDesc>Cancelamento de NFS-e</xDesc>');
+        mXmlString.Add('<cMotivo>1</cMotivo>');
+        mXmlString.Add('<xMotivo>'+pMotivo+'</xMotivo>');
+        mXmlString.Add('</e101101>');
+        mXmlString.Add('</infPedReg>');
+        mXmlString.Add('</pedRegEvento>');
+        mXmlString.Add('</CancelarNfseEnvio>');
+}
+        end;
+     end;
+
    begin
    result:=true;
    NumSeq:=01;
@@ -26907,40 +27000,14 @@ form_nfe_aguarde: TFrm_Nfe_Aguarde;
    mXmlString.clear;
    if pServico=true then
       begin
-{
-     if not fTestarServidor_NFE(pCodemp,'SERVICO',pMensagem,pAtivo) then
-        begin
-        pMensagem:=pMensagem+'Servidor de Nota Fiscal Eletronica Não esta Ativa!'+#13;
-        end;
- }
 
-      form_nfe_aguarde.mNFEretorno.mentra_operacao:=Nfse_cancelamento;
-      form_nfe_aguarde.mNFEretorno.mentra_evento   :=Nfse_cancelamento;
+      form_nfe_aguarde.mNFEretorno.mentra_operacao:=0;
+      form_nfe_aguarde.mNFEretorno.mentra_evento   :=0;
 
-      mXmlString.Add('<?xml version="1.0" encoding="UTF-8"?>');
-      mXmlString.Add('<CancelarNfseEnvio xmlns="http://www.abrasf.org.br/nfse.xsd">');
+//      form_nfe_aguarde.mNFEretorno.mentra_operacao:=Nfse_cancelamento;
+  //    form_nfe_aguarde.mNFEretorno.mentra_evento   :=Nfse_cancelamento;
 
-      mXmlString.Add('<Pedido>');
-
-      mXmlString.Add('<InfPedidoCancelamento Id="s01">');
-      mXmlString.Add('<IdentificacaoNfse>');
-
-      mXmlString.Add('<Numero>'+floattoStr(pNumNf)+'</Numero>');
-      mXmlString.Add('<CpfCnpj>');
-      if Query_nfs.FieldByName('CCNPJ').asfloat>0 then
-         mXmlString.Add('<Cnpj>'+Insere(DM1.Tb_EmpCGC.AsString,'0',14)+'</Cnpj>')
-      else
-         mXmlString.Add('<Cpf>'+Insere(DM1.Tb_EmpCGC.AsString,'0',11)+'</Cnpj>');
-
-      mXmlString.Add('</CpfCnpj>');
-
-      mXmlString.Add('<InscricaoMunicipal>'+dm1.Tb_EmpINSCMUNIC.AsString+'</InscricaoMunicipal>');
-      mXmlString.Add('<CodigoMunicipio>'+DM1.Tb_Empcodloc_ibge.AsString+'</CodigoMunicipio>');
-      mXmlString.Add('</IdentificacaoNfse>');
-      mXmlString.Add('<CodigoCancelamento>2</CodigoCancelamento>');
-      mXmlString.Add('</InfPedidoCancelamento>');
-      mXmlString.Add('</Pedido>');
-      mXmlString.Add('</CancelarNfseEnvio>');
+      fGerarXmlCancelamentoServico;
 
       end
    else
@@ -26997,7 +27064,7 @@ form_nfe_aguarde: TFrm_Nfe_Aguarde;
    form_nfe_aguarde.mNFEretorno.mentra_cnpj_emitente    :=DM1.Tb_Empcnpj_masc.AsString;
    form_nfe_aguarde.mNFEretorno.mentra_modelo        :=pModelo;
    form_nfe_aguarde.mNFEretorno.mentra_chave_acesso  :=pChave_Acesso;
-   form_nfe_aguarde.mNFEretorno.mentra_xml           :=mXmlString.Text;
+   form_nfe_aguarde.mNFEretorno.mentra_xml           :=trim(mXmlString.Text);
    form_nfe_aguarde.Timer_processar.Enabled := true;
    Form_Nfe_Aguarde.ShowModal;
    if form_nfe_aguarde.mNFEretorno.msaida_cstat=0 then
@@ -27008,6 +27075,18 @@ form_nfe_aguarde: TFrm_Nfe_Aguarde;
          Frm_Sintegra_Advert.Memo_NFSNaoEnc.Lines.Add(form_nfe_aguarde.mNFEretorno.msaida_xml_Resposta)
       else
          Frm_Sintegra_Advert.Memo_NFSNaoEnc.Lines.Add(form_nfe_aguarde.mNFEretorno.msaida_ret_observacao);
+
+      if trim(form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo)<>'' then
+         Frm_Sintegra_Advert.Memo_NFSNaoEnc.Lines.Add(form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo);
+
+
+      if trim(form_nfe_aguarde.mNFEretorno.msaida_xml_assinado)<>'' then
+         begin
+         Frm_Sintegra_Advert.memo_xml_assinado.Lines.Text:=form_nfe_aguarde.mNFEretorno.msaida_xml_assinado;
+         Frm_Sintegra_Advert.tsXmlAssinado.TabVisible:=true;
+
+         end;
+         
       Frm_Sintegra_Advert.Memo_xml.Lines.Clear;
       Frm_Sintegra_Advert.Memo_xml.Lines.Add(mXmlString.Text);
       Frm_Sintegra_Advert.tsXml.TabVisible:=true;
@@ -27192,7 +27271,7 @@ Query_nfs.SQL.Add('SELECT NSNFE_CHAVEACESSO,NSNFE_DCHAVEACESSO,NSCODEMP,NSMODELO
                   +' NSNFCE_CHV_ACESSO,NSNFCE_NUMERO,NSNFCE_DATA,NSNFCE_MODELO,NSNFCE_SERIE,NSNFCE_SITUACAO,NSNFCE_NPROT, '
                   +' CCNPJ,CCPF,CIE,CCODLOC,CIM, '
 
-                  +' NSNFSERV_PROTOCOLO,NSNFSERV_DATHORREC,NSNFSERV_NUMNF_RPS,NSNFSERV_NUMNF,NSNFSERV_SERIE, NSNFSERV_DATHORCANC,'
+                  +' NSNFSERV_PROTOCOLO,NSNFSERV_DATHORREC,NSNFSERV_NUMNF_RPS,NSNFSERV_NUMNF,NSNFSERV_SERIE, NSNFSERV_DATHORCANC,NSNFSERV_CH_ACESSO,'
 
                   +' to_char(nsdtemis,'+chr(39)+'yyyymm'+chr(39)+') as mes FROM CADNS,CADCLI,CADLOC where '
                   +iif(DM1.Qr_TID.locate('TINOME','CADNS',[]),'',' NSCODEMP=0'+FloatTostr(pCodEmp)+' and ')
@@ -27225,6 +27304,7 @@ While not query_nfs.eof do
    begin
    if (length(Query_nfs.FieldByName('NSNFE_CHAVEACESSO').asstring)<10) AND
      (length(Query_nfs.FieldByName('NSNFCE_CHV_ACESSO').asstring)<10)  and
+     (length(Query_nfs.FieldByName('NSNFSERV_CH_ACESSO').asstring)<10)  and
      (length(Query_nfs.FieldByName('NSNFSERV_PROTOCOLO').asstring)<5)  then
       begin
       fmensagem('A chave de Acesso e o Numero de Protocolo da NFE não foi encontrado. '
@@ -27267,14 +27347,15 @@ While not query_nfs.eof do
          end;
       end;
 
-   if (length(Query_nfs.FieldByName('NSNFSERV_PROTOCOLO').asstring)>3) AND
+   if ( (length(Query_nfs.FieldByName('NSNFSERV_PROTOCOLO').asstring)>3) OR
+        (length(Query_nfs.FieldByName('NSNFSERV_CH_ACESSO').asstring)>3)  ) AND
       (Query_nfs.FieldByName('NSNFSERV_DATHORREC').AsDateTime>pdatanula) then
       begin
 //NSNFSERV_NUMNF
       if not fCancelar(true,Query_nfs.fieldbyname('NSNFSERV_NUMNF').asinteger,
                        Query_nfs.fieldbyname('NSNFCE_MODELO').asstring,
                        Query_nfs.fieldbyname('NSNFSERV_SERIE').AsString,
-                       Query_nfs.FieldByName('NSNFCE_CHV_ACESSO').asstring
+                       Query_nfs.FieldByName('NSNFSERV_CH_ACESSO').asstring
                       ,Query_nfs.FieldByName('NSNFSERV_PROTOCOLO').asstring) then
          begin
          result:=2;
@@ -31687,6 +31768,45 @@ except ON E: Exception do
 query_tpped.close;
 freeandnil(query_tpped);
 
+end;
+
+
+
+
+function fSalvarTxtparaArquivo(pTextoEntra,pNomeArquivo: string ): string;
+var
+mTexto: TStringList;
+x_tent: Integer;
+
+mExtensao: String;
+mNomeArq: String;
+begin
+
+
+mExtensao:=fsoExtensao(pNomeArquivo);
+mNomeArq:=fRetiraExtensao(pNomeArquivo);
+
+
+mTexto:=TStringList.Create;
+mTexto.Add(pTextoEntra);
+x_tent:=0;
+result := pNomeArquivo;
+while true do
+   begin
+   if x_tent>0 then
+      result:=mNomeArq+inttostr(x_tent)+'.'+mExtensao;
+   if FileExists(result) then
+      begin
+      if not (deletefile(pchar(result))) then
+         begin
+         x_tent:=x_tent+1;
+         continue;
+         end;
+      end;
+   mTexto.SaveToFile(result);
+   break;
+   end;
+freeandnil(mTexto);
 end;
 end.
 

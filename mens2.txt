@@ -1,0 +1,5 @@
+Build
+  [Error] s_venda_api.pas(50): Undeclared identifier: 'sslvTLSv1_2'
+  [Error] s_venda_api.pas(108): ';' expected but '.' found
+  [Error] s_venda_api.pas(110): Declaration expected but end of file found
+  [Fatal Error] S_Venda_Pre.pas(2277): Could not compile used unit 's_venda_api.pas'

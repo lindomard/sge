@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, S_C, StdCtrls, ComCtrls, Buttons, ExtCtrls, S_DM1, DBCtrls, Mask,
-  Grids, DBGrids, db, dbtables,func;
+  Grids, DBGrids, db, dbtables,func, DBClient;
 
 type
   TFrm_Cus = class(TFrm_C)
@@ -18,6 +18,47 @@ type
     DBRG_FATOR: TDBRadioGroup;
     DBR_FORMULA: TDBRadioGroup;
     DBRG_TIPO: TDBRadioGroup;
+    cdsNFSe: TClientDataSet;
+    cdsNFSeNNFSe: TStringField;
+    cdsNFSeCVerif: TStringField;
+    cdsNFSeDhEmi: TDateTimeField;
+    cdsNFSexNomeEmit: TStringField;
+    cdsNFSeCNPJ_Emit: TStringField;
+    cdsNFSeEndEmit: TStringField;
+    cdsNFSexNomeToma: TStringField;
+    cdsNFSeCNPJ_Toma: TStringField;
+    cdsNFSeEndToma: TStringField;
+    cdsNFSeXDescServ: TStringField;
+    cdsNFSeCTribNac: TStringField;
+    cdsNFSeVServ: TFloatField;
+    cdsNFSeVISS: TFloatField;
+    cdsNFSeVLiq: TFloatField;
+    cdsNFSeVBC_IBS: TFloatField;
+    cdsNFSeVCBS: TFloatField;
+    cdsNFSexLocUfEmit: TStringField;
+    cdsNFSetpAmb: TStringField;
+    cdsNFSeambGer: TStringField;
+    cdsNFSechAcesso: TStringField;
+    cdsNFSevChaveAcesso: TStringField;
+    cdsNFSedCompet: TStringField;
+    cdsNFSeemitente: TStringField;
+    cdsNFSesituacaoNFSe: TStringField;
+    cdsNFSefinNFSe: TStringField;
+    cdsNFSenDPS: TStringField;
+    cdsNFSesitDPS: TStringField;
+    cdsNFSeserieDPS: TStringField;
+    cdsNFSedhEmitDps: TDateTimeField;
+    cdsNFSeIMEmit: TStringField;
+    cdsNFSefoneEmit: TStringField;
+    cdsNFSecepEmit: TStringField;
+    cdsNFSeemailEmitente: TStringField;
+    cdsNFSeopSimpNac: TStringField;
+    cdsNFSesnDtComp: TStringField;
+    cdsNFSeIMTomador: TStringField;
+    cdsNFSefoneTomador: TStringField;
+    cdsNFSexLocUfTomador: TStringField;
+    cdsNFSecepTomador: TStringField;
+    cdsNFSeemailTomador: TStringField;
     procedure INCLUIRClick(Sender: TObject);
     procedure ALTERARClick(Sender: TObject);
     procedure EXCLUIRClick(Sender: TObject);

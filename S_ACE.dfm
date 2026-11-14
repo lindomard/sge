@@ -2379,6 +2379,10 @@ object Frm_Ace: TFrm_Ace
           OnClick = sai_0158Click
         end
       end
+      object sai_0164: TMenuItem
+        Caption = 'Cadastro de POS'
+        OnClick = sai_0164Click
+      end
     end
     object LivrosFiscais1: TMenuItem
       Caption = 'Fiscais'

@@ -554,6 +554,7 @@ else
          frm_princ.sai_0157.Enabled    :=True;
          frm_princ.sai_0160.Enabled    :=True;
          frm_princ.sai_0163.Enabled    :=True;
+         frm_princ.sai_0164.Enabled    :=True;
          frm_princ.sai_0166.Enabled    :=True;
          frm_princ.sai_0169.Enabled    :=True;
          frm_princ.sai_0172.Enabled    :=True;
@@ -1727,6 +1728,7 @@ if ptipo=0 then
          frm_princ.sai_0157.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0157.Name,[]);
          frm_princ.sai_0160.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0160.Name,[]);
          frm_princ.sai_0163.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0163.Name,[]);
+         frm_princ.sai_0164.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0164.Name,[]);
 
          frm_princ.sai_0166.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0166.Name,[]);
          frm_princ.sai_0169.Enabled    :=DM4.Tb_Ace.Locate('MENU',frm_princ.sai_0169.Name,[]);

@@ -34,7 +34,7 @@ inherited Frm_NS: TFrm_NS
     inherited CAMPO: TComboBox
       Top = 8
       Items.Strings = (
-        'N'#250'mero Nota'
+        'N'#250'mero Nota/NFCe/NFSe'
         'C'#243'digo do Cliente'
         'Data da Nota'
         'Chave Pedido'
@@ -77,7 +77,7 @@ inherited Frm_NS: TFrm_NS
     Top = 63
     Width = 1045
     Height = 407
-    ActivePage = tsBaixar
+    ActivePage = TabSheet1
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label2: TLabel
@@ -2685,6 +2685,19 @@ inherited Frm_NS: TFrm_NS
           Visible = False
           OnKeyPress = DBEdit3KeyPress
         end
+        object WebBrowser1: TWebBrowser
+          Left = 704
+          Top = 16
+          Width = 300
+          Height = 150
+          TabOrder = 12
+          ControlData = {
+            4C000000021F0000810F00000000000000000000000000000000000000000000
+            000000004C000000000000000000000001000000E0D057007335CF11AE690800
+            2B2E126208000000000000004C0000000114020000000000C000000000000046
+            8000000000000000000000000000000000000000000000000000000000000000
+            00000000000000000100000000000000000000000000000000000000}
+        end
       end
       object gb_nfServico: TGroupBox
         Left = 0
@@ -2701,35 +2714,61 @@ inherited Frm_NS: TFrm_NS
           Top = 19
           Width = 170
           Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
           Caption = 'Data e Hora do Recebimento:'
         end
         object Label81: TLabel
-          Left = 366
+          Left = 365
           Top = 18
           Width = 176
           Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
           Caption = 'Data e Hora do Cancelamento:'
         end
         object Label82: TLabel
-          Left = 76
+          Left = 8
           Top = 37
-          Width = 101
+          Width = 170
           Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
           Caption = 'N'#250'mero da NFSe:'
         end
         object Label83: TLabel
-          Left = 446
+          Left = 365
           Top = 37
-          Width = 95
+          Width = 176
           Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
           Caption = 'N'#250'mero do Lote:'
         end
         object Label84: TLabel
-          Left = 54
-          Top = 55
+          Left = 710
+          Top = 23
           Width = 124
           Height = 13
           Caption = 'N'#250'mero do Protocolo:'
+        end
+        object Label115: TLabel
+          Left = 8
+          Top = 55
+          Width = 170
+          Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = 'Chave Acesso:'
+        end
+        object Label116: TLabel
+          Left = 365
+          Top = 55
+          Width = 176
+          Height = 13
+          Alignment = taRightJustify
+          AutoSize = False
+          Caption = 'Link PDF:'
         end
         object DBE_NFSERV_DATHORREC: TDBEdit
           Left = 182
@@ -2784,9 +2823,9 @@ inherited Frm_NS: TFrm_NS
           OnKeyPress = DBEdit3KeyPress
         end
         object DBE_NFSERV_PROTOCOLO: TDBEdit
-          Left = 182
-          Top = 53
-          Width = 515
+          Left = 838
+          Top = 21
+          Width = 155
           Height = 19
           Ctl3D = False
           DataField = 'NSNFSERV_PROTOCOLO'
@@ -2794,6 +2833,32 @@ inherited Frm_NS: TFrm_NS
           ParentCtl3D = False
           ReadOnly = True
           TabOrder = 4
+          OnKeyPress = DBEdit3KeyPress
+        end
+        object DBE_NSNFSERV_CH_ACESSO: TDBEdit
+          Left = 182
+          Top = 53
+          Width = 293
+          Height = 19
+          Ctl3D = False
+          DataField = 'NSNFSERV_CH_ACESSO'
+          DataSource = DM1.Src_NS
+          ParentCtl3D = False
+          ReadOnly = True
+          TabOrder = 5
+          OnKeyPress = DBEdit3KeyPress
+        end
+        object DBE_NSNFSERV_LINK_DANFE: TDBEdit
+          Left = 541
+          Top = 53
+          Width = 452
+          Height = 19
+          Ctl3D = False
+          DataField = 'NSNFSERV_LINK_DANFE'
+          DataSource = DM1.Src_NS
+          ParentCtl3D = False
+          ReadOnly = True
+          TabOrder = 6
           OnKeyPress = DBEdit3KeyPress
         end
       end
@@ -2808,61 +2873,86 @@ inherited Frm_NS: TFrm_NS
           item
             Expanded = False
             FieldName = 'NSNUMERO'
+            Title.Alignment = taCenter
+            Visible = True
+          end
+          item
+            Expanded = False
+            FieldName = 'NSNFSERV_NUMNF'
+            Title.Alignment = taCenter
+            Width = 94
+            Visible = True
+          end
+          item
+            Expanded = False
+            FieldName = 'NSNFCE_NUMERO'
+            Title.Alignment = taCenter
+            Width = 100
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSMODELO'
+            Title.Alignment = taCenter
             Width = 47
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSSERIE'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSSUBSER'
+            Title.Alignment = taCenter
             Width = 71
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'razcli'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSTOTNOTA'
+            Title.Alignment = taCenter
             Width = 95
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSDTEMIS'
+            Title.Alignment = taCenter
             Width = 92
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSCODCLI'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSCNPJ'
+            Title.Alignment = taCenter
             Width = 138
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSIE'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'NSCFO1'
+            Title.Alignment = taCenter
             Visible = True
           end>
       end
@@ -2873,7 +2963,7 @@ inherited Frm_NS: TFrm_NS
       object Label86: TLabel
         Left = 0
         Top = 366
-        Width = 316
+        Width = 1037
         Height = 13
         Align = alBottom
         Alignment = taCenter
@@ -2999,9 +3089,9 @@ inherited Frm_NS: TFrm_NS
         NumGlyphs = 2
       end
       object Memo1: TMemo
-        Left = 232
+        Left = 249
         Top = 56
-        Width = 705
+        Width = 677
         Height = 136
         Lines.Strings = (
           'Memo1')
@@ -3013,7 +3103,7 @@ inherited Frm_NS: TFrm_NS
         Width = 121
         Height = 21
         TabOrder = 2
-        Text = '126'
+        Text = '343'
       end
       object cb_ambiente: TComboBox
         Left = 408
@@ -3078,7 +3168,7 @@ inherited Frm_NS: TFrm_NS
         Width = 389
         Height = 21
         TabOrder = 7
-        Text = '52087071244907041000131000000000012626101793240568'
+        Text = '52087072202299715000112000000000004526110303584991'
       end
       object edt_xMotivo: TEdit
         Left = 228
@@ -3122,6 +3212,30 @@ inherited Frm_NS: TFrm_NS
           33333337F3F37F3733333330F08F0F0333333337F7337F7333333330FFFF0033
           33333337FFFF7733333333300000033333333337777773333333}
         NumGlyphs = 2
+      end
+      object cb_base64: TCheckBox
+        Left = 56
+        Top = 120
+        Width = 97
+        Height = 17
+        Caption = 'Base 64'
+        Checked = True
+        State = cbChecked
+        TabOrder = 11
+      end
+      object cb_versao: TComboBox
+        Left = -2
+        Top = 88
+        Width = 244
+        Height = 21
+        ItemHeight = 13
+        ItemIndex = 0
+        TabOrder = 12
+        Text = 'Simples Nacional antes 01/11/2026'
+        Items.Strings = (
+          'Simples Nacional antes 01/11/2026'
+          'Simples Nacional a partir 01/11/2026'
+          'Regime Normal')
       end
     end
     object tsBaixar: TTabSheet
@@ -3176,7 +3290,7 @@ inherited Frm_NS: TFrm_NS
         Width = 121
         Height = 21
         TabOrder = 2
-        Text = '126'
+        Text = '359'
       end
       object cb_url_amb: TComboBox
         Left = 408
@@ -3199,6 +3313,17 @@ inherited Frm_NS: TFrm_NS
         Lines.Strings = (
           'Memo1')
         TabOrder = 4
+      end
+    end
+    object TabSheet1: TTabSheet
+      Caption = 'TabSheet1'
+      ImageIndex = 9
+      object Memo_xml: TMemo
+        Left = 32
+        Top = 16
+        Width = 881
+        Height = 345
+        TabOrder = 0
       end
     end
   end
@@ -3611,9 +3736,9 @@ inherited Frm_NS: TFrm_NS
       NumGlyphs = 2
     end
     object BitBtn1: TBitBtn
-      Left = 360
+      Left = 347
       Top = 48
-      Width = 75
+      Width = 68
       Height = 25
       Caption = 'BitBtn1'
       TabOrder = 12
@@ -3746,6 +3871,33 @@ inherited Frm_NS: TFrm_NS
         33333337F3F37F3733333330F08F0F0333333337F7337F7333333330FFFF0033
         33333337FFFF7733333333300000033333333337777773333333}
       NumGlyphs = 2
+    end
+    object BitBtn4: TBitBtn
+      Left = 371
+      Top = 37
+      Width = 68
+      Height = 25
+      Caption = 'BitBtn1'
+      TabOrder = 18
+      OnClick = BitBtn1Click
+    end
+    object BitBtn5: TBitBtn
+      Left = 432
+      Top = 48
+      Width = 75
+      Height = 25
+      Caption = 'Consultar'
+      TabOrder = 19
+      OnClick = BitBtn5Click
+    end
+    object BitBtn6: TBitBtn
+      Left = 88
+      Top = 45
+      Width = 75
+      Height = 25
+      Caption = 'Consultar'
+      TabOrder = 20
+      OnClick = BitBtn6Click
     end
   end
   object SaveDialog1: TSaveDialog

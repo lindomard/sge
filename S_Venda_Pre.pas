@@ -2274,7 +2274,7 @@ uses S_DM1,   func, func_excecoes, S_DM2, S_DM4, Func2,
   s_Nfe_Aguarde, s_impressora_escolher, s_NFCE_Impressao,
   s_Venda_Pre_Formas, S_Agde, s_GerarPedidoFilhos, s_Venda_Pre_Defensivo,
   S_Trocas, s_verifica_tef, uPayGoAPI, uPayGoTypes, uToast, s_CancelarTef,
-  s_venda_paygo;
+  s_venda_paygo, s_pos, s_venda_pos;
 
 var
     form_PromVal_ped_02: TFrm_PromVal;
@@ -34315,6 +34315,37 @@ end;
 procedure TFrm_Venda_Pre.sbnNFCEClick(Sender: TObject);
 var
 mVerificarTef: tVerificaTef;
+
+   function fExisteFormasTef(pIdNew: Integer): boolean;
+
+   var
+      query_fpgto: tQuery;
+   begin
+
+
+
+   result:=false;
+   query_fpgto:=TQuery.create(nil);
+   query_fpgto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+   query_fpgto.SQL.ADD('SELECT sum(case when PFPVINCULO IN ('+inttostr(mCartaoCreditoPos)+','+inttostr(mCartaoDebitoPos)+','+inttostr(mPixPos)+') THEN PFPVALOR ELSE 0 END) as total ');
+   query_fpgto.SQL.ADD('  FROM CADPFP  WHERE PFPID_PED01_NEW ='+intToStr(pIdNew)
+                      +' and length(NVL(PFPNSU_NUMERO_AUTORIZACAO,'+quotedstr(' ')+'))<2 ');
+
+   try
+      query_fpgto.open;
+      result:=query_fpgto.fields[0].asfloat>0;
+   except on e : exception do
+      begin
+      ex_erroSql_Novo(query_fpgto,111,'SGE','CADPFP');
+      result:=false;
+      end;
+      end;
+   query_fpgto.close;
+   freeandnil(query_fpgto);
+
+   end;
+
+
 begin
 if not fValidarCheckout then
    exit;
@@ -34333,6 +34364,7 @@ if mVenda_GP.mPed1_Codemp>100 then
    end;
 
 
+
 mVerificarTef:=tVerificaTef.Create;
 
 fValidarXPag(mVenda_GP.mPed1_Tipo_Ped);
@@ -34343,6 +34375,22 @@ mVerificarTef.mDadosPedidoBuscar.pIdNew      := mVenda_GP.mPed1_id_new_000;
 
 mVerificarTef.mDadosPedidoBuscar.ptotliq    := valfloat(edt_totliq.Text);
 mVerificarTef.mDadosPedidoBuscar.pcodcli    := valfloat(edt_codcli.Text);
+
+if CB_POSCIELO.Checked then
+   begin
+   if fExisteFormasTef(mVenda_GP.mPed1_id_new_000) then
+      begin
+      Application.CreateForm(tFrm_venda_Pos, Frm_Venda_pos);
+      frm_Venda_pos.fPopularCadpfp(mVenda_GP.mPed1_id_new_000);
+      frm_Venda_pos.ShowModal;
+      freeandnil(frm_Venda_pos);
+      end;
+   if fExisteFormasTef(mVenda_GP.mPed1_id_new_000) then
+      begin
+      MessageDlg('Nao Foi possivel passar os cartaos POS',mtWarning,[mbOk],0);
+      exit;
+      end;
+   end;
 
 
 mVerificarTef.fEmitirReemitirNFCE(mVerificarTef.mDadosPedidoBuscar);
@@ -35085,6 +35133,7 @@ fAjustarTop(sbnOrdemProducao);
 fAjustarTop(sbnLaudo);
 fAjustarTop(bbSitOrdemProducao);
 fAjustarTop(sbnGerenciadorTef);
+fAjustarTop(sbnConfigPosCielo);
 fAjustarTop(bbSair);
 
 
@@ -36517,15 +36566,13 @@ fAjustarBotoesTop;
 end;
 procedure TFrm_Venda_Pre.sbnConfigPosCieloClick(Sender: TObject);
 begin
-Application.CreateForm(TFrm_Venda_PayGo, Frm_Venda_PayGo);
-Frm_Venda_PayGo.tsVendas.TabVisible:=false;
-Frm_Venda_PayGo.tsReceb.TabVisible:=false;
-Frm_Venda_PayGo.tsSeqTef.TabVisible:=false;
-Frm_Venda_PayGo.tsConfiguracaoTef.TabVisible:=false;
-Frm_Venda_PayGo.ShowModal;
+
+Application.CreateForm(TFrm_pos, Frm_pos);
+frm_pos.FormStyle:=fsNormal;
+Frm_pos.ShowModal;
 
 
-FreeAndNil(Frm_Venda_PayGo);
+FreeAndNil(Frm_pos);
 end;
 
 

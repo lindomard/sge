@@ -3775,6 +3775,7 @@ end;
 
 procedure TFrm_Seg.sbn_salvarnfe01Click(Sender: TObject);
 begin
+mendip_Servidor_nfe_ativo:='';
 mNFE_HostName:=edt_servnfe.Text;
 fDeletaPadroes(0,'_principal','SERVNFE');
 fGravaPadroes(0,'SERVNFE'    ,'text'   ,'_principal',edt_servnfe.Text);
@@ -4120,6 +4121,7 @@ end;
 
 procedure TFrm_Seg.sbn_salvarnfe02Click(Sender: TObject);
 begin
+mendip_Servidor_nfe_ativo:='';
 fDeletaPadroes(0,'_principal','SERVNFE02');
 fGravaPadroes(0,'SERVNFE02'    ,'text'   ,'_principal',edt_servnfe02.Text);
 MessageDlg('gravado OK!',mtInformation,[mbOk],0);
@@ -4128,6 +4130,7 @@ end;
 
 procedure TFrm_Seg.sbn_salvarnfe03Click(Sender: TObject);
 begin
+mendip_Servidor_nfe_ativo:='';
 fDeletaPadroes(0,'_principal','SERVNFE03');
 fGravaPadroes(0,'SERVNFE03'    ,'text'   ,'_principal',edt_servnfe03.Text);
 MessageDlg('gravado OK!',mtInformation,[mbOk],0);

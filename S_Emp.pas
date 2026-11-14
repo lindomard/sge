@@ -3,7 +3,7 @@
 08	NIT	Número de Identificação do Trabalhador, Pis, Pasep, SUS	N	011	-
 }
 
-unit S_Emp;     
+unit S_Emp;
 
 interface
 
@@ -297,7 +297,6 @@ type
     procedure edt_fone_destExit(Sender: TObject);
     procedure BitBtn2Click(Sender: TObject);
     procedure btnTextToNrClick(Sender: TObject);
-    procedure DBE_EMP_CODTRIB_NACKeyPress(Sender: TObject; var Key: Char);
     procedure Tb_EmpCnaeBeforePost(DataSet: TDataSet);
     procedure DBE_ECNAE_CST_PIS_COFINS_13KeyPress(Sender: TObject;
       var Key: Char);
@@ -433,7 +432,6 @@ procedure TFrm_Emp.INCLUIRClick(Sender: TObject);
 begin
   inherited;
 tsContador.Enabled:=true;
-TsNfse.Enabled:=true;
 tsCadcnae.Enabled:=true;
 DM2.Tb_Emp.Append;
 DM2.Tb_EmpDATACAD.Value:=pdatasis;
@@ -460,7 +458,6 @@ PC1.ActivePageIndex:=0;
    DBEdit8.Enabled := True;
 tsContador.Enabled:=true;
 
-TsNfse.Enabled:=true;
 tsCadcnae.Enabled:=true;
 DM2.Tb_Emp.Edit;
 DM2.Tb_EmpDATAALT.Value:=pdatasis;
@@ -498,7 +495,6 @@ if emp_oper=0 then
    bbCriarParam.Click;
    
 tsContador.Enabled:=false;
-TsNfse.Enabled    :=false;
 tsCadcnae.Enabled:=false;
 cancelar.Click;
 end;
@@ -1143,7 +1139,6 @@ begin
   inherited;
 DM2.Tb_Emp.Cancel;
 tsContador.Enabled:=false;
-TsNfse.Enabled    :=false;
 tsCadcnae.Enabled:=false;
 emp_oper:=0;
 end;
@@ -1705,21 +1700,6 @@ begin
    lblNumber.Caption := output;
  End;
 
-procedure TFrm_Emp.DBE_EMP_CODTRIB_NACKeyPress(Sender: TObject;
-  var Key: Char);
-begin
-  inherited;
-if ((key in ['A'..'Z']) or (key in ['a'..'z']) or (key='%')) then
-  begin
-  if (dm2.Tb_Emp.State in [dsEdit,dsInsert]) then
-     begin
-     dm2.Tb_EmpEMP_CODTRIB_NAC.AsString:=fChamaPesqTribNac(0,'_venda',key);
-     key:=#0;
-     end;
-  end
-
-end;
-
 procedure TFrm_Emp.Tb_EmpCnaeBeforePost(DataSet: TDataSet);
 begin
   inherited;
@@ -2136,6 +2116,9 @@ Tb_EmpCnae.sql.Add('sELECT T1.*,CNAE_NOME AS nomecnae '
                   +' where  ECNAE_ID_EMP='+IntToStr(pCodEmp));
 try
    Tb_EmpCnae.open;
+//if codusr=1111 then
+//   ex_erroSql_Novo(Tb_EmpCnae,2045,'SGE','CADEMP_CNAE');
+
 except on e : exception do
    begin
    ex_erroSql_Novo(Tb_EmpCnae,2045,'SGE','CADEMP_CNAE');

@@ -1,8 +1,8 @@
 object DM1: TDM1
   OldCreateOrder = False
   OnCreate = DataModuleCreate
-  Left = 302
-  Top = 19
+  Left = 484
+  Top = 180
   Height = 701
   Width = 998
   object Tb_Emp: TQuery
@@ -432,23 +432,6 @@ object DM1: TDM1
       FieldName = 'EMP_WHATSAPP_ID'
       Origin = 'SG_ASSOC.CADEMP.EMP_WHATSAPP_ID'
       Size = 30
-    end
-    object Tb_EmpEMP_CODTRIB_MUN: TStringField
-      FieldName = 'EMP_CODTRIB_MUN'
-      Origin = 'SG_ASSOC.CADEMP.EMP_CODTRIB_MUN'
-      Size = 10
-    end
-    object Tb_EmpEMP_CODTRIB_NAC: TStringField
-      FieldName = 'EMP_CODTRIB_NAC'
-      Size = 10
-    end
-    object Tb_EmpEMP_REG_AP_TRIB_SN: TStringField
-      FieldName = 'EMP_REG_AP_TRIB_SN'
-      Size = 1
-    end
-    object Tb_EmpEMP_REG_ESP_TRIB: TStringField
-      FieldName = 'EMP_REG_ESP_TRIB'
-      Size = 1
     end
   end
   object SG_ASSOC: TDatabase
@@ -8979,6 +8962,7 @@ object DM1: TDM1
       Size = 50
     end
     object Tb_NsNSNFSERV_NUMNF: TFloatField
+      DisplayLabel = 'Numero NFS-e'
       FieldName = 'NSNFSERV_NUMNF'
       Origin = 'SG_ASSOC.CADNS.NSNFSERV_NUMNF'
     end
@@ -9046,6 +9030,7 @@ object DM1: TDM1
       FieldName = 'NSNFCE_DATA'
     end
     object Tb_NsNSNFCE_NUMERO: TFloatField
+      DisplayLabel = 'Numero NFCe'
       FieldName = 'NSNFCE_NUMERO'
     end
     object Tb_NsNSNFCE_CHV_ACESSO: TStringField
@@ -9089,6 +9074,14 @@ object DM1: TDM1
     end
     object Tb_NsNSNFSERV_NUMNF_RPS: TFloatField
       FieldName = 'NSNFSERV_NUMNF_RPS'
+    end
+    object Tb_NsNSNFSERV_CH_ACESSO: TStringField
+      FieldName = 'NSNFSERV_CH_ACESSO'
+      Size = 60
+    end
+    object Tb_NsNSNFSERV_LINK_DANFE: TStringField
+      FieldName = 'NSNFSERV_LINK_DANFE'
+      Size = 254
     end
   end
   object Src_NS: TDataSource
@@ -19746,10 +19739,6 @@ object DM1: TDM1
       '  ,EMP_AUTXML_CNPJCPF = :EMP_AUTXML_CNPJCPF'
       '  ,EMP_WHATSAPP_AUTO = :EMP_WHATSAPP_AUTO'
       '  ,EMP_WHATSAPP_ID = :EMP_WHATSAPP_ID'
-      '  ,EMP_CODTRIB_MUN = :EMP_CODTRIB_MUN'
-      '  ,EMP_CODTRIB_NAC = :EMP_CODTRIB_NAC'
-      '  ,EMP_REG_AP_TRIB_SN = :EMP_REG_AP_TRIB_SN'
-      '  ,EMP_REG_ESP_TRIB = :EMP_REG_ESP_TRIB'
       ''
       ''
       'where'
@@ -19786,10 +19775,7 @@ object DM1: TDM1
         ' EMP_CONT_FAX, '
       '   EMP_CONT_EMAIL, EMP_IND_NAT_PJ, EMP_IND_ATIV, EMP_CPF_RESPONS'
       '   ,EMP_AUTXML_CNPJCPF'
-      
-        ',EMP_WHATSAPP_AUTO,EMP_WHATSAPP_ID,EMP_CODTRIB_MUN,EMP_CODTRIB_N' +
-        'AC'
-      ', EMP_REG_AP_TRIB_SN ,EMP_REG_ESP_TRIB'
+      ',EMP_WHATSAPP_AUTO,EMP_WHATSAPP_ID'
       ''
       ')'
       'values'
@@ -19825,10 +19811,7 @@ object DM1: TDM1
         ' :EMP_IND_NAT_PJ,'
       '   :EMP_IND_ATIV, :EMP_CPF_RESPONS'
       '   ,:EMP_AUTXML_CNPJCPF'
-      
-        ',:EMP_WHATSAPP_AUTO,:EMP_WHATSAPP_ID,:EMP_CODTRIB_MUN,:EMP_CODTR' +
-        'IB_NAC'
-      ', :EMP_REG_AP_TRIB_SN, :EMP_REG_ESP_TRIB'
+      ',:EMP_WHATSAPP_AUTO,:EMP_WHATSAPP_ID'
       ')')
     DeleteSQL.Strings = (
       'delete from CADEMP'
@@ -20968,6 +20951,8 @@ object DM1: TDM1
       ',NSID_PED01_NEW = :NSID_PED01_NEW'
       ',NSNFSERV_NUMNF_RPS = :NSNFSERV_NUMNF_RPS'
       ',NSNFSERV_SERIE = :NSNFSERV_SERIE'
+      ',NSNFSERV_CH_ACESSO = :NSNFSERV_CH_ACESSO'
+      ',NSNFSERV_LINK_DANFE = :NSNFSERV_LINK_DANFE'
       ''
       'where'
       '  NSCODEMP = :OLD_NSCODEMP and'
@@ -21037,6 +21022,9 @@ object DM1: TDM1
       ',NSID_PED01_NEW'
       ',NSNFSERV_NUMNF_RPS'
       ',NSNFSERV_SERIE'
+      ',NSNFSERV_CH_ACESSO'
+      ',NSNFSERV_LINK_DANFE'
+      ''
       ''
       '   )'
       'values'
@@ -21122,8 +21110,8 @@ object DM1: TDM1
       ',:NSID_PED01_NEW'
       ',:NSNFSERV_NUMNF_RPS'
       ',:NSNFSERV_SERIE'
-      ''
-      ''
+      ',:NSNFSERV_CH_ACESSO'
+      ',:NSNFSERV_LINK_DANFE'
       '   )')
     DeleteSQL.Strings = (
       'delete from CADNS'
@@ -27941,8 +27929,8 @@ object DM1: TDM1
         Name = 'STATUS'
         DataType = ftFloat
       end>
-    Left = 80
-    Top = 4
+    Left = 72
+    Top = 12
     object Qr_EventoCODNOV: TFloatField
       FieldName = 'CODNOV'
     end

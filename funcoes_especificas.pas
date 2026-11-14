@@ -11,7 +11,58 @@ uses Forms, SysUtils, Dialogs, Mask, DB, DBTables, Messages, Windows ,Classes,st
      IdHashMessageDigest, idHash, FMTBcd, Provider,  DBClient, SqlExpr
      , ScktComp,S_Ocorrencias,IdCoderMIME;
 
+type
+  TFormaPagamentoItem = record
+    Codigo: Integer;
+    Descricao: string;
+  end;     
 
+
+const
+  TOTAL_FORMAS_PAGAMENTO = 40;
+
+  FORMAS_PAGAMENTO: array[0..TOTAL_FORMAS_PAGAMENTO - 1] of TFormaPagamentoItem = (
+    (Codigo: 1; Descricao: 'Dinheiro'),
+    (Codigo: 2; Descricao: 'Cheque A Vista'),
+    (Codigo: 3; Descricao: 'Cheque Rede'),
+    (Codigo: 4; Descricao: 'Cartao Visa'),
+    (Codigo: 5; Descricao: 'Cartao Amex'),
+    (Codigo: 6; Descricao: 'Cartao RedeCard'),
+    (Codigo: 7; Descricao: 'TecBan'),
+    (Codigo: 8; Descricao: 'Devoluções'),
+    (Codigo: 9; Descricao: 'Convênio'),
+    (Codigo: 10; Descricao: 'Troco'),
+    (Codigo: 11; Descricao: 'Dep.C/C'),
+    (Codigo: 12; Descricao: 'Ordem Pgto'),
+    (Codigo: 13; Descricao: 'Financeira'),
+    (Codigo: 14; Descricao: 'Outros'),
+    (Codigo: 15; Descricao: 'Cheque Pre-Datado'),
+    (Codigo: 16; Descricao: 'Outros Cartoes'),
+    (Codigo: 17; Descricao: 'Cob.Bancaria'),
+    (Codigo: 18; Descricao: 'Cartões Hipercard'),
+    (Codigo: 19; Descricao: 'Cheque Terceiros'),
+    (Codigo: 20; Descricao: 'Nota de Crédito'),
+    (Codigo: 21; Descricao: 'Cartao Credito'),
+    (Codigo: 22; Descricao: 'Cartao Debito'),
+    (Codigo: 23; Descricao: 'Cartao TEF/Pindad Credito'),
+    (Codigo: 24; Descricao: 'Cartao TEF/Pindad Debito'),
+    (Codigo: 25; Descricao: 'Credito Loja'),
+    (Codigo: 26; Descricao: 'Vale Alimentacao'),
+    (Codigo: 27; Descricao: 'Vale Refeicao'),
+    (Codigo: 28; Descricao: 'Vale Presente'),
+    (Codigo: 29; Descricao: 'Vale Combustivel'),
+    (Codigo: 30; Descricao: 'Boleto Bancario'),
+    (Codigo: 31; Descricao: 'PIX - Pagamento Instantaneo'),
+    (Codigo: 32; Descricao: 'Transferencia Bancaria Carteira digital'),
+    (Codigo: 33; Descricao: 'Programa Fidelidade, CashBack, Credito Virtual(TED)'),
+    (Codigo: 34; Descricao: 'PIX - TEF/Pindad'),
+    (Codigo: 35; Descricao: 'TED'),
+    (Codigo: 36; Descricao: 'Cartao POS-Smart Cielo Credito'),
+    (Codigo: 37; Descricao: 'Cartao POS-Smart Cielo Debito'),
+    (Codigo: 38; Descricao: 'PIX - POS'),
+    (Codigo: 90; Descricao: 'Sem Pagamento'),
+    (Codigo: 99; Descricao: 'Outros')
+  );
 const
  mNSE_OPERACAO_CANCELAMENTO='CANCELAMENTO';
  mNSE_OPERACAO_INUTILIZACAO='INUTILIZACAO';
@@ -19,6 +70,8 @@ const
  mNSE_OPERACAO_NFCE='NFCE';
  mNSE_OPERACAO_NFS='NFS';
  mNSE_OPERACAO_NFE_CARCOR='NFE_CARCOR';
+
+
 
 function fExisteAplicacaoExternaJava: boolean;
 function fbuscarValorCampoWhatsApp(pArquivo,pcampo,ptag: String): String;
@@ -1228,4 +1281,5 @@ if not fExecutarComandoSQL(true,mComando,mMotivo,1219) then
 
 
 end;
+
 end.

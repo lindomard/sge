@@ -2107,7 +2107,7 @@ object Frm_Par: TFrm_Par
             ParentFont = False
           end
           object Label55: TLabel
-            Left = 187
+            Left = 170
             Top = 18
             Width = 24
             Height = 13
@@ -2264,7 +2264,7 @@ object Frm_Par: TFrm_Par
           object edtnf_chave: TEdit
             Left = 133
             Top = 15
-            Width = 51
+            Width = 31
             Height = 19
             TabStop = False
             Ctl3D = False
@@ -2279,12 +2279,12 @@ object Frm_Par: TFrm_Par
             TabOrder = 3
           end
           object edtnf_serie: TEdit
-            Left = 213
+            Left = 197
             Top = 16
-            Width = 25
+            Width = 38
             Height = 19
             Ctl3D = False
-            MaxLength = 3
+            MaxLength = 4
             ParentCtl3D = False
             TabOrder = 4
           end

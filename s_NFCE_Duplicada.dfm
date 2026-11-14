@@ -11,6 +11,7 @@ object Frm_NFCE_Duplicada: TFrm_NFCE_Duplicada
   Font.Name = 'Tahoma'
   Font.Style = [fsBold]
   OldCreateOrder = False
+  OnCreate = FormCreate
   OnShow = FormShow
   PixelsPerInch = 96
   TextHeight = 13
@@ -108,7 +109,7 @@ object Frm_NFCE_Duplicada: TFrm_NFCE_Duplicada
       AutoSize = False
       Caption = 'Chave de Acesso:'
     end
-    object Label7: TLabel
+    object lbl_cnf: TLabel
       Left = 560
       Top = 7
       Width = 41

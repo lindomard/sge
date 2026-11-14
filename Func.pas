@@ -10,7 +10,9 @@ uses Forms, SysUtils, Dialogs, Mask, DB, DBTables, Messages, Windows ,Classes,st
      RlPrinters,
      jpeg,MMSystem,IdHTTP,ComObj, DBCtrls,RLRichText, TlHelp32, WinSvc, ADODB,zip,
      IdHashMessageDigest, idHash, FMTBcd, Provider,  DBClient, SqlExpr
-     , ScktComp,S_Ocorrencias,dateutils;
+     , ScktComp,S_Ocorrencias,dateutils,
+    EncdDecd; // Unidade padrão do Delphi 7 para codificação/decodificação Base64
+
 
 type
     B_word = Array [0..1]  of string;
@@ -751,10 +753,12 @@ function fStringtodateTimeNovo(mdata,pHora: String): TdateTime;
 function MemoryStreamToString(M: TMemoryStream): string;
 function fRetirarEspacosDuplos(pTexto: String): String;
 
+function fPegarPrimeiroNome(const NomeCompleto: string): string;
 
 procedure fAtualizarTipoTef;
 
 function ColunaParaLetraExcel(NumeroColuna: Integer): String;
+//procedure ConverterBase64ParaPdf(arqEntraBase64, pdfSaida: string);
 
 //function KillTask(ExeFileName: string): Integer;
 
@@ -768,6 +772,9 @@ function ColunaParaLetraExcel(NumeroColuna: Integer): String;
 
 
 //function MD5DigestToStr_teste(const nDigest:TMD5Digest): string;
+
+
+
 
 
 var
@@ -1040,8 +1047,8 @@ pMascHora :String='99:99:99 ';
 // ppconsemp: Boolean=True;                
  pexec2        :Boolean=False;
  pexecutar     :Boolean=False;
- pversao       :String='2.5.443';
- pver_Trig     :String='1.4.133';
+ pversao       :String='2.5.450';
+ pver_Trig     :String='1.4.134';
  pver_constraint    :String='1.0.16';
  pGrupo_Versao :String='1.0.0';
  pfuso_horario :string='-03:00';
@@ -17362,6 +17369,24 @@ begin
     NumeroColuna := (NumeroColuna - 1) div 26;
   end;
 end;
+
+
+function fPegarPrimeiroNome(const NomeCompleto: string): string;
+var
+  NomeLimpo: string;
+  PosicaoEspaco: Integer;
+begin
+  NomeLimpo := Trim(NomeCompleto);
+  PosicaoEspaco := Pos(' ', NomeLimpo);
+
+  if PosicaoEspaco > 0 then
+    Result := Copy(NomeLimpo, 1, PosicaoEspaco - 1)
+  else
+    Result := NomeLimpo; // Retorna a própria string caso exista apenas um nome
+end;
+
 end.
+
+
 
 

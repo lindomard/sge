@@ -25,18 +25,21 @@ type
     bbSair: TBitBtn;
     Label6: TLabel;
     edt_ch_Acesso: TEdit;
-    Label7: TLabel;
+    lbl_cnf: TLabel;
     edt_cnf_ant: TEdit;
     procedure bbSairClick(Sender: TObject);
     procedure GRAVARClick(Sender: TObject);
     procedure edt_numnf_novoExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
   private
     { Private declarations }
   public
     { Public declarations }
     mAtualizarNFE: Boolean;
+    mOrigem: Integer; // 0 -nfce 1-nfse
   end;
+
 
 var
   Frm_NFCE_Duplicada: TFrm_NFCE_Duplicada;
@@ -66,6 +69,15 @@ procedure TFrm_NFCE_Duplicada.FormShow(Sender: TObject);
 begin
    SetWindowPos(handle, HWND_TOPMOST, Left, Top,Width,Height, 0);
    SetWindowPos(handle, HWND_NOTOPMOST, Left, Top,Width, Height, 0);
+   if mOrigem=1 then
+      begin
+      Frm_NFCE_Duplicada.label1.Caption:='Erro no NFS-E com possivel correção';
+      end
+   else
+      Frm_NFCE_Duplicada.label1.Caption:='Erro no NFC-E com possivel correção';
+
+lbl_cnf.Visible     := morigem=1;
+edt_cnf_ant.Visible := lbl_cnf.Visible;
 
 end;
 
@@ -82,6 +94,12 @@ else
    mAtualizarNFE:=true;
    close;
    end;
+
+end;
+
+procedure TFrm_NFCE_Duplicada.FormCreate(Sender: TObject);
+begin
+mOrigem:=0;
 
 end;
 

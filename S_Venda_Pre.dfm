@@ -872,7 +872,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
       Top = 1
       Width = 898
       Height = 160
-      ActivePage = tsProcessos
+      ActivePage = tsConfigMasterContinua
       Align = alTop
       TabOrder = 0
       TabStop = False
@@ -2311,7 +2311,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
               Top = 19
               Width = 456
               Height = 21
-              ItemHeight = 13
+              ItemHeight = 0
               MaxLength = 254
               TabOrder = 1
               OnChange = edt_tpc_tipos_cortesChange
@@ -5566,7 +5566,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
             Top = 32
             Width = 150
             Height = 21
-            ItemHeight = 13
+            ItemHeight = 0
             TabOrder = 0
             OnClick = cb_impressoraClick
           end

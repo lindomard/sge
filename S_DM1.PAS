@@ -4204,10 +4204,8 @@ type
     Tb_ProPDSERV_IRRF_ALIQ: TFloatField;
     Tb_ProPDSERV_IRRF_RED: TFloatField;
     Tb_FPFPVINCULO_TPAG: TFloatField;
-    Tb_EmpEMP_CODTRIB_MUN: TStringField;
-    Tb_EmpEMP_CODTRIB_NAC: TStringField;
-    Tb_EmpEMP_REG_AP_TRIB_SN: TStringField;
-    Tb_EmpEMP_REG_ESP_TRIB: TStringField;
+    Tb_NsNSNFSERV_CH_ACESSO: TStringField;
+    Tb_NsNSNFSERV_LINK_DANFE: TStringField;
     procedure Tb_FuncaoBeforeInsert(DataSet: TDataSet);
     procedure Tb_CliAfterInsert(DataSet: TDataSet);
     procedure Tb_CliBeforeInsert(DataSet: TDataSet);
@@ -5312,9 +5310,9 @@ if Trim(Tb_NsNSCFO2.Value)<>'' then
    DM1.Query1.Open;
    Tb_Nsnomcfo2.Value:=DM1.Query1.Fields[0].AsString;
    end;
-if DM1.Tb_NsNSNFSERV_DATHORREC.AsDateTime<=pdatanula then
+if DM1.Tb_NsNSNFSERV_DATHORREC.AsDateTime>=pdatanula then
    DM1.Tb_Nsnfes_data_hora_rec.AsString:=FormatDateTime(fdathor,DM1.Tb_NsNSNFSERV_DATHORREC.AsDateTime);
-if DM1.Tb_NsNSNFSERV_DATHORCANC.AsDateTime<=pdatanula then
+if DM1.Tb_NsNSNFSERV_DATHORCANC.AsDateTime>=pdatanula then
    DM1.Tb_Nsnfes_data_hora_canc.AsString:=FormatDateTime(fdathor,DM1.Tb_NsNSNFSERV_DATHORCANC.AsDateTime);
 
 end;

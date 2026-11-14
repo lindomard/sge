@@ -71,7 +71,7 @@ const
 
   mCreditoPos = 'CREDITO POS';
   mDebitoPos = 'DEBITO POS';
-  mPixPos = 'PIX POS';
+  mPixPosCT = 'PIX POS';
 
 
 
@@ -131,7 +131,7 @@ query_fp.sql.Add('select rownum as ORDEM, PFPID_NEW, PFPNOMFOR,PFPFORMA,PFPVALOR
                 +'      WHEN FPVINCULO=24 THEN '+QuotedStr(mPixTef)
                 +'      WHEN FPVINCULO=36 THEN '+QuotedStr(mCreditoPos)
                 +'      WHEN FPVINCULO=37 THEN '+QuotedStr(mDebitoPos)
-                +'      WHEN FPVINCULO=38 THEN '+QuotedStr(mPixPos)
+                +'      WHEN FPVINCULO=38 THEN '+QuotedStr(mPixPosCT)
                 +'      ELSE '+quotedstr('')+' END AS VINCULO '
                 +' ,PFPSTATUS, case when PFPSTATUS=8 THEN '+QuotedStr('TEF Estornado')
                 +'                  when PFPSTATUS=9 THEN '+QuotedStr('POS Estornado')

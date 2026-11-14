@@ -6,7 +6,8 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs,db,dbtables,func,S_DM1, S_C, DBCtrls, StdCtrls, Grids, DBGrids,
   ComCtrls, Mask, Buttons, ExtCtrls,lerarq,S_VisNF,s_NFE,
-  xmldom, XMLIntf, msxmldom, ADODB,XMLDoc, RxDBComb, ToolEdit,ShellAPI;
+  xmldom, XMLIntf, msxmldom, ADODB,XMLDoc, RxDBComb, ToolEdit,ShellAPI,
+  OleCtrls, SHDocVw;
 
 type
   TFrm_NS = class(TFrm_C)
@@ -326,6 +327,18 @@ type
     bbBaixarNfse: TBitBtn;
     bbVisualiarNFSe: TBitBtn;
     bbSalvarNFSe: TBitBtn;
+    cb_base64: TCheckBox;
+    BitBtn4: TBitBtn;
+    Label115: TLabel;
+    DBE_NSNFSERV_CH_ACESSO: TDBEdit;
+    Label116: TLabel;
+    DBE_NSNFSERV_LINK_DANFE: TDBEdit;
+    WebBrowser1: TWebBrowser;
+    BitBtn5: TBitBtn;
+    BitBtn6: TBitBtn;
+    TabSheet1: TTabSheet;
+    Memo_xml: TMemo;
+    cb_versao: TComboBox;
     procedure BBnAtuClick(Sender: TObject);
     procedure INCLUIRClick(Sender: TObject);
     procedure ALTERARClick(Sender: TObject);
@@ -378,6 +391,8 @@ type
     procedure bbBaixarNfseClick(Sender: TObject);
     procedure bbVisualiarNFSeClick(Sender: TObject);
     procedure bbSalvarNFSeClick(Sender: TObject);
+    procedure BitBtn5Click(Sender: TObject);
+    procedure BitBtn6Click(Sender: TObject);
   private
     { Private declarations }
     mIdNewBotoes: integer;
@@ -408,6 +423,20 @@ type
     procedure fAtualizarDadosNFSe(pIdNewns: Integer);
 
 
+    function fAtualizarLink(pIdNew: Integer): boolean;
+
+
+
+    procedure fConsultarUrlNFSe;
+
+
+    procedure fConsultarUrlNFSeNovo;
+
+
+
+
+
+
   public
     { Public declarations }
 
@@ -423,7 +452,7 @@ implementation
 
 uses S_DM4, S_CFO, S_DM2, Func2, S_DM1_ADO, S_NFE_Impressao, S_PedCli,
   S_EnviarEmail, S_Agde, S_Ocorrencias, S_Informacoes, func_emitir_notas,
-  func_excecoes, S_EmitirNF, s_nfse;
+  func_excecoes, S_EmitirNF, s_nfse, s_DanfeNFSe, s_Nfe_Aguarde;
 
 {$R *.dfm}
 
@@ -600,8 +629,9 @@ begin
   CAMPO.ItemIndex:=2;
   Edit1.text:=formatdatetime(fdt2, date);
 
-  tsBaixar.Visible:=false;
-  tsConsultas.Visible:=false;
+  tsBaixar.TabVisible:=false;
+  tsConsultas.TabVisible:=false;
+  TabSheet1.TabVisible:=false;
 
   DBNavigator1.DataSource := DM1.Src_NS;
   DBGrid1.DataSource := DM1.Src_NS;
@@ -1663,8 +1693,8 @@ if opd1.Execute then
                             +' NSNFE_XML_CLIENTE=:NFE_XML_CLIENTE ');
    adoQuery_temp.SQL.Add(' where NSCHAVEP=:CHAVE '
                             +' and NSLOTSEQ_CP=:CHAVE_ANO '
-                            +' and NSCODEMP=:CODEMP '
-                            +'  and NSTIPO<2 ' );
+                            +' and NSCODEMP=:CODEMP ');
+//                            +'  and NSTIPO<2 ' );
    adoQuery_temp.Parameters.ParamByName('NFE_XML_CLIENTE').LoadFromFile(opd1.FileName,ftMemo);
    adoQuery_temp.Parameters.ParamByName('CHAVE').Value:=DM1.Tb_NsNSCHAVEP.AsInteger;
    adoQuery_temp.Parameters.ParamByName('CHAVE_ANO').Value:=DM1.Tb_NsNSLOTSEQ_CP.AsInteger;
@@ -2479,15 +2509,26 @@ procedure TFrm_NS.BitBtn2Click(Sender: TObject);
 var
   mResposta: TResposta;
   mNfse: tNfse;
+  mNomeArqSaida: String;
 begin
   inherited;
 mNfse :=tNfse.create;;
+if cb_versao.ItemIndex=0 then
+   mResposta:=mNfse.fConsultarNfseSimplesAntes31102026(valint(edt_numnf.text),inttostr(cb_ambiente.itemindex+1),cb_base64.Checked)
+else if cb_versao.ItemIndex=1 then
+   mResposta:=mNfse.fConsultarNfseSimplesApartir01112026(edt_chNfse.Text,inttostr(cb_ambiente.itemindex+1),cb_base64.Checked)
+else
+   ShowMessage('em construcao');   
 
-mResposta:=mNfse.fConsultarNfse(valint(edt_numnf.text),inttostr(cb_ambiente.itemindex+1),false);
 Memo1.Lines.clear;
 memo1.Lines.Add(mResposta.codigoResp);
 memo1.Lines.Add(mResposta.motivoResp);
-
+{
+if (trim(mResposta.mNomeArqPdf))<>'' then
+   begin
+   fExecutarArquivo(mResposta.mNomeArqPdf);
+   end;
+}
 
 
 freeandnil(mNfse);
@@ -2536,7 +2577,7 @@ begin
   inherited;
  mNfse :=tNfse.create;
 
-mResposta :=  mNfse.fConsultarURL(valint(edt_url_numnfse.text),inttostr(cb_url_amb.itemIndex+1));
+mResposta :=  mNfse.fConsultarURLDesativado(valint(edt_url_numnfse.text),inttostr(cb_url_amb.itemIndex+1));
 Memo_consnfe.Lines.Clear;
 Memo_consnfe.Lines.add('Codigo retorno: '+ mResposta.codigoResp);
 Memo_consnfe.Lines.add('  ');
@@ -2547,7 +2588,7 @@ Memo_consnfe.Lines.add(mResposta.motivoResp);
 mExecutar:=trim(StringReplace(mResposta.motivoResp, 'Url da NFSe encontrado : ','', [rfReplaceAll, rfIgnoreCase]));
 Memo_link.Lines.Clear;
 Memo_link.Lines.add(mExecutar);
-
+{
 // Executa o comando para abrir o link/arquivo
   ShellExecute(
     Handle,                    // Handle da janela atual
@@ -2559,7 +2600,7 @@ Memo_link.Lines.add(mExecutar);
   );
 
 //fExecutarArquivo(mExecutar );
-
+ }
 end;
 
 procedure TFrm_NS.bbBaixarNfseClick(Sender: TObject);
@@ -2609,7 +2650,7 @@ if flfilpad(0,'_NF_SERVICO','NF_TIPO') then
 mNfse :=tNfse.create;;
 
 
-mResposta:=mNfse.fConsultarNfse(DM1.Tb_NsNSNFSERV_NUMNF.AsInteger,mAmbiente,false);
+mResposta:=mNfse.fConsultarNfseSimplesAntes31102026(DM1.Tb_NsNSNFSERV_NUMNF.AsInteger,mAmbiente,false);
 
 
 if (mResposta.xmlCliente<>'') then
@@ -2648,49 +2689,46 @@ end;
 
 procedure TFrm_NS.bbVisualiarNFSeClick(Sender: TObject);
 var
-  mResposta: TResposta;
-  mNfse: tNfse;
-  mAmbiente: String;
-  adoQuery_temp: TADOQuery;
-  mExecutar: String;
+ query_ped: tQuery;
+ mNfse: tNfse;
+
 begin
   inherited;
 
 
-if (not DM1.Tb_Ns.Active) then
+if (not DM1.Tb_Ns.Active) OR (DM1.Tb_NsNSNFSERV_DATHORREC.AsDateTime<=pdatanula) then
    begin
    MessageDlg('Não é uma NFE Válida!',mtWarning,[mbOk],0);
    exit;
    end;
 
-if (DM1.Tb_NsNSNFSERV_NUMNF.AsInteger=0) then
-  fAtualizarDadosNFSe(DM1.Tb_NsNSID_NEW.AsInteger);
+Query_ped:=tQuery.create(nil);
+query_ped.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
 
-if (DM1.Tb_NsNSNFSERV_NUMNF.AsInteger=0) then
+query_ped.sql.add('select P1TPAMB_SERV from cadp01 WHERE P1ID_NEW='+DM1.Tb_NsNSID_PED01_NEW.AsString);
+try
+   query_ped.open;
+except on e : exception do
    begin
-   MessageDlg('Não é uma NFE Válida!',mtWarning,[mbOk],0);
+   ex_erroSql_Novo(query_ped,512,'SGE','CADP01');
+   query_ped.close;
+   FreeAndNil(query_ped);
    exit;
    end;
-
-mAmbiente:='1';
-if flfilpad(0,'_NF_SERVICO','NF_TIPO') then
-   begin
-   mAmbiente:=DM4.Tb_FilPad2FPVALOR.AsString;
    end;
+mNfse :=tNfse.create;
 
-mNfse :=tNfse.create;;
-
-mResposta :=  mNfse.fConsultarURL(DM1.Tb_NsNSNFSERV_NUMNF.AsInteger,mAmbiente);
-mExecutar:=trim(StringReplace(mResposta.motivoResp, 'Url da NFSe encontrado : ','', [rfReplaceAll, rfIgnoreCase]));
-if (mExecutar)='' then
-   begin
-   MessageDlg('Nao foi possivel Visualizar o DANFE '+mResposta.codigoResp+' - ' + mResposta.motivoResp,mtWarning,[mbOk],0);
-   end
+if (dm1.Tb_EmpEMP_OPTSIMPLES.AsInteger<>3) AND (DM1.Tb_NsNSNFSERV_DATHORREC.AsDateTime>StrToDate('30/10/2026'))  then
+   mNfse.fConsultarNfseSimplesApartir01112026(DM1.Tb_NsNSNFSERV_CH_ACESSO.asstring,query_ped.fieldbyname('P1TPAMB_SERV').AsString,true)
 else
    begin
-   fExecutarArquivo(mExecutar);
+   mNfse.fConsultarNfseSimplesAntes31102026(DM1.Tb_NsNSNFSERV_NUMNF.AsInteger,query_ped.fieldbyname('P1TPAMB_SERV').AsString,true)
    end;
-freeandnil(mNfse);
+query_ped.close;
+FreeAndNil(query_ped);
+FreeAndNil(mNfse);
+
+
 end;
 
 procedure TFrm_NS.bbSalvarNFSeClick(Sender: TObject);
@@ -2814,6 +2852,208 @@ freeandnil(query_qru_nfsens);
 flcadns(9,0,0,dm1.Tb_NsNSID_NEW.AsString,pvazio,'') ;
 
 
+end;
+
+
+
+// inicio
+
+
+
+
+function TFrm_NS.fAtualizarLink( pIdNew: Integer): boolean;
+var
+Query_AtuNs: tQuery;
+chaveDeAcesso: String;
+pXml: String;
+begin
+
+Query_AtuNs:=tQuery.Create(Nil);
+
+query_atuNs.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+
+Query_AtuNs.SQL.Clear;
+query_atuns.sql.add('select NSNFE_XML_CLIENTE FROM CADNS WHERE not NSNFE_XML_CLIENTE is null and NSID_NEW = '+inttostr(pIdNew));
+
+try
+   query_atuns.open;
+except on e : exception do
+   begin
+
+   ex_erroSql_Novo(query_atuns,281,'SGE','CADEST');
+   query_atuns.close;
+   freeandnil(query_atuns);
+   result:=false;
+   exit;
+   end;
+   end;
+if query_atuns.IsEmpty then
+   begin
+   Messagedlg('nao possui um xml valido!',mtWarning,[mbOk],0);
+   query_atuns.close;
+   freeandnil(query_atuns);
+   result:=false;
+   exit;
+   end;
+
+pXml:=query_atuns.fieldbyname('NSNFE_XML_CLIENTE').asstring;
+chaveDeAcesso := fPegarChaveDeAcesso(pXml);
+query_atuns.close;
+Query_AtuNs.SQL.Clear;
+query_atuns.sql.add('Update cadns set NSNFSERV_DATHORREC=:NSNFSERV_DATHORREC '
+                   +',NSNFSERV_PROTOCOLO=:NSNFSERV_PROTOCOLO '
+                   +',NSNFSERV_NUMNF=:NSNFSERV_NUMNF '
+
+                   +',NSNFSERV_CH_ACESSO=:NSNFSERV_CH_ACESSO '
+                   +',NSNFSERV_LINK_DANFE=:NSNFSERV_LINK_DANFE '
+
+                   +' where NSID_NEW='+FloattoStr(pIdNew));
+
+query_atuns.ParamByName('NSNFSERV_DATHORREC').AsDateTime:=fSairDataHoraXml('A', getConteudoTAG(pXml,'DataEmissao','InfNfse','',''));
+query_atuns.ParamByName('NSNFSERV_PROTOCOLO').AsString  :=getConteudoTAG(pXml,'CodigoVerificacao','InfNfse','','');
+query_atuns.ParamByName('NSNFSERV_NUMNF').AsInteger     :=valint(getConteudoTAG(pXml,'Numero','InfNfse','',''));
+
+query_atuns.ParamByName('NSNFSERV_CH_ACESSO').AsString  :=chaveDeAcesso;
+
+if DM1.Tb_EmpEMP_OPTSIMPLES.AsInteger=3 then
+    query_atuns.ParamByName('NSNFSERV_LINK_DANFE').AsString  :='https://www.nfse.gov.br/consultar/' + chaveDeAcesso
+else if DM1.Tb_Empcodloc_ibge.AsInteger=5208707 then
+   query_atuns.ParamByName('NSNFSERV_LINK_DANFE').AsString  :='https://www.issnetonline.com.br/goiania/online/NotaDigital/VerificaAutenticidadeQRCode.aspx?'+chaveDeAcesso
+else
+   query_atuns.ParamByName('NSNFSERV_LINK_DANFE').AsString  :='https://www.nfse.gov.br/ConsultaPublica?tpc=1&chave='+chaveDeAcesso;
+
+
+try
+   query_atuns.ExecSQL;
+   fdm1StartCommit;
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_atuns,281,'SGE','CADEST');
+   end;
+   end;
+Query_AtuNs.close;
+freeandnil(Query_AtuNs);
+BBnAtuClick(self);
+DM1.Tb_Ns.Locate('NSID_NEW',pIdNew,[]);
+
+end;
+
+
+procedure TFrm_NS.fConsultarUrlNFSe;
+var
+mXml: TStrings;
+Form_Nfe_Aguarde: TFrm_Nfe_Aguarde;
+
+begin
+mXml := TStringList.Create;
+mxml.add('<ConsultarUrlNfseEnvio xmlns="http://www.sped.fazenda.gov.br/nfse">');
+mxml.add('<CodigoMunicipio>5208707</CodigoMunicipio>');
+mxml.add('<tpAmb>1</tpAmb>');
+mxml.add('<Prestador>');
+mxml.add('<CNPJ>'+FormatFloat('00000000000000', DM1.Tb_EmpCGC.AsFloat)+'</CNPJ>');
+mxml.add('<IM>'+DM1.Tb_EmpINSCMUNIC.AsString+'</IM>');
+mxml.add('</Prestador>');
+mxml.add('<NumeroNfse>'+DM1.Tb_NsNSNFSERV_NUMNF.AsString+'</NumeroNfse>');
+mxml.add('<Pagina>1</Pagina>');
+mxml.add('</ConsultarUrlNfseEnvio>');
+Application.createform(TFrm_Nfe_Aguarde, Form_Nfe_Aguarde);
+form_nfe_aguarde.mNFEretorno.mentra_operacao:=Nfse_Autorizacao;
+form_nfe_aguarde.mNFEretorno.mentra_evento  :=Nfse_Autorizacao;
+
+form_nfe_aguarde.mNFEretorno.mentra_chave   :=DM1.Tb_NsNSCHAVEP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_codemp  :=DM1.Tb_NsNSCODEMP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_lotseq  :=DM1.Tb_NsNSLOTSEQ_CP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_numnf   := DM1.Tb_NsNSNFSERV_NUMNF.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_serie   := DM1.Tb_NsNSNFSERV_SERIE.AsString;
+form_nfe_aguarde.mNFEretorno.mentra_cnpj_emitente    :=DM1.Tb_Empcnpj_masc.AsString;
+form_nfe_aguarde.mNFEretorno.mentra_modelo        :='56';
+form_nfe_aguarde.mNFEretorno.mentra_chave_acesso  :=DM1.Tb_NsNSNFSERV_CH_ACESSO.AsString;
+form_nfe_aguarde.mNFEretorno.mentra_xml           :=mXml.Text;
+form_nfe_aguarde.Timer_processar.Enabled := true;
+Form_Nfe_Aguarde.ShowModal;
+showmessage(intToStr(form_nfe_aguarde.mNFEretorno.msaida_cstat));
+showmessage(form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo);
+freeandnil(Form_Nfe_Aguarde);
+
+
+end;
+
+procedure TFrm_NS.BitBtn5Click(Sender: TObject);
+begin
+  inherited;
+fConsultarUrlNFSe;
+
+end;
+
+
+
+procedure TFrm_NS.fConsultarUrlNFSeNovo;
+var
+mXml: TStrings;
+Form_Nfe_Aguarde: TFrm_Nfe_Aguarde;
+
+begin
+mXml := TStringList.Create;
+mxml.add('<ConsultarUrlNfseEnvio xmlns="http://www.abrasf.org.br/nfse.xsd">');
+mxml.add('<Pedido>');
+mxml.add('<CodigoMunicipio>5208707</CodigoMunicipio>');
+mxml.add('<Prestador>');
+mxml.add('<CpfCnpj>');
+mxml.add('<Cnpj>'+FormatFloat('00000000000000', DM1.Tb_EmpCGC.AsFloat)+'</Cnpj>');
+mxml.add('</CpfCnpj>');
+mxml.add('<InscricaoMunicipal>'+DM1.Tb_EmpINSCMUNIC.AsString+'</InscricaoMunicipal>');
+mxml.add('</Prestador>');
+mxml.add('<NumeroNfse>'+DM1.Tb_NsNSNFSERV_NUMNF.AsString+'</NumeroNfse>');
+mxml.add('<Pagina>1</Pagina>');
+mxml.add('</Pedido>');
+mxml.add('</ConsultarUrlNfseEnvio>');
+Application.createform(TFrm_Nfe_Aguarde, Form_Nfe_Aguarde);
+form_nfe_aguarde.mNFEretorno.mentra_operacao:=0;
+form_nfe_aguarde.mNFEretorno.mentra_evento  :=0;
+
+form_nfe_aguarde.mNFEretorno.mentra_chave   :=DM1.Tb_NsNSCHAVEP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_codemp  :=DM1.Tb_NsNSCODEMP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_lotseq  :=DM1.Tb_NsNSLOTSEQ_CP.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_numnf   := DM1.Tb_NsNSNFSERV_NUMNF.AsInteger;
+form_nfe_aguarde.mNFEretorno.mentra_serie   := DM1.Tb_NsNSNFSERV_SERIE.AsString;
+form_nfe_aguarde.mNFEretorno.mentra_cnpj_emitente    :=DM1.Tb_Empcnpj_masc.AsString;
+form_nfe_aguarde.mNFEretorno.mentra_modelo        :='56';
+form_nfe_aguarde.mNFEretorno.mentra_chave_acesso  :=DM1.Tb_NsNSNFSERV_CH_ACESSO.AsString;
+if trim(Memo_xml.Lines.Text)<>'' then
+   form_nfe_aguarde.mNFEretorno.mentra_xml := Memo_xml.Lines.Text
+else
+   begin
+   form_nfe_aguarde.mNFEretorno.mentra_xml           :=mXml.Text;
+   Memo_xml.Lines.Text := mXml.Text;
+   end;
+form_nfe_aguarde.Timer_processar.Enabled := true;
+Form_Nfe_Aguarde.ShowModal;
+showmessage(intToStr(form_nfe_aguarde.mNFEretorno.msaida_cstat));
+showmessage(form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo);
+freeandnil(Form_Nfe_Aguarde);
+
+{
+<ConsultarUrlNfseEnvio xmlns="http://www.abrasf.org.br/nfse.xsd">
+<Pedido>
+<CodigoMunicipio>5208707</CodigoMunicipio>
+<Prestador>
+<CpfCnpj>
+<Cnpj>44907041000131</Cnpj>
+</CpfCnpj>
+<InscricaoMunicipal>5672961</InscricaoMunicipal>
+</Prestador>
+<NumeroNfse>126</NumeroNfse>
+<Pagina>1</Pagina>
+</Pedido>
+</ConsultarUrlNfseEnvio>
+}
+
+end;
+
+procedure TFrm_NS.BitBtn6Click(Sender: TObject);
+begin
+  inherited;
+fConsultarUrlNFSeNovo();
 end;
 
 end.

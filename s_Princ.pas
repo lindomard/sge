@@ -11,7 +11,7 @@ uses
   S_ProConf,S_ProSimples01, S_Pro,S_MedPro02,s_Caixa_Provisoes,S_ProCodBar,
   S_Pcus, S_LucroPro, RxDBComb, s_REVECF, Registry,WinSvc,S_LERARQ_GERAL,
   Spin, IdBaseComponent, IdComponent, IdTCPServer, S_RCRec, ADODB,s_Pro_Fracionar
-  ,s_PlanoCtaEfd;
+  ,s_PlanoCtaEfd,s_pos;
 
 type
   TFrm_Princ = class(TForm)
@@ -910,6 +910,7 @@ type
     ClasseTributaria1: TMenuItem;
     Nbs1: TMenuItem;
     CorrelatoNbsibscbs1: TMenuItem;
+    sai_0164: TMenuItem;
     procedure cr_0103Click(Sender: TObject);
     procedure mpro_0115Click(Sender: TObject);
     procedure sai_0103Click(Sender: TObject);
@@ -1528,6 +1529,7 @@ type
     procedure ClasseTributaria1Click(Sender: TObject);
     procedure Nbs1Click(Sender: TObject);
     procedure CorrelatoNbsibscbs1Click(Sender: TObject);
+    procedure sai_0164Click(Sender: TObject);
   private
     { Private declarations }
 
@@ -15785,6 +15787,23 @@ if Frm_CorrelatoNfse.WindowState=WsMinimized then
    Frm_CorrelatoNfse.WindowState:=WsNormal
 else
    frm_CorrelatoNfse.Show;
+
+end;
+
+procedure TFrm_Princ.sai_0164Click(Sender: TObject);
+begin
+testeform := TFrm_Princ(FindGlobalComponent('frm_pos'));
+if (testeform=nil)  then
+   begin
+   Application.createform(TFrm_pos,Frm_pos);
+   Frm_pos.top:=0;
+   end;
+
+
+if Frm_pos.WindowState=WsMinimized then
+   Frm_pos.WindowState:=WsNormal
+else
+   frm_pos.Show;
 
 end;
 

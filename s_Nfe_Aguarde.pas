@@ -5,8 +5,8 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, jpeg, ExtCtrls, ComCtrls, Buttons, OleCtrls, SHDocVw,
-  DB, DBTables, xmldom, XMLIntf, msxmldom, XMLDoc, IdBaseComponent,
-  IdComponent, IdTCPConnection, IdTCPClient, IdHTTP, DBClient,s_nfce;
+  DB, DBTables, xmldom, XMLIntf, msxmldom, XMLDoc, IdBaseComponent, EncdDecd,
+  IdComponent, IdTCPConnection, IdTCPClient, IdHTTP, DBClient,s_nfce,StrUtils,  ComObj, ActiveX;
 
 type TArrayParJson = array of array of String;
 
@@ -58,8 +58,10 @@ type
    msaida_xml_Resposta: string;
    marqxml_assinado: string;
    msaida_xml_protocolado: string;
+   msaida_xml_assinado: string;
    msaida_ret_observacao: string;
    msaida_ret_certdigital_venc_dathor: tdatetime;
+
 
    end;
 
@@ -143,11 +145,18 @@ type
 
     function fENotaDeServico(pxml: String):boolean;
 
+    function ExtrairCStatusMotivoQuebrado(const JsonTexto: string): string;
+
+
+
+    function LerJSONSimple(const JSON, Campo: string): string;
 
 
 
   public
     { Public declarations }
+
+    mBaixarDanfeNfse: boolean;
     mNFEretorno: TNFERetorno;
 
     mErroProcessamento: Boolean;
@@ -172,6 +181,11 @@ type
     function fListarArrayRetorno(pTexto:string;pLista: tstringlist): boolean;
 
     function fbuscarValorCampo(pArquivo,pcampo: String): String;
+
+    function fbuscarValorDoXml(pArquivo,pcampo: String): String;
+
+
+    function fProcessarNovo: boolean;
 
   end;
 
@@ -200,6 +214,10 @@ var
 lResponse : TStringStream;
 lParams :TStringList;
 mjsonpar: TArrayParJson;
+
+
+  FStream: TFileStream;
+
 // memo_teste: tstringlist;
 
    procedure fSalvarMemo;
@@ -249,6 +267,12 @@ mjsonpar[02,00]:='Xml_Entrada';
 //mjsonpar[02,01]:='"'+fCorrigirAspasDuplasXML(mNFEretorno.mentra_xml) +'"';
  fSalvarTextoparaArquivo2(mNFEretorno.mentra_xml);
 
+ if DirExists('C:\XMLTESTE') then
+    begin
+    Memo_retorno.Lines.text := mNFEretorno.mentra_xml;
+     Memo_retorno.Lines.SaveToFile('C:\XMLTESTE\nfse_ENTRA'+InttoStr(mNFERetorno.mentra_numnf)+'.xml');
+     end;
+
 mjsonpar[02,01]:='"'+fParametrizarCaracteres(mNFEretorno.mentra_xml) +'"';
 
 
@@ -274,9 +298,11 @@ lResponse := TStringStream.Create('');
 fSalvarTextoparaArquivo2(murl);
 fSalvarTextoparaArquivo2(lParams.Text);
 fSalvarTextoparaArquivo3(lParams.Text);
-// mNFEretorno.mentra_xml := fParametrizarCaracteres(mNFEretorno.mentra_xml);
+mNFEretorno.mentra_xml := fParametrizarCaracteres(mNFEretorno.mentra_xml);
 try
 { lResponse conterá a página HTML requisitada :}
+
+
    idHttp1.post(murl,lparams, lResponse);
    fSalvarTextoparaArquivo2(lResponse.DataString);
 
@@ -293,8 +319,11 @@ except on e : exception do
 
          MNFERetorno.msaida_cstat         :=valint(fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus'));
       MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'xMotivo');
+
+
+
       if trim (MNFERetorno.msaida_cstat_motivo)='' then
-         MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+         MNFERetorno.msaida_cstat_motivo  :=ExtrairCStatusMotivoQuebrado(Memo_retorno.lines.Text);
 
 
    // terminio
@@ -316,15 +345,23 @@ if mNFEretorno.mentra_operacao=Nfe_GerenciadorAtivo then
    begin
 
 
-   MNFERetorno.msaida_cstat_motivo                 :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+//   MNFERetorno.msaida_cstat_motivo                 :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+   MNFERetorno.msaida_cstat_motivo  :=ExtrairCStatusMotivoQuebrado(Memo_retorno.lines.Text);
+
    MNFERetorno.msaida_ret_certdigital_venc_dathor  := fStringtodatetime(fbuscarValorCampo(Memo_retorno.lines.Text, 'certdigital_venc_dathor'));
    close;
    end
 else
    begin
-//   Memo_retorno.Lines.SaveToFile(mpastatemp +'sqltese.xml');
+   if DirExists('C:\XMLTESTE') then
+      Memo_retorno.Lines.SaveToFile('C:\XMLTESTE\nfse'+InttoStr(mNFERetorno.mentra_numnf)+'.xml');
    MNFERetorno.msaida_cstat         :=valint(fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus'));
-   MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+
+   MNFERetorno.msaida_xml_assinado  :=fbuscarValorCampo(Memo_retorno.lines.Text,'Xml_Retorno_assinado');
+
+   MNFERetorno.msaida_cstat_motivo  :=ExtrairCStatusMotivoQuebrado(Memo_retorno.lines.Text);
+
+//   MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
 
    {
    if (MNFERetorno.msaida_cstat=999) and (length(trim(MNFERetorno.msaida_cstat_motivo))>0) then
@@ -332,15 +369,35 @@ else
       MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'xMotivo');
     }
 //   if (MNFERetorno.msaida_cstat=0) OR (MNFERetorno.msaida_cstat=999) then
+
+
+
    if (MNFERetorno.msaida_cstat=0) OR (length(trim(MNFERetorno.msaida_cstat_motivo))=0) then
       begin
       MNFERetorno.msaida_cstat         :=valint(fbuscarValorCampo(Memo_retorno.lines.Text,'cStat'));
       if trim (MNFERetorno.msaida_cstat_motivo)='' then
          MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'xMotivo');
       if trim (MNFERetorno.msaida_cstat_motivo)='' then
-         MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+         MNFERetorno.msaida_cstat_motivo  :=ExtrairCStatusMotivoQuebrado(Memo_retorno.lines.Text);
+
+//         MNFERetorno.msaida_cstat_motivo  :=fbuscarValorCampo(Memo_retorno.lines.Text,'cStatus_motivo');
+
+
+
 
       end;
+
+   if (mNFEretorno.msaida_cstat=0) and (trim(mNFEretorno.msaida_cstat_motivo)<>'') then
+      begin
+//      if LerJSONSimple(mNFEretorno.msaida_cstat_motivo,'Codigo')='E0014' then
+      if (fbuscarValorDoXml(mNFEretorno.msaida_cstat_motivo,'Codigo')='E0014') OR
+         (fbuscarValorDoXml(mNFEretorno.msaida_cstat_motivo,'Codigo')='EM017') then
+
+
+
+         mNFEretorno.msaida_cstat:=539;
+      end;
+
 
    MNFERetorno.msaida_xml_Resposta  :=fbuscarValorCampo(Memo_retorno.lines.Text,'Xml_Resposta');
    MNFERetorno.marqxml_assinado     :=fbuscarValorCampo(Memo_retorno.lines.Text,'Xml_Retorno_assinado');
@@ -473,7 +530,48 @@ end;
 
 
 
-function TFrm_Nfe_Aguarde.fbuscarValorCampo(pArquivo,pcampo: String): String;
+function TFrm_Nfe_Aguarde.fbuscarValorDoXml(pArquivo,pcampo: String): String;
+
+var
+  DOMDoc: Variant;
+  Node: Variant;
+
+begin
+
+  Result := '';
+  try
+    // Instancia o MSXML de forma genérica
+    DOMDoc := CreateOleObject('Msxml2.DOMDocument.6.0');
+    DOMDoc.async := False;
+
+    if DOMDoc.loadXML(pArquivo) then
+    begin
+      DOMDoc.setProperty('SelectionLanguage', 'XPath');
+      Node := DOMDoc.selectSingleNode('//*[local-name()="'+pcampo+'"]');
+      if not VarIsNull(Node) then
+        Result := Node.text;
+    end;
+  except
+    // Caso o MSXML 6.0 não esteja ativo, tenta uma versão mais antiga
+    try
+      DOMDoc := CreateOleObject('Msxml2.DOMDocument.3.0');
+      DOMDoc.async := False;
+      if DOMDoc.loadXML(pArquivo) then
+      begin
+        DOMDoc.setProperty('SelectionLanguage', 'XPath');
+        Node := DOMDoc.selectSingleNode('//*[local-name()="'+pcampo+'"]');
+        if not VarIsNull(Node) then
+          Result := Node.text;
+      end;
+    except
+      Result := '';
+    end;
+  end;
+end;
+
+
+function tFrm_nfe_aguarde.fbuscarValorCampo(pArquivo,pcampo: String): String;
+
 var
 mpos_ini: integer;
 mpos_fin: integer;
@@ -819,21 +917,19 @@ end;
 procedure TFrm_Nfe_Aguarde.Timer_processarTimer(Sender: TObject);
 begin
 Timer_processar.Enabled:=false;
+if mBaixarDanfeNfse then
+   fProcessarnovo
+else
+   fProcessar;
 
-fProcessar;
 
 end;
 
 function tFrm_Nfe_Aguarde.fENotaDeServico(pxml: String):boolean;
-var
-mRetorno:boolean;
+
 begin
-
-mRetorno := valint(getConteudoTAG(pxml,'Numero','IdentificacaoRps','',''))>0;
-
-result:=mretorno;
+result := Pos('infNFSe',pXml )>0;
 end;
-
 
 function TFrm_Nfe_Aguarde.fGerarJson_novo(pNomeNo:String; pJsonPar: TArrayParJson):  String;
 var
@@ -927,5 +1023,231 @@ end;
 
 
 
+
+
+function TFrm_Nfe_Aguarde.ExtrairCStatusMotivoQuebrado(const JsonTexto: string): string;
+var
+  PKey, PNext, PStart, PEnd: Integer;
+begin
+  Result := '';
+  
+  // 1. Localiza onde começa a chave "cStatus_motivo"
+  PKey := Pos('"cStatus_motivo":', JsonTexto);
+  if PKey <= 0 then Exit;
+  
+  // 2. Localiza a próxima chave ("numero_protocolo") para saber onde o campo termina
+  PNext := Pos('"numero_protocolo":', JsonTexto);
+  if PNext <= PKey then Exit;
+  
+  // 3. Acha a aspa que REALMENTE abre o valor de cStatus_motivo (a primeira após os dois-pontos)
+  PStart := PKey + Length('"cStatus_motivo":');
+  while (PStart <= Length(JsonTexto)) and (JsonTexto[PStart] <> '"') do
+    Inc(PStart);
+    
+  // 4. Acha a aspa que fecha o valor (andando de trás para frente a partir da próxima chave)
+  PEnd := PNext - 1;
+  while (PEnd > PStart) and (JsonTexto[PEnd] <> '"') do
+    Dec(PEnd);
+    
+  // 5. Extrai tudo o que está entre as aspas de abertura e fechamento
+  if (PStart > 0) and (PEnd > PStart) then
+  begin
+    Result := Copy(JsonTexto, PStart + 1, PEnd - PStart - 1);
+  end;
+end;
+
+
+
+
+function TFrm_Nfe_Aguarde.LerJSONSimple(const JSON, Campo: string): string;
+
+//function PegarCampoSimples(const JSON, Campo: string): string;
+var
+  P1, P2: Integer;
+  Chave: string;
+begin
+  Result := '';
+  Chave := '"' + Campo + '":"';
+  P1 := Pos(Chave, JSON);
+  if P1 > 0 then
+  begin
+    P1 := P1 + Length(Chave);
+    P2 := PosEx('"', JSON, P1);
+    if P2 > 0 then
+      Result := Copy(JSON, P1, P2 - P1);
+    Exit;
+  end;
+end;
+
+// novo
+
+function TFrm_Nfe_Aguarde.fProcessarNovo: boolean;
+var
+lParams :TStringList;
+mjsonpar: TArrayParJson;
+
+
+  LIdHTTP: TIdHTTP;
+  LArquivoTemp: string;
+  LStreamFisico: TFileStream;
+  LStreamOriginal, LStreamBase64, LStreamPDF: TMemoryStream;
+  LTextoCompleto: string;
+  LPosInicio, LPosFim: Integer;
+  LCaminhoFinal: string;
+  LChaveProcura: string;
+
+  ANomePDF: string;
+
+  FStream: TFileStream;
+  AURL: string;
+
+// memo_teste: tstringlist;
+
+begin
+if trim(mendip_Servidor_nfe_ativo)='' then
+   begin
+   if flfilpad(0,'_principal','SERVNFE') then
+      mendip_Servidor_nfe_ativo :=DM4.Tb_FilPad2FPVALOR.AsString;
+   end;
+
+
+
+murl:='http://'+mendip_Servidor_nfe_ativo+':8139/datasnap/rest/servicenfe/';
+//ShowMessage(murl);
+SetLength(mjsonpar,4,2);
+murl:=murl+'EnvioXMLNFE_JSON';
+lParams := TStringList.Create;
+
+mjsonpar[00,00]:='Servico';
+mjsonpar[00,01]:=IntToStr(mNFEretorno.mentra_operacao);
+
+if trim(mNFEretorno.mentra_cnpj_emitente)='' then
+   mNFEretorno.mentra_cnpj_emitente:=DM1.Tb_Empcnpj_masc.asstring;
+mjsonpar[01,00]:='CnpjEmitente';
+mjsonpar[01,01]:='"'+mNFEretorno.mentra_cnpj_emitente+'"';
+mjsonpar[02,00]:='Xml_Entrada';
+//mjsonpar[02,01]:='"'+mNFEretorno.mentra_xml +'"';
+//mjsonpar[02,01]:='"'+fCorrigirAspasDuplasXML(mNFEretorno.mentra_xml) +'"';
+ fSalvarTextoparaArquivo2(mNFEretorno.mentra_xml);
+
+mjsonpar[02,01]:='"'+fParametrizarCaracteres(mNFEretorno.mentra_xml) +'"';
+
+
+
+
+
+mjsonpar[03,00]:='OutrasInformacoes';
+mjsonpar[03,01]:='"'+fCorrigirAspasDuplasXML(mNFEretorno.mentra_OutrasInformacoes) +'"';
+
+
+lParams.Add(fGerarJson_novo('VORecebeXMLNFE.TVORecebeXMLNFE',mJsonPar));
+//lindomarretirar
+fSalvarTextoparaArquivo2(murl);
+fSalvarTextoparaArquivo2(lParams.Text);
+fSalvarTextoparaArquivo3(lParams.Text);
+
+ANomePDF:='NFS0711.PDF';
+  LCaminhoFinal := ExtractFilePath(ParamStr(0)) + ANomePDF;
+  LArquivoTemp := ExtractFilePath(ParamStr(0)) + 'temp_resposta.json';
+
+  LIdHTTP := TIdHTTP.Create(nil);
+
+  LStreamFisico := TFileStream.Create(LArquivoTemp, fmCreate);
+
+  AURL := murl;
+try
+
+    LIdHTTP.Request.ContentType := 'application/json';
+    LIdHTTP.Request.Accept := 'application/json';
+
+    // Faz o download salvando direto no arquivo temporário
+    LIdHTTP.post(AURL,lparams, LStreamFisico);
+
+
+  finally
+    LStreamFisico.Free;
+    LIdHTTP.Free;
+  end;
+
+
+  LStreamOriginal := TMemoryStream.Create;
+  LStreamBase64 := TMemoryStream.Create;
+  LStreamPDF := TMemoryStream.Create;
+  try
+    LStreamOriginal.LoadFromFile(LArquivoTemp);
+
+    // Converte o stream para uma string temporária apenas para localizar os índices
+    // Para arquivos muito gigantescos, ler em blocos seria o ideal, mas no D7
+    // setar o tamanho da string de uma vez ajuda o gerenciador de memória.
+    SetLength(LTextoCompleto, LStreamOriginal.Size);
+    LStreamOriginal.Position := 0;
+    LStreamOriginal.Read(LTextoCompleto[1], LStreamOriginal.Size);
+
+    // Altere para o nome exato da sua chave JSON que contém o Base64
+    LChaveProcura := '"cStatus_motivo"';
+
+    LPosInicio := Pos(LChaveProcura, LTextoCompleto);
+    if LPosInicio = 0 then
+       begin
+       MessageDlg('Nao Foi Possivel Baixar o PDF da nota '+ IntToStr(mNFEretorno.mentra_numnf),mtWarning,[mbOk],0);
+       result:=false;
+       exit;
+      end;
+
+    // Avança o ponteiro para pular o nome da chave, as aspas e os dois pontos (ex: "pdf_base64":" )
+    LPosInicio := LPosInicio + Length(LChaveProcura);
+    while (LPosInicio <= Length(LTextoCompleto)) and (not (LTextoCompleto[LPosInicio] in ['"', 'A'..'Z', 'a'..'z', '0'..'9', '+', '/', '='])) do
+      Inc(LPosInicio);
+
+    // Se achou as aspas iniciais do valor do Base64, pula ela
+    if LTextoCompleto[LPosInicio] = '"' then Inc(LPosInicio);
+
+    // Encontra o fim da string Base64 (procura pelas aspas de fechamento)
+    LPosFim := LPosInicio;
+    while (LPosFim <= Length(LTextoCompleto)) and (LTextoCompleto[LPosFim] <> '"') do
+      Inc(LPosFim);
+
+    // Extrai apenas o trecho do Base64 e joga no Stream específico
+    LStreamBase64.Write(LTextoCompleto[LPosInicio], LPosFim - LPosInicio);
+    LStreamBase64.Position := 0;
+
+    // Decodifica o Base64 usando a biblioteca nativa do Delphi 7
+    // Ela lê do Stream de Base64 e descarrega o PDF descriptografado no Stream de destino
+    DecodeStream(LStreamBase64, LStreamPDF);
+
+    // Salva o PDF final na raiz do projeto
+    if fTamanhoArq(LCaminhoFinal)>0 then
+       begin
+       LStreamPDF.SaveToFile(LCaminhoFinal);
+       fExecutarArquivo(LCaminhoFinal)
+       end
+    else
+       begin
+       MessageDlg('Nao Foi Possivel Baixar o PDF da nota '+ IntToStr(mNFEretorno.mentra_numnf),mtWarning,[mbOk],0);
+       result:=false;
+
+       end;
+
+  finally
+    LStreamOriginal.Free;
+    LStreamBase64.Free;
+    LStreamPDF.Free;
+    
+    // Apaga o arquivo JSON temporário do disco
+    if FileExists(LArquivoTemp) then
+      DeleteFile(LArquivoTemp);
+  end;
+
+close;
+
+end;
+
+
+
+
+
 end.
+
+
+
 

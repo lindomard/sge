@@ -16,6 +16,8 @@ type
   codigoResp: string;
   motivoResp: WideString;
   xmlCliente: WideString;
+  mNomeArqPdf: WideString;
+
 end;
 
 type
@@ -26,13 +28,17 @@ type
    function fCancelarNfse(pChaveNfse: String;pAmbiente,pMotivo,pEvento: String): tResposta;
 
 
-   function fConsultarNfse(pNumero: integer;pAmbiente: String; pDanfe: boolean): tResposta;
+   function fConsultarNfseSimplesAntes31102026(pNumero: integer;pAmbiente: String; pDanfe: boolean): tResposta;
 
 
-   procedure SalvarBase64ParaPDF(const Base64Str: WideString; const CaminhoPDF: string);
+
+   function fConsultarNfseSimplesApartir01112026(pChaveAcesso: String;pAmbiente: String; pDanfe: boolean): tResposta;
 
 
-   function fConsultarURL(pNumero: integer;pAmbiente: String): tResposta;
+   function SalvarBase64ParaPDF(const Base64Str: WideString; const CaminhoPDF: string): String;
+
+
+   function fConsultarURLDesativado(pNumero: integer;pAmbiente: String): tResposta;
 
 
 
@@ -140,7 +146,7 @@ end;
 
 
 
-function tNfse.fConsultarNfse(pNumero: integer;pAmbiente: String; pDanfe: boolean): tResposta;
+function tNfse.fConsultarNfseSimplesAntes31102026(pNumero: integer;pAmbiente: String; pDanfe: boolean): tResposta;
 
 
 
@@ -203,12 +209,18 @@ form_nfe_aguarde.mNFEretorno.mentra_xml:= mXml.Text;
 
 if flfilpad(0,'_principal','SERVNFE') then
    mendip_Servidor_nfe_ativo:=DM4.Tb_FilPad2FPVALOR.AsString;
+Form_Nfe_Aguarde.mBaixarDanfeNfse:=true;
 form_nfe_aguarde.Timer_processar.enabled:=true;
 Form_Nfe_Aguarde.ShowModal;
-Result.motivoResp  :=form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo;
-Result.xmlCliente  :=form_nfe_aguarde.mNFEretorno.msaida_xml_protocolado;
+//Result.motivoResp  :=form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo;
 
-Result.codigoResp:=inttostr(form_nfe_aguarde.mNFEretorno.msaida_cstat);
+//Result.xmlCliente  :=form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo;
+
+//Result.codigoResp:=inttostr(form_nfe_aguarde.mNFEretorno.msaida_cstat);
+//result.mNomeArqPdf:=ExtractFilePath(Application.ExeName)+'\temp\nfse'+inttostr(pNumero);
+//result.mNomeArqPdf:=fSalvarTxtparaArquivo(result.xmlcliente, result.mNomeArqPdf+'.txt');
+
+//result.mNomeArqPdf:=SalvarBase64ParaPDF(result.mNomeArqPdf+'.txt',result.mNomeArqPdf+'.pdf');
 
 freeandnil(form_nfe_aguarde);
 freeandnil(mXml);
@@ -218,29 +230,54 @@ end;
 
 
 
-procedure tNfse.SalvarBase64ParaPDF(const Base64Str: WideString; const CaminhoPDF: string);
+
+
+function tNfse.SalvarBase64ParaPDF(const Base64Str: WideString; const CaminhoPDF: string): String;
 // const
   // Se preferir usar a unit nativa do Delphi (sem Indy), você pode usar:
   // uses EncdDecd; e a função DecodeBase64 / TMemoryStream
 var
   Stream: TMemoryStream;
+  mQtdTent : integer;
   Decoder: TIdDecoderMIME;
+  mExtensao: String;
+  mNomeArquivo: String;
 begin
-  Stream := TMemoryStream.Create;
-  Decoder := TIdDecoderMIME.Create(nil);
-  try
-    // Decodifica a string Base64 diretamente para o Stream de memória
-    Decoder.DecodeToStream(Base64Str, Stream);
-    
-    // Posiciona o ponteiro do stream no início
-    Stream.Position := 0;
-    
-    // Salva o conteúdo do stream em um arquivo físico PDF
-    Stream.SaveToFile(CaminhoPDF);
-  finally
-    Stream.Free;
-    Decoder.Free;
-  end;
+mQtdTent :=0;
+mExtensao:=fsoExtensao(CaminhoPDF);
+mNomeArquivo:=fRetiraExtensao(CaminhoPDF);
+
+result:=CaminhoPDF;
+Stream := TMemoryStream.Create;
+Decoder := TIdDecoderMIME.Create(nil);
+try
+  // Decodifica a string Base64 diretamente para o Stream de memória
+   Decoder.DecodeToStream(Base64Str, Stream);
+
+  // Posiciona o ponteiro do stream no início
+   Stream.Position := 0;
+
+  // Salva o conteúdo do stream em um arquivo físico PDF
+   While true do
+      begin
+      if mQtdTent>0 then
+         result:=mNomeArquivo+inttostr(mQtdTent)+'.'+mExtensao;
+
+      if FileExists(result) then
+         begin
+         if not (deletefile(pchar(result))) then
+            begin
+            mQtdTent:=mQtdTent+1;
+            continue;
+            end;
+         end;
+      Stream.SaveToFile(result);
+      break;
+      end;
+finally
+  Stream.Free;
+  Decoder.Free;
+   end;
 end;
 
 
@@ -249,7 +286,7 @@ end;
 // inicio
 
 
-function tNfse.fConsultarURL(pNumero: integer;pAmbiente: String): tResposta;
+function tNfse.fConsultarURLDesativado(pNumero: integer;pAmbiente: String): tResposta;
 
 
 
@@ -303,14 +340,15 @@ mXml.Add('<Pagina>1</Pagina>');
 mXml.Add('</ConsultarUrlNfseEnvio>');
 
 
+if flfilpad(0,'_principal','SERVNFE') then
+   mendip_Servidor_nfe_ativo:=DM4.Tb_FilPad2FPVALOR.AsString;
 
 Application.createform(TFrm_Nfe_Aguarde, Form_Nfe_Aguarde);
+form_nfe_aguarde.mBaixarDanfeNfse := true;
 form_nfe_aguarde.mNFEretorno.mentra_operacao:= NFCe_consultarNfe;
 form_nfe_aguarde.mNFEretorno.mentra_evento:= NFCe_consultarNfe;
 form_nfe_aguarde.mNFEretorno.mentra_xml:= mXml.Text;
 
-if flfilpad(0,'_principal','SERVNFE') then
-   mendip_Servidor_nfe_ativo:=DM4.Tb_FilPad2FPVALOR.AsString;
 form_nfe_aguarde.Timer_processar.enabled:=true;
 Form_Nfe_Aguarde.ShowModal;
 Result.motivoResp:=form_nfe_aguarde.mNFEretorno.msaida_cstat_motivo;
@@ -324,5 +362,91 @@ end;
 
 
 // termino
+
+
+// inicio
+
+function tNfse.fConsultarNfseSimplesApartir01112026(pChaveAcesso: String;pAmbiente: String; pDanfe: boolean): tResposta;
+
+
+
+var
+Query_emp: TQuery;
+Form_Nfe_Aguarde:TFrm_Nfe_Aguarde;
+x_nfe: integer;
+mXml: TStrings;
+mendip_Servidor_nfe_ativo: String;
+
+
+    procedure pFecharTudo;
+    begin
+    if query_emp<>nil then
+       begin
+       query_emp.close;
+       freeAndNil(query_emp);
+       end;
+    end;
+begin
+
+Query_emp:=TQuery.Create(nil);
+Query_emp.DatabaseName:='SG_ASSOC';
+Query_emp.close;
+Query_emp.SQL.clear;
+Query_emp.SQL.Add('SELECT CGC,INSCMUNIC,LCODMUN_IBGE '
+                 +' FROM CADEMP LEFT JOIN CADLOC ON (LCODLOC=CODLOC) '
+                 +' AND CODEMP=:CODEMP ');
+Query_emp.ParamByName('CODEMP').Value:=codemp;
+try
+   Query_emp.Open;
+except ON E: Exception do
+   begin
+   ex_erroSql_Novo(query_emp,45,'_stru '+e.message,'user');
+   pfechartudo;
+   Result.ok:=false;
+   end;
+   end;
+
+
+
+
+
+
+
+
+
+
+
+
+mXml:=TStringList.create;
+
+
+
+mXml.Add('<ConsultarNfseServicoPrestadoEnvio xmlns="http://www.abrasf.org.br/nfse.xsd">');
+mXml.Add('<Pedido>');
+mXml.Add('<chNFSe>'+pChaveAcesso+'</chNFSe>');
+if pdanfe then
+   mXml.Add('<arq>DANFE</arq>');
+mXml.Add('<tpAmb>'+pAmbiente+'</tpAmb>');
+
+mXml.Add('</Pedido>');
+mXml.Add('</ConsultarNfseServicoPrestadoEnvio>');
+
+
+Application.createform(TFrm_Nfe_Aguarde, Form_Nfe_Aguarde);
+form_nfe_aguarde.mNFEretorno.mentra_operacao:= NFCe_consultarNfe;
+form_nfe_aguarde.mNFEretorno.mentra_evento:= NFCe_consultarNfe;
+form_nfe_aguarde.mNFEretorno.mentra_xml:= mXml.Text;
+
+if flfilpad(0,'_principal','SERVNFE') then
+   mendip_Servidor_nfe_ativo:=DM4.Tb_FilPad2FPVALOR.AsString;
+Form_Nfe_Aguarde.mBaixarDanfeNfse:=true;
+form_nfe_aguarde.Timer_processar.enabled:=true;
+Form_Nfe_Aguarde.ShowModal;
+
+freeandnil(form_nfe_aguarde);
+freeandnil(mXml);
+pFecharTudo;
+end;
+
 
 end.

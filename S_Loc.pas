@@ -5,7 +5,8 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ComCtrls, Buttons, ExtCtrls, Mask, DBCtrls, Grids,
-  DBGrids, jpeg,comobj, DB, ToolWin, ShellApi, DBTables, ExtDlgs;
+  DBGrids, jpeg,comobj, DB, ToolWin, ShellApi, DBTables, ExtDlgs,
+  IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient, IdHTTP;
 
 type
   TFrm_Loc = class(TForm)
@@ -61,6 +62,8 @@ type
     GroupBox2: TGroupBox;
     Label13: TLabel;
     edt_LIBS_ALIQ: TEdit;
+    IdHTTP1: TIdHTTP;
+    BitBtn1: TBitBtn;
     procedure FormActivate(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure DBGrid1KeyDown(Sender: TObject; var Key: Word;

@@ -869,6 +869,7 @@ type
     lf_0193: TMenuItem;
     lf_0196: TMenuItem;
     lf_0199: TMenuItem;
+    sai_0164: TMenuItem;
     procedure BBCargoClick(Sender: TObject);
     procedure FormActivate(Sender: TObject);
     procedure BitBtn1Click(Sender: TObject);
@@ -1480,6 +1481,7 @@ type
     procedure lf_0193Click(Sender: TObject);
     procedure lf_0196Click(Sender: TObject);
     procedure lf_0199Click(Sender: TObject);
+    procedure sai_0164Click(Sender: TObject);
 
   private
     { Private declarations }
@@ -1975,6 +1977,7 @@ sai_0154.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0154.Name,[]);
 sai_0157.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0157.Name,[]);
 sai_0160.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0160.Name,[]);
 sai_0163.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0163.Name,[]);
+sai_0164.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0164.Name,[]);
 sai_0166.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0166.Name,[]);
 sai_0169.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0169.Name,[]);
 sai_0172.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0172.Name,[]);
@@ -2358,7 +2361,7 @@ end;
 
 procedure TFrm_Ace.BitBtn1Click(Sender: TObject);
 var
-Nome: array[1..640] of string;
+Nome: array[1..641] of string;
 mnome: String;
 mqtd: Integer;
 begin
@@ -3015,6 +3018,7 @@ Nome[637]:='lf_0190';
 Nome[638]:='lf_0193';
 Nome[639]:='lf_0196';
 Nome[640]:='lf_0199';
+Nome[641]:='sai_0164';
 
 mqtd:=1;
 DM4.Tb_Ace.Close;
@@ -3499,6 +3503,7 @@ sai_0155.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0155.Name,[]);
 sai_0158.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0158.Name,[]);
 sai_0154.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0154.Name,[]);
 sai_0157.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0157.Name,[]);
+sai_0164.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0164.Name,[]);
 cp_0103.Checked     :=DM4.Tb_Ace.Locate('MENU',cp_0103.Name,[]);
 cp_0109.Checked     :=DM4.Tb_Ace.Locate('MENU',cp_0109.Name,[]);
 cp_0112.Checked     :=DM4.Tb_Ace.Locate('MENU',cp_0112.Name,[]);
@@ -4091,6 +4096,7 @@ sai_0157.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0157.Name,[]);
 sai_0160.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0160.Name,[]);
 
 sai_0163.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0163.Name,[]);
+sai_0164.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0164.Name,[]);
 sai_0166.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0166.Name,[]);
 sai_0169.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0169.Name,[]);
 sai_0172.Checked    :=DM4.Tb_Ace.Locate('MENU',sai_0172.Name,[]);
@@ -12405,6 +12411,10 @@ end else if ComboBox1.Text = 'Faturamento' then begin
    sai_0158.Checked := True;
    face01la(sai_0158.Name);
 
+   sai_0164.Checked := True;
+   face01la(sai_0164.Name);
+
+
    sis_0612.Checked := True;
    face01la(sis_0612.Name);
    sis_0615.Checked := True;
@@ -15374,6 +15384,21 @@ else
    begin
    lf_0199.Checked:=True;
    face01la(lf_0199.Name);
+   end;
+
+end;
+
+procedure TFrm_Ace.sai_0164Click(Sender: TObject);
+begin
+if sai_0164.Checked then
+   begin
+   sai_0164.Checked:=False;
+   face01ba(sai_0164.name);
+   end
+else
+   begin
+   sai_0164.Checked:=True;
+   face01la(sai_0164.Name);
    end;
 
 end;

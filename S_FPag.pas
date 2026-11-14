@@ -59,6 +59,11 @@ type
     procedure DBEdit2Exit(Sender: TObject);
   private
     { Private declarations }
+
+    procedure CarregarFormasPagamentoComboBox;
+
+    function fFormasVinculadasOk: boolean;
+
   public
     { Public declarations }
      mFPagOri: String;
@@ -68,6 +73,8 @@ type
 var
   Frm_FPag: TFrm_FPag;
 implementation
+
+uses funcoes_especificas;
 
 {$R *.dfm}
 
@@ -159,31 +166,8 @@ if (DM1.Tb_FPFPDESC.IsNull) then
 }
 
 
-if (DM1.Tb_FPFPVINCULO.AsInteger=03) or
-   (DM1.Tb_FPFPVINCULO.AsInteger=04) or
-   (DM1.Tb_FPFPVINCULO.AsInteger=05) or
-   (DM1.Tb_FPFPVINCULO.AsInteger=06) or
-   (DM1.Tb_FPFPVINCULO.AsInteger=15) then
-   begin
-   if DM1.Tb_fpFPCODCLI.AsFloat<1 then
-      begin
-      MessageDlg('Código da Financeira é Obrigatorio!',mtWarning,[mbOk],0);
-      exit;
-      end
-   else
-      begin
-      if not fLerGenerico_query('CADCLI','CRAZAO,CCNPJ',' CCODCLI='+DM1.Tb_FPFPCODCLI.AsString,query_consulta) then
-         begin
-         MessageDlg('Financeira '+DM1.Tb_FPFPCODCLI.AsString+'  nao encontrada!',mtWarning,[mbOk],0);
-         exit;
-         end;
-      end;
-   if DM1.Tb_FPFPBANDEIRA_OPERADORA.AsInteger<1 then
-      begin
-      MessageDlg('Operadora é Obrigatorio o Preenchimento!',mtWarning,[mbOk],0);
-      exit;
-      end;
-   end;
+if not fFormasVinculadasOk then
+   exit;
 
 
 dm1.Tb_FP.Post;
@@ -328,6 +312,7 @@ else
    MANUT.Visible:=true;
 
 CAMPO.ItemIndex:=0;
+CarregarFormasPagamentoComboBox;
 
 end;
 
@@ -427,6 +412,60 @@ if DM1.Tb_FP.State in [dsedit,dsinsert] then
    begin
    DM1.Tb_FPFPDESC.AsString:=RetiraAcentos (DM1.Tb_FPFPDESC.AsString );
    end
+end;
+
+
+
+procedure TFrm_FPag.CarregarFormasPagamentoComboBox;
+var
+  I: Integer;
+  TextoItem: string;
+begin
+  RxDBCB_FPVINCULO.Items.Clear;
+  RxDBCB_FPVINCULO.Values.Clear;
+
+  for I := Low(FORMAS_PAGAMENTO) to High(FORMAS_PAGAMENTO) do
+  begin
+    // Formata o texto que aparece na tela (ex: "1 - Dinheiro")
+    TextoItem := Format('%.2d - %s', [FORMAS_PAGAMENTO[I].Codigo, FORMAS_PAGAMENTO[I].Descricao]);
+
+    // Adiciona o texto e vincula o código inteiro convertendo para Pointer na propriedade Objects
+
+    RxDBCB_FPVINCULO.Items.AddObject(TextoItem, Pointer(FORMAS_PAGAMENTO[I].Codigo));
+    RxDBCB_FPVINCULO.Values.add(inttostr(FORMAS_PAGAMENTO[I].Codigo));
+
+
+  end;
+
+end;
+function TFrm_FPag.fFormasVinculadasOk: boolean;
+var
+mMensagem: String;
+begin
+
+result:=true;
+if (DM1.Tb_FPFPVINCULO.AsInteger in [mCartaoCreditoTef,mCartaoDebitoTef,mPixTef,mCartaoCreditoPos,mCartaoDebitoPos,mPixPos]) then
+   begin
+   mMensagem:='';
+   if DM1.Tb_FPFPCODCLI.AsFloat<1 then
+      begin
+      mMensagem:=mMensagem+'Para A Forma de Pagamento '+ DM1.Tb_FPFPVINCULO.AsString+' é necessario que o cliente/Operadora de cartoes esteja cadastrada!'+mQuebraLinha;
+      end;
+   if (DM1.Tb_FPFPBANDEIRA_OPERADORA.AsInteger<1) or (DM1.Tb_FPFPBANDEIRA_OPERADORA.AsInteger>99)  then
+      begin
+      mMensagem:=mMensagem+'Operadora '+ DM1.Tb_FPFPBANDEIRA_OPERADORA.AsString+' é invalida!'+mQuebraLinha;
+      end;
+   if DM1.Tb_FPFPVINCULO_TPAG.AsInteger<1 then
+      begin
+      mMensagem:=mMensagem+'Vinculo TPAG para XML é Obrigatorio o Preenchimento!'+mQuebraLinha;
+      end;
+   if trim(mMensagem)<>'' then
+      begin
+      MessageDlg('Operadora é Obrigatorio o Preenchimento!',mtWarning,[mbOk],0);
+      result:=false;
+      end;
+   end;
+
 end;
 
 end.

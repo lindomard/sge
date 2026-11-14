@@ -2685,6 +2685,7 @@ object Frm_PedCli: TFrm_PedCli
             Expanded = False
             FieldName = 'C03VALFRE_DIG'
             Title.Alignment = taCenter
+            Width = 64
             Visible = True
           end>
       end
@@ -7618,7 +7619,7 @@ object Frm_PedCli: TFrm_PedCli
         Top = 24
         Width = 150
         Height = 21
-        ItemHeight = 0
+        ItemHeight = 13
         TabOrder = 1
       end
       object bbcampoblob: TBitBtn
@@ -8556,6 +8557,9 @@ object Frm_PedCli: TFrm_PedCli
     object Tb_PedP1NFCE_MODELO: TStringField
       FieldName = 'P1NFCE_MODELO'
       Size = 3
+    end
+    object Tb_PedP1ID_NEW: TFloatField
+      FieldName = 'P1ID_NEW'
     end
   end
   object Tb_Ped02: TQuery

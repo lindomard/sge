@@ -1,0 +1,5 @@
+Build
+  [Hint] s_venda_api.pas(49): Variable 'mResposta' is declared but never used in 'TFrm_Venda_Api.bbEnviarClick'
+  [Error] s_venda_api.pas(77): Undeclared identifier: 'CharSet'
+  [Error] s_venda_api.pas(90): Undeclared identifier: 'ErrorCode'
+  [Fatal Error] SGE.DPR(914): Could not compile used unit 's_venda_api.pas'

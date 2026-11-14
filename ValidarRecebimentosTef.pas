@@ -144,7 +144,7 @@ mTotalFPTef: Real;
     query_fpgto:=TQuery.create(nil);
     query_fpgto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
     query_fpgto.SQL.ADD('SELECT PFPID_NEW,PFPID_PED01_NEW,PFPVALOR,PFPFORMA,PFPNOMFOR,PFPVINCULO,FPVINCULO_TPAG ');
-
+{
     if mTipoTef=1 then
        begin
        query_fpgto.SQL.ADD(', CASE WHEN PFPVINCULO='+inttostr(mCartaoCreditoPos)+' then '+quotedstr('CREDITO')
@@ -153,6 +153,7 @@ mTotalFPTef: Real;
 
        end
     else
+}
        begin
        query_fpgto.SQL.ADD(', CASE WHEN PFPVINCULO='+inttostr(mCartaoCreditoTef)+' then '+quotedstr('CREDITO')
                       +'      WHEN PFPVINCULO='+inttostr(mCartaoDebitoTef)+' THEN '+quotedstr('DEBITO')
@@ -173,12 +174,13 @@ mTotalFPTef: Real;
    While not query_fpgto.eof do
       begin
       mTotalFpPed:=mTotalFpPed+query_fpgto.fieldbyname('PFPVALOR').AsFloat;
-      if mTipoTef=1 then
+{      if mTipoTef=1 then
          begin
          if (query_fpgto.fieldbyname('PFPVINCULO').AsInteger in [mCartaoCreditoPos,mCartaoDebitoPos,mPixPos]) then
             mTotalFPTef:=mTotalFPTef + query_fpgto.fieldbyname('PFPVALOR').AsFloat;
          end
       else
+      }
          begin
          if (query_fpgto.fieldbyname('PFPVINCULO').AsInteger in [mCartaoCreditoTef,mCartaoDebitoTef,mPixTef]) then
             mTotalFPTef:=mTotalFPTef + query_fpgto.fieldbyname('PFPVALOR').AsFloat;
@@ -200,7 +202,7 @@ mTotalFPTef: Real;
     query_fpgto.SQL.clear;
     query_fpgto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
     query_fpgto.SQL.ADD('SELECT PFPID_NEW,PFPID_PED01_NEW,PFPVALOR,PFPFORMA,PFPNOMFOR,PFPVINCULO AS PFPVINCULO_SGE,FPVINCULO_TPAG ');
-
+{
 
     if mTipoTef=1 then
        begin
@@ -210,6 +212,7 @@ mTotalFPTef: Real;
                       +'      ELSE '+quotedstr('OUTROS')+' END AS NOME_FORMA ');
        end
    else
+   }
        begin
        query_fpgto.SQL.ADD(', CASE WHEN PFPVINCULO='+inttostr(mCartaoCreditoTef)+' then '+quotedstr('CREDITO')
                       +'      WHEN PFPVINCULO='+inttostr(mCartaoDebitoTef)+' THEN '+quotedstr('DEBITO')

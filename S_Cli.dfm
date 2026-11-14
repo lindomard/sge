@@ -82,6 +82,7 @@ inherited Frm_Cli: TFrm_Cli
     Top = 71
     Width = 799
     Height = 426
+    ActivePage = tab_dadfiscal
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label1: TLabel

@@ -7,9 +7,9 @@ inherited Frm_Cus: TFrm_Cus
   PixelsPerInch = 96
   TextHeight = 13
   inherited Panel1: TPanel
-    Width = 540
+    Width = 548
     inherited lbl_emp: TLabel
-      Left = 495
+      Left = 503
     end
     inherited BBnAtu: TBitBtn
       OnClick = BBnAtuClick
@@ -19,9 +19,8 @@ inherited Frm_Cus: TFrm_Cus
     end
   end
   inherited PC1: TPageControl
-    Width = 540
-    Height = 300
-    ActivePage = tsCad
+    Width = 548
+    Height = 307
     inherited tsCad: TTabSheet
       object Label1: TLabel
         Left = 16
@@ -158,19 +157,16 @@ inherited Frm_Cus: TFrm_Cus
           item
             Expanded = False
             FieldName = 'PCCODIGO'
-            Width = 64
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'PCNOME'
-            Width = 64
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'PCAPLS'
-            Width = 64
             Visible = True
           end
           item
@@ -181,24 +177,183 @@ inherited Frm_Cus: TFrm_Cus
           item
             Expanded = False
             FieldName = 'PCOPCIO'
-            Width = 64
             Visible = True
           end>
       end
     end
   end
   inherited MANUT: TGroupBox
-    Top = 329
-    Width = 540
+    Top = 336
+    Width = 548
     inherited GRAVAR: TBitBtn
       OnClick = GRAVARClick
     end
   end
   inherited GroupBox2: TGroupBox
-    Top = 382
-    Width = 540
+    Top = 389
+    Width = 548
     inherited DBNavigator1: TDBNavigator
       DataSource = DM1.Src_Pcus
+    end
+  end
+  object cdsNFSe: TClientDataSet
+    Aggregates = <>
+    Params = <>
+    Left = 197
+    Top = 120
+    object cdsNFSeNNFSe: TStringField
+      FieldName = 'NNFSe'
+      Size = 15
+    end
+    object cdsNFSeCVerif: TStringField
+      FieldName = 'CVerif'
+      Size = 60
+    end
+    object cdsNFSeDhEmi: TDateTimeField
+      FieldName = 'DhEmi'
+    end
+    object cdsNFSexNomeEmit: TStringField
+      FieldName = 'xNomeEmit'
+      Size = 100
+    end
+    object cdsNFSeCNPJ_Emit: TStringField
+      FieldName = 'CNPJ_Emit'
+      Size = 18
+    end
+    object cdsNFSeEndEmit: TStringField
+      FieldName = 'EndEmit'
+      Size = 250
+    end
+    object cdsNFSexNomeToma: TStringField
+      FieldName = 'xNomeToma'
+      Size = 100
+    end
+    object cdsNFSeCNPJ_Toma: TStringField
+      FieldName = 'CNPJ_Toma'
+      Size = 18
+    end
+    object cdsNFSeEndToma: TStringField
+      FieldName = 'EndToma'
+      Size = 250
+    end
+    object cdsNFSeXDescServ: TStringField
+      FieldName = 'XDescServ'
+      Size = 500
+    end
+    object cdsNFSeCTribNac: TStringField
+      FieldName = 'CTribNac'
+      Size = 500
+    end
+    object cdsNFSeVServ: TFloatField
+      FieldName = 'VServ'
+      DisplayFormat = '#,##0.00'
+    end
+    object cdsNFSeVISS: TFloatField
+      FieldName = 'VISS'
+      DisplayFormat = '#,##0.00'
+    end
+    object cdsNFSeVLiq: TFloatField
+      FieldName = 'VLiq'
+      DisplayFormat = '#,##0.00'
+    end
+    object cdsNFSeVBC_IBS: TFloatField
+      FieldName = 'VBC_IBS'
+      DisplayFormat = '#,##0.00'
+    end
+    object cdsNFSeVCBS: TFloatField
+      FieldName = 'VCBS'
+      DisplayFormat = '#,##0.00'
+    end
+    object cdsNFSexLocUfEmit: TStringField
+      FieldName = 'xLocUfEmit'
+      Size = 200
+    end
+    object cdsNFSetpAmb: TStringField
+      FieldName = 'tpAmb'
+      Size = 1
+    end
+    object cdsNFSeambGer: TStringField
+      FieldName = 'ambGer'
+      Size = 1
+    end
+    object cdsNFSechAcesso: TStringField
+      FieldName = 'chAcesso'
+      Size = 60
+    end
+    object cdsNFSevChaveAcesso: TStringField
+      FieldName = 'vChaveAcesso'
+      Size = 60
+    end
+    object cdsNFSedCompet: TStringField
+      FieldName = 'dCompet'
+    end
+    object cdsNFSeemitente: TStringField
+      FieldName = 'emitente'
+      Size = 30
+    end
+    object cdsNFSesituacaoNFSe: TStringField
+      FieldName = 'situacaoNFSe'
+      Size = 30
+    end
+    object cdsNFSefinNFSe: TStringField
+      FieldName = 'finNFSe'
+      Size = 0
+    end
+    object cdsNFSenDPS: TStringField
+      FieldName = 'nDPS'
+      Size = 10
+    end
+    object cdsNFSesitDPS: TStringField
+      FieldName = 'sitDPS'
+    end
+    object cdsNFSeserieDPS: TStringField
+      FieldName = 'serieDPS'
+    end
+    object cdsNFSedhEmitDps: TDateTimeField
+      FieldName = 'dhEmitDps'
+    end
+    object cdsNFSeIMEmit: TStringField
+      FieldName = 'IMEmit'
+      Size = 30
+    end
+    object cdsNFSefoneEmit: TStringField
+      FieldName = 'foneEmit'
+      Size = 30
+    end
+    object cdsNFSecepEmit: TStringField
+      FieldName = 'cepEmit'
+      Size = 30
+    end
+    object cdsNFSeemailEmitente: TStringField
+      FieldName = 'emailEmitente'
+      Size = 254
+    end
+    object cdsNFSeopSimpNac: TStringField
+      FieldName = 'opSimpNac'
+      Size = 1
+    end
+    object cdsNFSesnDtComp: TStringField
+      FieldName = 'snDtComp'
+    end
+    object cdsNFSeIMTomador: TStringField
+      FieldName = 'IMTomador'
+      Size = 30
+    end
+    object cdsNFSefoneTomador: TStringField
+      FieldName = 'foneTomador'
+      Size = 30
+    end
+    object cdsNFSexLocUfTomador: TStringField
+      FieldName = 'xLocUfTomador'
+      Size = 250
+    end
+    object cdsNFSecepTomador: TStringField
+      FieldName = 'cepTomador'
+      Size = 10
+    end
+    object cdsNFSeemailTomador: TStringField
+      FieldName = 'emailTomador'
+      Size = 254
     end
   end
 end

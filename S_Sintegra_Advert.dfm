@@ -95,7 +95,7 @@ object Frm_Sintegra_Advert: TFrm_Sintegra_Advert
     Top = 0
     Width = 684
     Height = 302
-    ActivePage = TabSheet1
+    ActivePage = tsXmlAssinado
     Align = alClient
     TabOrder = 1
     OnChange = PageControl1Change
@@ -148,6 +148,24 @@ object Frm_Sintegra_Advert: TFrm_Sintegra_Advert
       Caption = 'Arquivo XML (Retorno)'
       ImageIndex = 2
       object Memo_xmlRet: TRichEdit
+        Left = 0
+        Top = 0
+        Width = 676
+        Height = 274
+        Align = alClient
+        Ctl3D = False
+        Lines.Strings = (
+          'Memo_xml')
+        ParentCtl3D = False
+        ScrollBars = ssBoth
+        TabOrder = 0
+        WantTabs = True
+      end
+    end
+    object tsXmlAssinado: TTabSheet
+      Caption = 'Xml Assinado'
+      ImageIndex = 3
+      object memo_xml_assinado: TRichEdit
         Left = 0
         Top = 0
         Width = 676

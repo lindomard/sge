@@ -3,6 +3,16 @@
 
   {
 
+  
+git remote set-url origin git@gitlab.com:inforalex2/util-datahora.git
+
+PEDIDO COM VALOR CORRETO. EMITIDO INDEVIDAMENTE
+
+SELECT NSNFE_XML_CLIENTE,NSCHAVEP,NSNFSERV_CH_ACESSO,NSNFSERV_LINK_DANFE,NSNFSERV_DATHORREC,NSNFSERV_DATHORCANC,NSNFSERV_LOTE
+,NSNFSERV_PROTOCOLO,NSNFSERV_NUMNF,NSNFSERV_SERIE,NSNFSERV_NUMNF_RPS FROM CADNS 
+ORDER BY NSCHAVEP DESC
+
+
 SELECT  * FROM USER_TAB_COLUMNS WHERE TABLE_NAME='CADP01' AND COLUMN_NAME LIKE '%NF%'
 UPDATE CADP01 SET P1NUMNF_SERV_NFSE=0,P1EMIDOC=0,P1NFE_ENVXML=0,P1DATANF_SERV=NULL,P1NUMNF_SERV=0,P1CUPOM=0,P1NFCE_DATA=NULL
 ,P1DATANF=NULL,P1NUMNF=0
@@ -1437,9 +1447,15 @@ type
      function fCriarCadcbs(pTipo: Integer): boolean;
 
 
+     procedure fIndexCadproCodBar(pTipo: Integer);
+
+
      procedure fIndexCadnbs(pTipo: Integer);
      function fCriarCadnbs(pTipo: Integer): boolean;
 
+
+     procedure fIndexCadpos(pTipo: Integer);
+     function fCriarCadpos(pTipo: Integer): boolean;
 
 
      procedure fIndexCadclasstrib(pTipo: Integer);
@@ -12006,6 +12022,27 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.Cells[3,mlinha]:='';
    Frm_Stru.STG1.Cells[4,mlinha]:='';
    Frm_Stru.STG1.Cells[5,mlinha]:='Número de Autorizaçao ';
+
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='PFPID_SMART_POS';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='default 0 not null ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Código da Smart POS ';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='PFPID_SMART_ID_TRANSACTION';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='default 0 not null ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Chave Id Da Transação ';
 
 
 
@@ -33328,7 +33365,7 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.RowCount:=mlinha+1;
    Frm_Stru.STG1.Cells[0,mlinha]:='PNF_SERIE';
    Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
-   Frm_Stru.STG1.Cells[2,mlinha]:='03';
+   Frm_Stru.STG1.Cells[2,mlinha]:='04';
    Frm_Stru.STG1.Cells[3,mlinha]:='';
    Frm_Stru.STG1.Cells[4,mlinha]:='';
    Frm_Stru.STG1.Cells[5,mlinha]:='Serie da NF';
@@ -42331,6 +42368,26 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.Cells[4,mlinha]:='';
    Frm_Stru.STG1.Cells[5,mlinha]:='Número da Nota de Serviço';
 
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='NSNFSERV_CH_ACESSO';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='60';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Chave de Acesso da NFSE';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='NSNFSERV_LINK_DANFE';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Link de Acesso ao Danfe';
+
    mlinha:=mlinha+1;
    Frm_Stru.STG1.RowCount:=mlinha+1;
    Frm_Stru.STG1.Cells[0,mlinha]:='NSNFSERV_NUMNF_RPS';
@@ -42635,6 +42692,15 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.Cells[4,mlinha]:='';
    Frm_Stru.STG1.Cells[5,mlinha]:='Status do Retorno Motivo';
 
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='NFSE_DANFEBASE64';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcMemoNovo;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Danfe Base 64';
 
    mlinha:=mlinha+1;
    mtotcam:=mlinha;
@@ -57525,6 +57591,9 @@ result:=True;
 end;
 
 Function Tfrm_stru.fStruCont5(ptipo:Integer) : Boolean;
+var
+mTabelaExiste: boolean;
+
 begin
 
 marqatual:='CADDUPREC';
@@ -58055,9 +58124,19 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.Cells[4,mlinha]:='';
    Frm_Stru.STG1.Cells[5,mlinha]:='Se Utilizar Este Código Multiplicar a Quantidade por';
 
+
+
+
+
    mlinha:=mlinha+1;
    mtotcam:=mlinha;
    fstruverarq(ptipo);
+
+   if not mTabelaExiste then
+      begin
+      marqatual:='CADPRO_CODBAR';
+      fIndexCadproCodBar(0);
+      end;
    end;
 
 
@@ -98493,6 +98572,7 @@ fCriarCadCnaeXLc(0);
 fCriarCadcbsCst(0);
 fCriarCadcbs(0);
 fCriarCadnbs(0);
+fCriarCadpos(0);
 
 fCriarCadclassTrib(0);
 fCriarCadcbsCstXClassif(0);
@@ -120492,10 +120572,22 @@ if (marqsol='') or (marqatual=marqsol) then
    fIndexCadcbs(pTipo);
    end;
 
+marqatual:='CADPRO_CODBAR';
+if (marqsol='') or (marqatual=marqsol) then
+   begin
+   fIndexCadproCodBar(pTipo);
+   end;
+
 marqatual:='CADNBS';
 if (marqsol='') or (marqatual=marqsol) then
    begin
    fIndexCadnbs(pTipo);
+   end;
+
+marqatual:='CADPOS';
+if (marqsol='') or (marqatual=marqsol) then
+   begin
+   fIndexCadpos(pTipo);
    end;
 
 
@@ -144068,6 +144160,24 @@ findex(ptipo,'CADCBS');
 end;
 
 
+// inicio
+
+procedure Tfrm_stru.fIndexCadproCodBar(pTipo: Integer);
+begin
+
+Frm_Stru.STG1.RowCount:=1;
+mlinha:=0;
+Frm_Stru.STG1.Cells[0,mlinha]:='CBCODPRO,CBCODBAR';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPRO_CODBAR_UK';
+Frm_Stru.STG1.Cells[2,mlinha]:='UNIQUE';
+Frm_Stru.STG1.Cells[3,mlinha]:='CBCODEMP';
+mlinha:=mlinha+1;
+mtotcam:=mlinha;
+findex(ptipo,'CADPRO_CODBAR');
+
+end;
+
+
 // TERMINO
 
 // INICIO NBS
@@ -144145,6 +144255,80 @@ end;
 
 
 // TERMINO NBS
+
+// inicio cadpos
+
+procedure Tfrm_stru.fIndexCadpos(pTipo: Integer);
+begin
+
+
+Frm_Stru.STG1.RowCount:=1;
+mlinha:=0;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_ID';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_PK';
+Frm_Stru.STG1.Cells[2,mlinha]:='PRIMARY';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_NOME';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_UK';
+Frm_Stru.STG1.Cells[2,mlinha]:='UNIQUE';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_CODIGO';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_COD_INX';
+Frm_Stru.STG1.Cells[2,mlinha]:='UNIQUE';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_CODUSR_INC';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_CODUSR_INC';
+Frm_Stru.STG1.Cells[2,mlinha]:='';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_DATHOR_INC';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_DATHOR_INC';
+Frm_Stru.STG1.Cells[2,mlinha]:='';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_CODUSR_INC';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_CODUSR_INC';
+Frm_Stru.STG1.Cells[2,mlinha]:='';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_CODUSR_UEVE';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_CODUSR_UEVE';
+Frm_Stru.STG1.Cells[2,mlinha]:='';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+
+mlinha:=mlinha+1;
+Frm_Stru.STG1.RowCount:=mlinha+1;
+Frm_Stru.STG1.Cells[0,mlinha]:='POS_DATHOR_UEVE';
+Frm_Stru.STG1.Cells[1,mlinha]:='CADPOS_DATHOR_UEVE';
+Frm_Stru.STG1.Cells[2,mlinha]:='';
+Frm_Stru.STG1.Cells[3,mlinha]:='';
+
+mlinha:=mlinha+1;
+mtotcam:=mlinha;
+findex(ptipo,'CADPOS');
+
+end;
+
+// termino cadpos
 
 procedure Tfrm_stru.fIndexCadCtsnNbsIbsCbs(pTipo: Integer);
 begin
@@ -147555,6 +147739,257 @@ end;
 
 
 // cadnbs termino
+
+// cadpos inicio
+
+
+function Tfrm_stru.fCriarCadpos(pTipo: Integer): boolean;
+var
+mTabelaExiste: boolean;
+mTabelaExiste_old: boolean;
+
+begin
+
+marqatual:='CADPOS';
+if (marqsol='') or (marqatual=marqsol) then
+   begin
+   mTabelaExiste := fTabelaExiste(marqatual);
+
+   mlinha:=0;
+   Frm_Stru.STG1.RowCount:=1;
+   mdesc    :='Tabela de POS';
+
+
+
+
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_id';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Chave Id do POS';
+
+
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_BANDEIRA';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='50';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+QuotedStr('CIELO')+' NOT NULL ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Bandeira do POS. Exemplo: CIELO, MODERNINHA, STONE, etc...';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_NUMERO_LOGICO';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Numero logico do terminal';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_DADOS_EC';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Dados do estabelecimento comercial';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_SERIAL';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Serial do equipamento';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_SMART_STATUS';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='default '+quotedstr('ENTERED')+' not null ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='status da transação ';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_CONTENT_TYPE';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('application/json; charset=utf-8');
+   Frm_Stru.STG1.Cells[5,mlinha]:='content type';
+
+   
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_URL';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('https://api.cielo.com.br/order-management/v1/orders/');
+   Frm_Stru.STG1.Cells[5,mlinha]:='URL';
+   
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_CLIENT_ID';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('28c812c6f34e4904a05b1a5bd8fa3415');
+   Frm_Stru.STG1.Cells[5,mlinha]:='CLIENT ID';
+
+   
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_MERCHANT_ID';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('150910a0-a761-4c16-be32-418afd4e60aa');
+   Frm_Stru.STG1.Cells[5,mlinha]:='POS_MERCHANT_ID ';
+   
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_TOKEN_API';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('8442897BF90F498a82dF9Cbd48dF4877');
+   Frm_Stru.STG1.Cells[5,mlinha]:='POS_TOKEN_API';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='POS_AUTHORIZATION';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='254';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT '+quotedstr('Basic MjhjODEyYzZmMzRlNDkwNGEwNWIxYTViZDhmYTM0MTU6ODQ0Mjg5N0JGOTBGNDk4YTgyZEY5Q2JkNDhkRjQ4Nzc=');
+   Frm_Stru.STG1.Cells[5,mlinha]:='AUTHORIZATION';
+
+
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_dathor_inc';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcDataHora;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='NBS_dathor_inc';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_codusr_inc';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_codusr_inc';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_id_emp_origem_inc';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_id_emp_origem_inc';
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_origem_inc';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:=' ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_origem_inc';
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_dathor_ueve';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcDataHora;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_dathor_ueve';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_codusr_ueve';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_codusr_ueve';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_id_emp_origem_ueve';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_id_emp_origem_ueve';
+
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='pos_origem_ueve';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcString;
+   Frm_Stru.STG1.Cells[2,mlinha]:='100';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:=' ';
+   Frm_Stru.STG1.Cells[5,mlinha]:='pos_origem_ueve';
+
+
+// termina
+
+   mlinha:=mlinha+1;
+   mtotcam:=mlinha;
+   fstruverarq(ptipo);
+
+
+
+
+
+
+
+   if not mTabelaExiste then
+      begin
+      marqatual:='CADPOS';
+
+      if not fExisteSequence(marqatual+'_SEQ') then
+         begin
+         fcriarSequence(marqatual+'_SEQ');
+         end;
+      fIndexCadpos(0);
+      end;
+
+
+   end;
+end;
+
+
+// cadpos termino
 
 
 function Tfrm_stru.fCriarCadclasstrib(pTipo: Integer): boolean;

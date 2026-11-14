@@ -3724,7 +3724,12 @@ object Frm_Princ: TFrm_Princ
       end
       object sai_0161: TMenuItem
         Caption = 'Pos Integra'#231#227'o'
+        Visible = False
         OnClick = sai_0161Click
+      end
+      object sai_0164: TMenuItem
+        Caption = 'Cadastro de POS'
+        OnClick = sai_0164Click
       end
     end
     object LivrosFiscais1: TMenuItem
@@ -4954,8 +4959,8 @@ object Frm_Princ: TFrm_Princ
   end
   object Timer1: TTimer
     OnTimer = Timer1Timer
-    Left = 404
-    Top = 214
+    Left = 356
+    Top = 230
   end
   object ActionList1: TActionList
     Left = 120
@@ -5380,8 +5385,8 @@ object Frm_Princ: TFrm_Princ
     Enabled = False
     Interval = 3000
     OnTimer = Timer4Timer
-    Left = 616
-    Top = 264
+    Left = 672
+    Top = 248
   end
   object Timer5: TTimer
     Enabled = False

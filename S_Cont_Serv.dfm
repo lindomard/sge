@@ -1329,6 +1329,71 @@ object Frm_Cont_Serv: TFrm_Cont_Serv
     object tb_ped02s_preP2SID_NEW_101: TFloatField
       FieldName = 'P2SID_NEW_101'
     end
+    object tb_ped02s_preP2SCBS_CST: TStringField
+      FieldName = 'P2SCBS_CST'
+      Size = 3
+    end
+    object tb_ped02s_preP2SCODCLASSTRIB: TStringField
+      FieldName = 'P2SCODCLASSTRIB'
+      Size = 3
+    end
+    object tb_ped02s_preP2SCBS_ALIQ: TFloatField
+      FieldName = 'P2SCBS_ALIQ'
+    end
+    object tb_ped02s_preP2SCBS_BC: TFloatField
+      FieldName = 'P2SCBS_BC'
+    end
+    object tb_ped02s_preP2SCBS_VALOR: TFloatField
+      FieldName = 'P2SCBS_VALOR'
+    end
+    object tb_ped02s_preP2SIBS_UF_ALIQ: TFloatField
+      FieldName = 'P2SIBS_UF_ALIQ'
+    end
+    object tb_ped02s_preP2SIBS_UF_VALOR: TFloatField
+      FieldName = 'P2SIBS_UF_VALOR'
+    end
+    object tb_ped02s_preP2SIBS_MUN_ALIQ: TFloatField
+      FieldName = 'P2SIBS_MUN_ALIQ'
+    end
+    object tb_ped02s_preP2SIBS_MUN_VALOR: TFloatField
+      FieldName = 'P2SIBS_MUN_VALOR'
+    end
+    object tb_ped02s_preP2SCBS_DEV_TRIB: TFloatField
+      FieldName = 'P2SCBS_DEV_TRIB'
+    end
+    object tb_ped02s_preP2SINDOP_IBSCBS: TStringField
+      FieldName = 'P2SINDOP_IBSCBS'
+      Size = 6
+    end
+    object tb_ped02s_preP2SCST_PIS: TStringField
+      FieldName = 'P2SCST_PIS'
+      Size = 2
+    end
+    object tb_ped02s_preP2SCODNBS: TStringField
+      FieldName = 'P2SCODNBS'
+      Size = 15
+    end
+    object tb_ped02s_preP2SPCSLL: TFloatField
+      FieldName = 'P2SPCSLL'
+    end
+    object tb_ped02s_preP2SPISSQN: TFloatField
+      FieldName = 'P2SPISSQN'
+    end
+    object tb_ped02s_preP2SPIR: TFloatField
+      FieldName = 'P2SPIR'
+    end
+    object tb_ped02s_preP2SPCOFINS: TFloatField
+      FieldName = 'P2SPCOFINS'
+    end
+    object tb_ped02s_preP2SCODTRIB_MUN: TStringField
+      FieldName = 'P2SCODTRIB_MUN'
+    end
+    object tb_ped02s_preP2SCODTRIB_NAC: TStringField
+      FieldName = 'P2SCODTRIB_NAC'
+    end
+    object tb_ped02s_preP2SCODCNAE: TStringField
+      FieldName = 'P2SCODCNAE'
+    end
   end
   object mem_meses: TRxMemoryData
     FieldDefs = <>

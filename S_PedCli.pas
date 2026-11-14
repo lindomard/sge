@@ -762,6 +762,7 @@ type
     Tb_Ped02P2ID_PED01_NEW: TFloatField;
     BitBtn4: TBitBtn;
     bbGerarXMLNFECE: TBitBtn;
+    Tb_PedP1ID_NEW: TFloatField;
     procedure MDT1Exit(Sender: TObject);
     procedure MDT2Exit(Sender: TObject);
     procedure bbAtualizarClick(Sender: TObject);
@@ -901,7 +902,7 @@ implementation
 
 uses S_DM4, S_DM6, S_Vend_Venda, S_Min2, S_OriPed, func_excecoes, S_CUSPED,
   S_NFE_Impressao, S_DM1_ADO, s_nfce, s_Nfe_Aguarde,
-  s_FPagComparadoAoTitulo, func_emitir_notas, s_verifica_tef;
+  s_FPagComparadoAoTitulo, func_emitir_notas, s_verifica_tef, s_venda_pos;
 
 {$R *.dfm}
 
@@ -1004,6 +1005,7 @@ Tb_Ped.SQL.add('Select '+chr(39)+' '+chr(39)+' AS OK,P1CODEMP,'
               +'            ,P1CODBLOQ,P1CODBLOQ_LIB,P1PZOLIB,P1PZOLIB_USR'
               +'            ,P1PDESCLIB,P1PDESCL_USR,P1CODUSR_LBLOQ,P1SEMCOMP '
               +'            ,P1NFE_ENVXML, P1ANALISE '
+              +'            ,P1ID_NEW '
               +',P1NFCE_DATA,P1NFCE_NUMERO,P1NFCE_CHV_ACESSO'
               +',P1NFCE_TPEMIS,P1NFCE_NPROT '
               +',P1NFCE_SERIE,P1NFCE_MODELO '
@@ -4248,13 +4250,45 @@ mDadosNFCEchvAcesso.pModeloDoc:=Tb_PedP1NFCE_MODELO.AsString;
 
 
 if mNfcePedCli.fEnviarNFCEContigencia(mDadosNFCEChvAcesso) then
-   bbAtualizarClick(self);  
+   bbAtualizarClick(self);
 
 end;
 
 procedure TFrm_PedCli.bbImprimirNFCEClick(Sender: TObject);
 var
 mVerificarTef: tVerificaTef;
+mChaveFilpad: String;
+
+
+   function fExisteFormasTef(pIdNew: Integer): boolean;
+
+   var
+      query_fpgto: tQuery;
+   begin
+
+
+
+   result:=false;
+   query_fpgto:=TQuery.create(nil);
+   query_fpgto.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+   query_fpgto.SQL.ADD('SELECT sum(case when PFPVINCULO IN ('+inttostr(mCartaoCreditoPos)+','+inttostr(mCartaoDebitoPos)+','+inttostr(mPixPos)+') THEN PFPVALOR ELSE 0 END) as total ');
+   query_fpgto.SQL.ADD('  FROM CADPFP  WHERE PFPID_PED01_NEW ='+intToStr(pIdNew)
+                      +' and length(NVL(PFPNSU_NUMERO_AUTORIZACAO,'+quotedstr(' ')+'))<2 ');
+
+   try
+      query_fpgto.open;
+      result:=query_fpgto.fields[0].asfloat>0;
+   except on e : exception do
+      begin
+      ex_erroSql_Novo(query_fpgto,111,'SGE','CADPFP');
+      result:=false;
+      end;
+      end;
+   query_fpgto.close;
+   freeandnil(query_fpgto);
+
+   end;
+
 begin
 if (Tb_PedP1STATUS.AsInteger>1) and (Tb_PedP1NFCE_NUMERO.AsInteger<=0) then
    exit;
@@ -4269,6 +4303,30 @@ mVerificarTef.mDadosPedidoBuscar.pChave_ano :=  Tb_PedP1LOTSEQ.AsInteger;
 mVerificarTef.mDadosPedidoBuscar.pcodemp    :=  Tb_PedP1CODEMP.AsInteger;
 mVerificarTef.mDadosPedidoBuscar.ptotliq    :=  Tb_PedP1TOTALL.AsFloat;
 mVerificarTef.mDadosPedidoBuscar.pcodcli    :=  Tb_PedP1CODCLI.AsFloat;
+
+
+mChaveFilpad :='TEFCIELO'+NomeComputador;
+
+if flfilpad(-3,'_VENDA_PRE',mChaveFilpad) then
+   begin
+   if DM4.Tb_FilPad2FPVALOR.AsString='true' then
+      begin
+      if fExisteFormasTef(Tb_PedP1ID_NEW.AsInteger) then
+         begin
+         Application.CreateForm(tFrm_venda_Pos, Frm_Venda_pos);
+         frm_Venda_pos.fPopularCadpfp(Tb_PedP1ID_NEW.AsInteger);
+         frm_Venda_pos.ShowModal;
+         freeandnil(frm_Venda_pos);
+         end;
+      if fExisteFormasTef(Tb_PedP1ID_NEW.AsInteger) then
+         begin
+         MessageDlg('Nao Foi possivel passar os cartaos POS',mtWarning,[mbOk],0);
+         exit;
+         end;
+      end;
+   end;
+
+
 
 if mVerificarTef.fEmitirReemitirNFCE(mVerificarTef.mDadosPedidoBuscar) then
    bbAtualizarClick(self);

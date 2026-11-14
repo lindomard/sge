@@ -937,6 +937,10 @@ function fDesmembrarTitulo(pChaveId_ano,pChaveid,pCodEmp: Integer; pValpago: Rea
 function flcadp01_nfce(pcodemp,pChaveAno,pchave: Integer; out pQuery: tQuery): Boolean;
 
 procedure fSetarNovoNumeroNFce(pChave: string; pProximoNFCE: integer);
+procedure fSetarNovoNumeroNFSe(pSerieNfse: string; pProximoNFSE: integer);
+
+
+
 function fRetornaImpressoraOnline(pDocumento: String): String;
 
 function fRetornaImpressoraPadraodoTerminal(pDocumento: String): String;
@@ -990,6 +994,7 @@ function fExisteCodTributo(pCodTrib: String; pMensagem: boolean; out pNome: Stri
 function fExisteCadClassTrib(pCodigo: String; pMensagem: boolean; out pNome: String): boolean;
 
 function fExisteCodCbsCst(pCodigo: String; pMensagem: boolean; out pNome: String): boolean;
+function fExisteXml(pMensagem: boolean; pIdnew: Integer): String;
 
 
 var
@@ -2657,7 +2662,7 @@ if not DM1.Qr_TID.Locate('TINOME','CADNS',[]) then
 if PTIPO<1 then
    begin
    if trim(pvalor1)<>'' then
-      DM1.Tb_Ns.SQL.Add(' and  NSNUMERO=0'+Pvalor1);
+      DM1.Tb_Ns.SQL.Add(' and  (NSNUMERO=0'+Pvalor1 +' or NSNFSERV_NUMNF=0'+pvalor1+' OR NSNFCE_NUMERO=0'+pValor1+' ) ');
    end
 else if ptipo=1 then
    begin
@@ -37958,6 +37963,41 @@ freeandnil(query_nfce);
 
 end;
 
+procedure fSetarNovoNumeroNFSe(pSerieNfse: string; pProximoNFSE: integer);
+var
+query_nfse: tquery;
+begin
+
+query_nfse := tquery.create(nil);
+query_nfse.DatabaseName := DM1.SG_ASSOC.DatabaseName;
+query_nfse.Close;
+query_nfse.SQL.Clear;
+query_nfse.SQL.add('Update CADPAR_NF set '
+                  +'  PNF_SERIE=:PNF_SERIE '
+                  +' ,PNF_NUMNF=:PNF_NUMNF '
+                  +' where  PNF_CHAVE=:PNF_CHAVE '
+                  +' AND PNF_CODEMP=:CODEMP');
+
+
+query_nfse.ParamByName('PNF_SERIE').Value   :=pSerieNfse;
+query_nfse.ParamByName('PNF_NUMNF').Value   :=pProximoNFSE;
+query_nfse.ParamByName('PNF_CHAVE').Value   :='SERVICO';
+query_nfse.ParamByName('CODEMP').Value      :=codemp;
+
+try
+   query_nfse.ExecSQL;
+   fdm1StartCommit;
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_nfse,37989,'CADPAR_NFE' + e.Message  ,'CADPAR_NF');
+   end;
+   end;
+query_nfse.Close;
+freeandnil(query_nfse);
+
+
+end;
+
 
 function fConfirmaEmissaoNFCE(pCodCli: Real; pMensagem: String): Boolean;
 begin
@@ -40440,6 +40480,61 @@ end;
 
 
 
+
+
+function fExisteXml(pMensagem: boolean; pIdnew: Integer): String;
+
+var
+  query_Cons : TQuery;
+   x_tent: integer;
+
+begin
+
+query_Cons := TQuery.Create(nil);
+query_Cons.DatabaseName:='SG_ASSOC';
+query_Cons.SQL.Clear;
+query_Cons.SQL.Add('SeleCT NSNFSERV_NUMNF,NSNFE_XML_CLIENTE '
+                  +',NSCODCLI from CADNS WHERE NSID_NEW=:CHAVE ');
+query_Cons.ParamByName('CHAVE').AsInteger:=pIdNew;
+try
+   query_Cons.Open;
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_Cons,512,'SGE','CADVER');
+   result:='0';
+   exit;
+   end;
+   end;
+
+if (query_Cons.isempty) or (query_cons.fieldbyname('NSNFE_XML_CLIENTE').isnull) then
+   begin
+   if pMensagem then
+      MessageDlg('Xml Nao Existe',mtWarning,[mbOk],0);
+   freeandnil(query_cons);
+   result:='0';
+   exit;
+   end;
+Result := ExtractFilePath(Application.ExeName+'\nfse'+IntToStr(pIdnew));
+x_tent:=0;
+while true do
+   begin
+   Result := ExtractFilePath(Application.ExeName)+'\nfse'+IntToStr(pIdnew)+iif(x_tent>0,inttostr(x_tent),'')+'.xml';
+   if FileExists(Result) then                          begin
+      if DeleteFile(pchar(Result)) then
+         break;
+      end
+   else
+      break;
+   end;
+
+
+(query_Cons.FieldByName('NSNFE_XML_CLIENTE') as TBlobField).SaveToFile(Result);
+
+query_cons.close;
+freeandnil(query_cons);
+
+
+end;
 
 
 end.

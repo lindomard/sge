@@ -693,7 +693,7 @@ object Frm_EnviarEmail: TFrm_EnviarEmail
     end
   end
   object OdAnexos: TOpenDialog
-    Left = 256
+    Left = 264
     Top = 216
   end
   object IdMessage: TIdMessage

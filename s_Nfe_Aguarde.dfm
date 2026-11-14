@@ -112,7 +112,7 @@ object Frm_Nfe_Aguarde: TFrm_Nfe_Aguarde
     Top = 56
   end
   object Query1: TQuery
-    Left = 400
+    Left = 416
     Top = 128
   end
   object Timer_processar: TTimer

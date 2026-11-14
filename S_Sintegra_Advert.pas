@@ -21,6 +21,8 @@ type
     Memo_xml: TRichEdit;
     tsXmlView: TTabSheet;
     Memo_xmlRet: TRichEdit;
+    tsXmlAssinado: TTabSheet;
+    memo_xml_assinado: TRichEdit;
     procedure bbSairClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -90,7 +92,7 @@ end;
 procedure TFrm_Sintegra_Advert.FormCreate(Sender: TObject);
 begin
 //Frm_Sintegra_Advert.tsXml.TabVisible:=false;
-
+tsXmlAssinado.TabVisible:=false;
 end;
 
 procedure TFrm_Sintegra_Advert.SbnProcurarClick(Sender: TObject);

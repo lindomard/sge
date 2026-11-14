@@ -1,7 +1,7 @@
 object Frm_Loc: TFrm_Loc
   Left = 268
   Top = 149
-  Width = 647
+  Width = 756
   Height = 562
   ActiveControl = Edit1
   Caption = 'Manuten'#231#227'o Em Cadastros de Municipios'
@@ -22,12 +22,12 @@ object Frm_Loc: TFrm_Loc
   object Panel1: TPanel
     Left = 0
     Top = 31
-    Width = 639
+    Width = 748
     Height = 27
     Align = alTop
     TabOrder = 0
     object lbl_emp: TLabel
-      Left = 594
+      Left = 703
       Top = 1
       Width = 44
       Height = 25
@@ -98,7 +98,7 @@ object Frm_Loc: TFrm_Loc
   object Panel_edit: TPanel
     Left = 0
     Top = 290
-    Width = 639
+    Width = 748
     Height = 241
     Align = alBottom
     BevelInner = bvLowered
@@ -309,7 +309,7 @@ object Frm_Loc: TFrm_Loc
     object Panel2: TPanel
       Left = 1
       Top = 105
-      Width = 637
+      Width = 746
       Height = 135
       Align = alBottom
       TabOrder = 5
@@ -465,14 +465,14 @@ object Frm_Loc: TFrm_Loc
   object Panel3: TPanel
     Left = 0
     Top = 58
-    Width = 639
+    Width = 748
     Height = 232
     Align = alClient
     TabOrder = 2
     object DBGrid1: TDBGrid
       Left = 1
       Top = 1
-      Width = 637
+      Width = 746
       Height = 230
       Align = alClient
       DataSource = DM1.Src_Loc
@@ -509,7 +509,7 @@ object Frm_Loc: TFrm_Loc
   object ToolBar1: TToolBar
     Left = 0
     Top = 0
-    Width = 639
+    Width = 748
     Height = 31
     ButtonHeight = 26
     Caption = 'ToolBar1'
@@ -683,11 +683,37 @@ object Frm_Loc: TFrm_Loc
       NumGlyphs = 2
       OnClick = sbnSairClick
     end
+    object BitBtn1: TBitBtn
+      Left = 593
+      Top = 2
+      Width = 75
+      Height = 26
+      Caption = 'BitBtn1'
+      TabOrder = 0
+    end
   end
   object Src_Loc: TDataSource
     DataSet = DM1.Tb_Loc
     OnDataChange = Src_LocDataChange
     Left = 347
     Top = 109
+  end
+  object IdHTTP1: TIdHTTP
+    ASCIIFilter = True
+    MaxLineAction = maException
+    ReadTimeout = 0
+    AllowCookies = True
+    ProxyParams.BasicAuthentication = False
+    ProxyParams.ProxyPort = 0
+    Request.ContentLength = -1
+    Request.ContentRangeEnd = 0
+    Request.ContentRangeStart = 0
+    Request.ContentType = 'text/html'
+    Request.Accept = 'text/html, */*'
+    Request.BasicAuthentication = False
+    Request.UserAgent = 'Mozilla/3.0 (compatible; Indy Library)'
+    HTTPOptions = []
+    Left = 216
+    Top = 136
   end
 end
