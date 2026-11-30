@@ -416,16 +416,19 @@ inherited Frm_Pos: TFrm_Pos
       DisplayLabel = 'Merchant ID'
       FieldName = 'POS_MERCHANT_ID'
       Origin = 'SG_ASSOC.CADPOS.POS_MERCHANT_ID'
+      Size = 254
     end
     object Tb_PosPOS_TOKEN_API: TStringField
       DisplayLabel = 'Token API'
       FieldName = 'POS_TOKEN_API'
       Origin = 'SG_ASSOC.CADPOS.POS_TOKEN_API'
+      Size = 254
     end
     object Tb_PosPOS_AUTHORIZATION: TStringField
       DisplayLabel = 'Authorization'
       FieldName = 'POS_AUTHORIZATION'
       Origin = 'SG_ASSOC.CADPOS.POS_AUTHORIZATION'
+      Size = 254
     end
   end
   object U_Pos: TUpdateSQL

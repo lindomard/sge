@@ -69,7 +69,7 @@ function fDesfazeremissaoNfse(ParametrosNfce: tParametrosNfce): tRetornoNfce;
 
 procedure fAtualizarCadp01(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
 
-procedure fVoltarPedidoComoPendente(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
+procedure fVoltarPedidoComoPendenteServico(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
 
 //procedure fEmitirDocOnline(ParametrosNfce: tParametrosNfce): tRetornoNfce;
 
@@ -1814,6 +1814,20 @@ const
 // ****************************************** modelo novo ambiente nacional ****************************************************
 
 
+
+    procedure fSomarInsss;
+    begin
+    mtotINSS:=0;
+    While not query_serv.Eof do
+       begin
+       mtotINSS    :=mtotINSS+query_serv.fieldbyname('P2SVINSS').AsFloat;
+       query_serv.next;
+       end;
+    query_serv.first;
+
+
+    end;
+
     procedure fGerarModeloAmbienteNacional;
     begin
     mXml_servico.clear;
@@ -1827,6 +1841,31 @@ const
     mXml_servico.Add(fGeraXMLString(0,'SerieNFse',query_serv.fieldbyname('P1SERIE_SERV').AsString));
     mXml_servico.Add(fGeraXMLString(0,'TipoNFse','1'));
     mXml_servico.Add(fGeraXMLString(0,'Status','1'));
+
+    if query_serv.fieldbyname('CINSSRETIDO').AsInteger=1 THEN
+       begin
+       fSomarInsss;
+       mXml_servico.Add(fGeraXMLReal(2,'vRetCP',mtotINSS));
+       end;
+
+    mXml_servico.Add(fGeraXMLString(0,'tpRetISSQN',iif(query_serv.fieldbyname('CISSRETIDO').AsInteger<1,'1',query_serv.fieldbyname('CISSRETIDO').AsString)));
+
+{
+
+            1 - Operação tributável;
+            2 - Imunidade;
+            3 - Exportação de serviço;
+            4 - Não Incidência;"*/
+
+}
+    mXml_servico.Add(fGeraXMLString(0,'tribISSQN','1'));
+
+
+
+
+
+
+
 
     mXml_servico.Add('<Prestador>');
     mXml_servico.Add(fGeraXMLString(0,'cnpj',insere(query_dados_emp.fieldbyname('CGC').AsString,'0',14)));
@@ -2016,6 +2055,8 @@ const
               mXml_servico.Add(fGeraXMLReal(2,'vINSS',query_serv.fieldbyname('P2SVINSS').AsFloat));
 
 
+
+
               mXml_servico.Add(fGeraXMLReal(2,'vBcCOFINS',0));
               mXml_servico.Add(fGeraXMLReal(2,'pCOFINS',0));
               mXml_servico.Add(fGeraXMLReal(2,'vCOFINS',0));
@@ -2034,15 +2075,16 @@ const
 
               mXml_servico.Add(fGeraXMLReal(2,'vBcISSQN',query_serv.fieldbyname('P2SBCISSQN').AsFloat));
               mXml_servico.Add(fGeraXMLReal(2,'pISSQN',query_serv.fieldbyname('ALIQ_ISSQN').AsFloat));
+              
               mXml_servico.Add(fGeraXMLReal(2,'vISSQN',query_serv.fieldbyname('P2SVISSQN').AsFloat));
-
-              mXml_servico.Add(fGeraXMLString(0,'vBcISSRetido',query_serv.fieldbyname('CISSRETIDO').AsString));
 
 
               mXml_servico.Add(fGeraXMLString(0,'cstPisCofins',query_serv.fieldbyname('P2SCST_PIS').AsString));
 
 
               mXml_servico.Add(fGeraXMLString(0,'cstIBSCBS',query_serv.fieldbyname('P2SCBS_CST').AsString));
+
+//              mXml_servico.Add(fGeraXMLString(0,'vBcISSRetido',query_serv.fieldbyname('CISSRETIDO').AsString));
 
                mXml_servico.Add(fGeraXMLString(0,'cClassTribIBSCBS',query_serv.fieldbyname('P2SCODCLASSTRIB').AsString));
 
@@ -2086,6 +2128,7 @@ const
 
     mXml_servico.Add(fGeraXMLReal(2,'vBcISSQN',mTotBcISSQN));
     mXml_servico.Add(fGeraXMLReal(2,'vISSQN',mTotISSQN));
+
 
 
     mXml_servico.Add(fGeraXMLReal(2,'vBcISSRetido',mTotBcISSRetido));
@@ -2168,6 +2211,7 @@ const
                         +' ,(P1TOTSERLIQ-P1DESCFIN) AS P1TOTSERLIQ '
                         +' ,CRAZAO '
                         +' ,CISSRETIDO'
+                        +' ,CINSSRETIDO'
                         +' ,CSUPERMICRO'
 
 
@@ -2482,7 +2526,7 @@ for x_tent:=1 to 20 do
       begin
       if not fVerificaNovoNumero then
          begin
-         fVoltarPedidoComoPendente(pDadosNFCEChvAcesso);
+         fVoltarPedidoComoPendenteServico(pDadosNFCEChvAcesso);
          result.pok:=false;
          break
          end
@@ -2500,7 +2544,7 @@ for x_tent:=1 to 20 do
       begin
 
 
-      fVoltarPedidoComoPendente(pDadosNFCEChvAcesso);
+      fVoltarPedidoComoPendenteServico(pDadosNFCEChvAcesso);
 
 
       Application.CreateForm(TFrm_Sintegra_Advert, Frm_Sintegra_Advert);
@@ -2527,6 +2571,7 @@ for x_tent:=1 to 20 do
       pDadosNFCEChvAcesso.seqeve :=form_nfe_aguarde.mNFEretorno.mentra_Evento;
 
       Frm_Sintegra_Advert.ShowModal;
+      result.pok:=false;
 
       break;
       end
@@ -3212,57 +3257,48 @@ end;
 
 
 
-procedure fVoltarPedidoComoPendente(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
+procedure fVoltarPedidoComoPendenteServico(pDadosNFCEChvAcesso: TDadosNFCEChvAcesso);
 var
 query_ped01: TQuery;
 
-    function fVoltarNumeroCasoNaoTenhaSidoUsado(pSerie, ptpAmb: Integer; pNumdoc: integer): integer;
-    var
-    Query_SeqNfce: tQuery;
-    mchavepad: string;
-    begin
-    mChavePad:=formatfloat('000', pSerie);
-    mChavePad:=mChavePad+formatfloat('0', ptpAmb);
-    Query_SeqNfce:=TQuery.Create(nil);
-    Query_SeqNfce.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
-    Query_SeqNfce.SQL.add('select PID from BUSCARETESTARID where PTABELA=:PTABELA');
-    Query_SeqNfce.ParamByName('PTABELA').AsString:='nfce_'+mchavepad;
-    try
-       Query_SeqNfce.Open;
-       if Query_SeqNfce.IsEmpty then
-          result:=1
-       else
-          begin
-          if Query_SeqNfce.fields[0].AsInteger=pNumdoc then
-             begin
-             Query_SeqNfce.close;
-             Query_SeqNfce.SQL.clear;
-             Query_SeqNfce.SQL.add('update BUSCARETESTARID set PID=PID-1  where PTABELA=:PTABELA');
-             Query_SeqNfce.ParamByName('PTABELA').AsString:='nfce_'+mchavepad;
-             try
-                Query_SeqNfce.ExecSQL;
-             except ON E: Exception do
-                begin
-                ex_erroSql_Novo(Query_SeqNfce,2551,'_nfce','BUSCARETESTARID');
-                Query_SeqNfce.Close;
-                FreeAndNil(Query_SeqNfce);
-                exit
-                end;
-                end;
-             end;
-          end;
-   except ON E: Exception do
+   function fVoltarNumeroCasoNaoTenhaSidoUsado(pSerie, ptpAmb: Integer; pNumdoc: integer): integer;
+   var
+   query_parnf: tquery;
+
+   begin
+
+   query_parnf:=tquery.create(nil);
+   query_parnf.databasename:=DM1.sg_assoc.DATABASENAME;
+   query_parnf.close;
+   query_parnf.SQL.clear;
+   query_parnf.SQL.Add('SELECT PNF_NUMNF FROM CADPAR_NF where PNF_CODEMP=:CODEMP '
+                     +' AND PNF_CHAVE=:CHAVE ');
+   query_parnf.ParamByName('CODEMP').Value:=pDadosNFCEChvAcesso.pCodEmp;
+   query_parnf.ParamByName('CHAVE').Value:='SERVICO';
+   query_parnf.Open;
+
+   if query_parnf.fieldbyName('PNF_NUMNF').asinteger=pnumdoc+1 then
       begin
-      ex_erroSql_Novo(Query_SeqNfce,2524,'_nfce','BUSCARETESTARID');
-      Query_SeqNfce.Close;
-      FreeAndNil(Query_SeqNfce);
-      exit
+      query_parnf.close;
+      query_parnf.SQL.clear;
+      query_parnf.SQL.Add('UPDATE CADPAR_NF SET PNF_NUMNF=PNF_NUMNF-1 where PNF_CODEMP=:CODEMP '
+                     +' AND PNF_CHAVE=:CHAVE ');
+      query_parnf.ParamByName('CODEMP').Value:=pDadosNFCEChvAcesso.pCodEmp;
+      query_parnf.ParamByName('CHAVE').Value:='SERVICO';
+      try
+         query_parnf.ExecSQL;
+      except ON E: Exception do
+         begin
+         ex_erroSql_Novo(query_parnf,3257,'_nfce','CADPAR_NF');
+         query_parnf.Close;
+         FreeAndNil(query_parnf);
+         exit
+         end;
+         end;
       end;
-      end;
-
-
-//    result:=fBuscareTestarID('nfce_'+mchavepad);
-    end;
+   query_parnf.Close;
+   FreeAndNil(query_parnf);
+   end;
 
 
 

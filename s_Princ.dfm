@@ -5378,8 +5378,8 @@ object Frm_Princ: TFrm_Princ
     Enabled = False
     Interval = 3000
     OnTimer = Timer3Timer
-    Left = 520
-    Top = 272
+    Left = 504
+    Top = 280
   end
   object Timer4: TTimer
     Enabled = False

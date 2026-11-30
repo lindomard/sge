@@ -10,7 +10,7 @@ type
     DetailBand1: TQRBand;
     QRDBText1: TQRDBText;
     QRDBText2: TQRDBText;
-    QRLabel1: TQRLabel;
+    QRTipoDoc: TQRLabel;
     QRDBText3: TQRDBText;
     QRDBText4: TQRDBText;
     Qr_Periodo: TQRLabel;

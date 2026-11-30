@@ -1099,11 +1099,11 @@ type
     RLSubDet_gru_mod01: TRLSubDetail;
     RLdet_sub_gru_mod01: TRLBand;
     rldbtext_descricao_gru_mod01: TRLDBText;
-    RLDBText169: TRLDBText;
+    rldbtext_totais01: TRLDBText;
     RLSubDet_ger_mod01: TRLSubDetail;
     RLBand20: TRLBand;
-    RLDBText168: TRLDBText;
-    RLDBText170: TRLDBText;
+    fldbtext_totais: TRLDBText;
+    rldbtext_totais02: TRLDBText;
     rlcab_totdesc2: TRLLabel;
     rdet_totdesc2: TRLDBText;
     CB_QTDCPO_GDE_DESC: TCheckBox;
@@ -1332,6 +1332,7 @@ type
     mCMet_TotPecas: Real;
     mQtdItens_Kit: Real;
     mQtdPadrao: Boolean;
+    mTotaisCentralizado: Boolean;
 
 
     mtotbrugru: Real;
@@ -1483,6 +1484,26 @@ if flfilpad(-1,'_VENDA_PRE','CB_QTDCX_PADRAO_LSEP') then
 else
   mqtdpadrao:=false;
 
+
+if flfilpad(-4,'_VENDA_PRE','CB_TOTAIS_NEG_CENTRAZADO') then
+   begin
+   mTotaisCentralizado :=DM4.Tb_FilPad2FPVALOR.AsString='true';
+   if mTotaisCentralizado then
+      begin
+      rldbtext_totais01.Visible:=false;
+      rldbtext_totais02.Visible:=false;
+      rldbtext_descricao_gru_mod01.Alignment := taCenter;
+      fldbtext_totais.Alignment              := taCenter;
+      rldbtext_descricao_gru_mod01.Align     := faClient;
+      fldbtext_totais.Align                  := faClient;
+      rldbtext_descricao_gru_mod01.Font.Size :=13;
+      rldbtext_descricao_gru_mod01.Font.Style := [fsBold];
+
+      fldbtext_totais.Font.Size :=13;
+      fldbtext_totais.Font.Style := [fsbold];
+
+      end;
+   end;
 
 
 //rl_cablogo
@@ -2276,6 +2297,18 @@ mQtdPad: integer;
 
          cds_sub_det_gervalor.value    := pValor;
 //         cds_sub_det_gervalor.value    := cds_sub_det_gervalor.value + pValor;
+
+
+         if mTotaisCentralizado then
+            begin
+            cds_sub_det_gerdescricao.Value:= pDescricao + 'R$ '+FormatFloat(mcasas, cds_sub_det_gervalor.AsFloat);
+            cds_sub_det_gerdescricao.Value:= fSubstituirtexto(cds_sub_det_gerdescricao.Value,'Geral Total Bruto:', 'Total Bruto:');
+            cds_sub_det_gerdescricao.Value:= fSubstituirtexto(cds_sub_det_gerdescricao.Value,'Total Desconto:', 'Desconto:');
+
+//            cds_sub_det_gerdescricao.Value:= fSubstituirtexto(cds_sub_det_gerdescricao.Value,'Total liquido:', 'Total Bruto:');
+
+            end;
+
          cds_sub_det_ger.Post;
          cds_sub_det_ger.First;
 {
@@ -2313,6 +2346,13 @@ mQtdPad: integer;
 
          end;
       cds_sub_det_grupovalor.value    := cds_sub_det_grupovalor.value + pValor;
+
+    if mTotaisCentralizado then
+       begin
+       cds_sub_det_grupodescricao.Value:= pDescricao + 'R$ '+FormatFloat(mcasas, cds_sub_det_grupovalor.AsFloat);
+       end;
+
+
       cds_sub_det_grupo.Post;
 {
          mNomes:='';
@@ -2340,13 +2380,22 @@ mQtdPad: integer;
 // inicio
 
              if DM2.Qr_CabP1TOTALB.AsFloat=DM2.Qr_CabP1TOTALL.AsFloat then
-                fAdicionarValorGeral(0,
-                'Geral Itens: '+FloatToStr(mtotitensger)+' Unidades: '+FloatTosTr(mtotqtdger)
-                +iif(mTotQtdPadraoGer>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGer),'')+' '
+                begin
+                if mTotaisCentralizado then
+                   fAdicionarValorGeral(0,
 
-                +iif(mSemvalores=true,'','Total Liquido:')
-                ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
-                )
+                   +iif(mSemvalores=true,'','Total Liquido:')
+                   ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
+                   )
+                else
+                   fAdicionarValorGeral(0,
+                   'Geral Itens: '+FloatToStr(mtotitensger)+' Unidades: '+FloatTosTr(mtotqtdger)
+                   +iif(mTotQtdPadraoGer>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGer),'')+' '
+
+                   +iif(mSemvalores=true,'','Total Liquido:')
+                   ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
+                   )
+                end
 
 
 
@@ -2357,13 +2406,27 @@ mQtdPad: integer;
                 begin
                 fAdicionarValorGeral(1,'Geral Total Bruto:',DM2.Qr_CabP1TOTALB.AsFloat);
 
-                fAdicionarValorGeral(8,
-                'Itens: '+FloatTosTr(mtotitensger)+' Unidades: '+FloatTosTr(mtotqtdger)
-                +iif(mTotQtdPadraoGer>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGer),'')+' '
+                if mTotaisCentralizado then
+                   begin
+                   fAdicionarValorGeral(8,
 
-                +iif(mSemvalores=true,'','Total Liquido:')
-                ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
-                );
+                   +iif(mSemvalores=true,'','Total Liquido:')
+                   ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
+                   );
+                   end
+                else
+                   begin
+                   fAdicionarValorGeral(8,
+
+                   'Itens: '+FloatTosTr(mtotitensger)+' Unidades: '+FloatTosTr(mtotqtdger)
+                   +iif(mTotQtdPadraoGer>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGer),'')+' '
+
+                   +iif(mSemvalores=true,'','Total Liquido:')
+                   ,iif(mSemvalores=true,0,DM2.Qr_CabP1TOTALL.AsFloat)
+                   );
+                   end
+
+
                 end;
 
 
@@ -2414,24 +2477,44 @@ mtotQtdPadraoGer:=mtotQtdPadraoGer+mQtdPad;
 
 
 if DM2.Qr_CabP1TOTALB.AsFloat=DM2.Qr_CabP1TOTALL.AsFloat then
-   fAdicionarValor(0,
-   'Geral Itens: '+FloatTosTr(mtotitensgru)+' Unidades: '+FloatTosTr(mtotqtdgru)
-   +iif(mTotQtdPadraoGru>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGru),'')+' '
-   +iif(mSemvalores=true,'','Total Liquido:'),
-   +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat)
-   )
-
-
-
+   begin
+   if mTotaisCentralizado then
+      begin
+      fAdicionarValor(0,
+      +iif(mSemvalores=true,'','Total Liquido:'),
+      +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat)
+      )
+      end
+   else
+      begin
+      fAdicionarValor(0,
+      'Geral Itens: '+FloatTosTr(mtotitensgru)+' Unidades: '+FloatTosTr(mtotqtdgru)
+      +iif(mTotQtdPadraoGru>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraoGru),'')+' '
+      +iif(mSemvalores=true,'','Total Liquido:'),
+      +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat)
+      )
+      end;
+   end
 else
    begin
-   fAdicionarValor(1,'Grupo Total Bruto:',DM2.Qr_Cortotal.AsFloat);
-
-   fAdicionarValor(8,
-   'Grupo Itens: '+FloatTosTr(mtotitensgru)+' Unidades: '+FloatTosTr(mtotqtdgru)
-   +iif(mTotQtdPadraoGru>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraogru),'')+' '
-   +iif(mSemvalores=true,'','Total Liquido:'),
-   +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat));
+   if mTotaisCentralizado then
+      begin
+      fAdicionarValor(1,'Grupo Total Bruto:',DM2.Qr_Cortotal.AsFloat);
+      fAdicionarValor(8,
+      'Grupo Itens: '+FloatTosTr(mtotitensgru)+' Unidades: '+FloatTosTr(mtotqtdgru)
+      +iif(mTotQtdPadraoGru>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraogru),'')+' '
+      +iif(mSemvalores=true,'','Total Liquido:'),
+      +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat));
+      end
+   else
+      begin
+      fAdicionarValor(1,'Grupo Total Bruto:',DM2.Qr_Cortotal.AsFloat);
+      fAdicionarValor(8,
+      'Grupo Itens: '+FloatTosTr(mtotitensgru)+' Unidades: '+FloatTosTr(mtotqtdgru)
+      +iif(mTotQtdPadraoGru>0,' Quantidade de caixas ' + intTostr(mTotQtdPadraogru),'')+' '
+      +iif(mSemvalores=true,'','Total Liquido:'),
+      +iif(mSemvalores=true,0,DM2.Qr_Cortotal_liquido.AsFloat));
+      end;
 
 
    end;

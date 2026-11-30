@@ -313,8 +313,8 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
       Caption = 'Ts_Relatorio'
       ImageIndex = 1
       object rlPedido: TRLReport
-        Left = 16
-        Top = -336
+        Left = -24
+        Top = -120
         Width = 794
         Height = 1123
         DataSource = DM2.Src_Cab
@@ -2215,7 +2215,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
                   DataSource = src_sub_det_grupo
                   Text = #39
                 end
-                object RLDBText169: TRLDBText
+                object rldbtext_totais01: TRLDBText
                   Left = 637
                   Top = 0
                   Width = 78
@@ -2239,7 +2239,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
                 Top = 0
                 Width = 718
                 Height = 17
-                object RLDBText168: TRLDBText
+                object fldbtext_totais: TRLDBText
                   Left = 0
                   Top = 0
                   Width = 628
@@ -2249,7 +2249,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
                   DataField = 'descricao'
                   DataSource = src_sub_det_ger
                 end
-                object RLDBText170: TRLDBText
+                object rldbtext_totais02: TRLDBText
                   Left = 637
                   Top = 0
                   Width = 78
@@ -2265,7 +2265,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object rl_rodOrcCiente: TRLBand
           Left = 38
-          Top = 995
+          Top = 996
           Width = 718
           Height = 127
           BandType = btSummary
@@ -2455,7 +2455,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object RLBand2: TRLBand
           Left = 38
-          Top = 1122
+          Top = 1123
           Width = 718
           Height = 16
           BandType = btFooter
@@ -2900,7 +2900,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           Left = 38
           Top = 956
           Width = 718
-          Height = 39
+          Height = 40
           AutoSize = True
           BandType = btSummary
           Font.Charset = ANSI_CHARSET
@@ -2913,7 +2913,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
             Left = 0
             Top = 0
             Width = 718
-            Height = 23
+            Height = 24
             Align = faTop
             Alignment = taJustify
             Font.Charset = ANSI_CHARSET
@@ -2926,7 +2926,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           end
           object obs_extra: TRLMemo
             Left = 0
-            Top = 23
+            Top = 24
             Width = 718
             Height = 16
             Align = faTop
@@ -8725,7 +8725,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object rl_rodOrcCiente_mod03: TRLBand
           Left = 38
-          Top = 1024
+          Top = 1025
           Width = 718
           Height = 127
           BandType = btSummary
@@ -8916,7 +8916,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object RLBand50: TRLBand
           Left = 38
-          Top = 1151
+          Top = 1152
           Width = 718
           Height = 16
           BandType = btFooter
@@ -9361,7 +9361,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           Left = 38
           Top = 985
           Width = 718
-          Height = 39
+          Height = 40
           AutoSize = True
           BandType = btSummary
           Font.Charset = ANSI_CHARSET
@@ -9374,7 +9374,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
             Left = 0
             Top = 0
             Width = 718
-            Height = 23
+            Height = 24
             Align = faTop
             Alignment = taJustify
             Font.Charset = ANSI_CHARSET
@@ -9387,7 +9387,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           end
           object RLMemo12: TRLMemo
             Left = 0
-            Top = 23
+            Top = 24
             Width = 718
             Height = 16
             Align = faTop
@@ -11451,7 +11451,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object RLBand66: TRLBand
           Left = 38
-          Top = 936
+          Top = 937
           Width = 718
           Height = 127
           BandType = btSummary
@@ -11641,7 +11641,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
         end
         object RLBand68: TRLBand
           Left = 38
-          Top = 1063
+          Top = 1064
           Width = 718
           Height = 16
           BandType = btFooter
@@ -11894,7 +11894,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           Left = 38
           Top = 897
           Width = 718
-          Height = 39
+          Height = 40
           AutoSize = True
           BandType = btSummary
           Font.Charset = ANSI_CHARSET
@@ -11907,7 +11907,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
             Left = 0
             Top = 0
             Width = 718
-            Height = 23
+            Height = 24
             Align = faTop
             Alignment = taJustify
             Font.Charset = ANSI_CHARSET
@@ -11920,7 +11920,7 @@ object Frm_Pedido_Fortes: TFrm_Pedido_Fortes
           end
           object RLMemo17: TRLMemo
             Left = 0
-            Top = 23
+            Top = 24
             Width = 718
             Height = 16
             Align = faTop

@@ -449,6 +449,7 @@ type
     Label10: TLabel;
     DBCheckBox1: TDBCheckBox;
     tb_pfor02_orcPF2DESONERACAO_MOTIVO: TFloatField;
+    cb_mod02_imp_codbar: TCheckBox;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormActivate(Sender: TObject);
     procedure sbnIncluirClick(Sender: TObject);
@@ -645,6 +646,7 @@ type
     procedure sbn_excluirClick(Sender: TObject);
     procedure DBGrid3DblClick(Sender: TObject);
     procedure sbnGerarOrcamentoVendasClick(Sender: TObject);
+    procedure cb_mod02_imp_codbarClick(Sender: TObject);
   private
    { Private declarations }
     HintRect : TRect;
@@ -1102,6 +1104,9 @@ if flfilpad(-1,'_COMPRAS_ORC','CB_SIV_OUTROS_TIPO_PADRAO') then
 
 if flfilpad(-1,'_COMPRAS_ORC','lotesAoInvesDescontoMod03') then
   CB_lotesAoInvesDescontoMod03.Checked:=DM4.Tb_FilPad2FPVALOR.AsString='true';
+
+  if flfilpad(-1,'_COMPRAS_ORC','cb_mod02_imp_codbar') then
+  cb_mod02_imp_codbar.Checked:=DM4.Tb_FilPad2FPVALOR.AsString='true';
 
 
 end;
@@ -5638,6 +5643,17 @@ else
     end;
 verteclado(0);
 SetWindowPos (Handle,HWND_NOTOPMOST, Left, Top, Width, Height, SWP_NOACTIVATE or SWP_NOMOVE or SWP_NOSIZE);
+
+Qr_PFor01.RLBand_cabitens_02.Visible := cb_mod02_imp_codbar.Checked;
+Qr_PFor01.RLBand_detitens_02.Visible := Qr_PFor01.RLBand_cabitens_02.Visible;
+
+Qr_PFor01.RLBand_cabitens_01.Visible := Qr_PFor01.RLBand_cabitens_02.Visible=false;
+Qr_PFor01.RLBand_detitens_01.Visible := Qr_PFor01.RLBand_cabitens_02.Visible=false;
+
+
+
+
+
 Qr_PFor01.modelo02.PreviewModal;
 result:=true;
 end;
@@ -10846,6 +10862,13 @@ else
    end;
 end;
 
+
+procedure TFrm_Compras_Orc.cb_mod02_imp_codbarClick(Sender: TObject);
+begin
+fDeletaPadroes(-1,'_COMPRAS_ORC','cb_mod02_imp_codbar');
+fGravaPadroes(-1,'cb_mod02_imp_codbar','Combobox','_COMPRAS_ORC',iif(cb_mod02_imp_codbar.Checked=true,'true','false'));
+
+end;
 
 end.
 

@@ -628,7 +628,6 @@ type
     st_bloq_temp: TStaticText;
     st_outros_bloqueios: TStaticText;
     st_cad_vencido: TStaticText;
-    DBCheckBox2: TDBCheckBox;
     Label6: TLabel;
     DBE_CCBS_ALIQA: TDBEdit;
     DBE_CCBS_ALIQB: TDBEdit;
@@ -664,6 +663,8 @@ type
     bbBlqGruPro: TBitBtn;
     st_alvara_municipal: TStaticText;
     bbSitCred: TBitBtn;
+    Label85: TLabel;
+    RxDBComboBox2: TRxDBComboBox;
     procedure BBnAtuClick(Sender: TObject);
     procedure DBEdit1Exit(Sender: TObject);
     procedure db_razaoKeyPress(Sender: TObject; var Key: Char);

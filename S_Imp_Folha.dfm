@@ -2,7 +2,7 @@ object Frm_Imp_Folha: TFrm_Imp_Folha
   Left = 397
   Top = 37
   Width = 537
-  Height = 348
+  Height = 331
   Caption = 'Impress'#227'o de Recibo de Pagamento'
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -209,12 +209,13 @@ object Frm_Imp_Folha: TFrm_Imp_Folha
     NumGlyphs = 2
   end
   object bb_recisao: TBitBtn
-    Left = 265
-    Top = 195
+    Left = 57
+    Top = 259
     Width = 240
     Height = 46
     Caption = 'Recis'#227'o de Contrato'
     TabOrder = 9
+    Visible = False
     Glyph.Data = {
       76010000424D7601000000000000760000002800000020000000100000000100
       04000000000000010000130B0000130B00001000000000000000000000000000
@@ -232,9 +233,9 @@ object Frm_Imp_Folha: TFrm_Imp_Folha
     NumGlyphs = 2
   end
   object bbSair: TBitBtn
-    Left = 25
-    Top = 241
-    Width = 480
+    Left = 265
+    Top = 195
+    Width = 240
     Height = 46
     Caption = '&Sair'
     TabOrder = 10

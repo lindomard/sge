@@ -510,7 +510,7 @@ object Frm_Compras_Orc: TFrm_Compras_Orc
       Top = 1
       Width = 888
       Height = 122
-      ActivePage = tsCabecalho
+      ActivePage = tsMaster
       Align = alTop
       TabOrder = 0
       TabStop = False
@@ -1498,6 +1498,15 @@ object Frm_Compras_Orc: TFrm_Compras_Orc
           Caption = 'Modelo 03 Apresentar Lote no Lugar dos Descontos'
           TabOrder = 3
           OnClick = cb_lotesAoInvesDescontoMod03Click
+        end
+        object cb_mod02_imp_codbar: TCheckBox
+          Left = 8
+          Top = 59
+          Width = 345
+          Height = 17
+          Caption = 'Modelo 02 Apresentar Codigo de Barras do lugar dos Descontos'
+          TabOrder = 4
+          OnClick = cb_mod02_imp_codbarClick
         end
       end
       object TabSheet3: TTabSheet

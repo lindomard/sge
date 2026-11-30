@@ -1684,7 +1684,7 @@ object Frm_Trocas: TFrm_Trocas
   end
   object TEMP: TQuery
     DatabaseName = 'SG_ASSOC'
-    Left = 696
+    Left = 712
     Top = 40
   end
   object tb_ped02_pre: TClientDataSet

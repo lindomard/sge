@@ -4082,7 +4082,7 @@ object DM1: TDM1
       'IMPRESSORA  like :IMPRESSORA')
     UpdateMode = upWhereKeyOnly
     UpdateObject = U_CI
-    Left = 136
+    Left = 144
     ParamData = <
       item
         DataType = ftString
@@ -15426,6 +15426,7 @@ object DM1: TDM1
     object Tb_CliCCIDADE: TStringField
       DisplayLabel = 'Cidade'
       FieldName = 'CCIDADE'
+      LookupDataSet = cds_retorno
       Origin = 'SG_ASSOC.CADCLI.CCIDADE'
       Size = 30
     end
@@ -15659,6 +15660,7 @@ object DM1: TDM1
       Size = 50
     end
     object Tb_CliCCODRED: TFloatField
+      DisplayLabel = 'C'#243'idigo Rede'
       FieldName = 'CCODRED'
       Origin = 'SG_ASSOC.CADCLI.CCODRED'
     end
@@ -16421,6 +16423,10 @@ object DM1: TDM1
     object Tb_CliCCBS_ALIQI: TFloatField
       FieldName = 'CCBS_ALIQI'
       Origin = 'SG_ASSOC.CADCLI.CCBS_ALIQI'
+    end
+    object Tb_CliCINSSRETIDO: TFloatField
+      FieldName = 'CINSSRETIDO'
+      Origin = 'SG_ASSOC.CADCLI.CINSSRETIDO'
     end
   end
   object Src_Cli: TDataSource
@@ -26633,7 +26639,9 @@ object DM1: TDM1
       'CCBS_ALIQF = :CCBS_ALIQF,'
       'CCBS_ALIQG = :CCBS_ALIQG,'
       'CCBS_ALIQH = :CCBS_ALIQH,'
-      'CCBS_ALIQI = :CCBS_ALIQI'
+      'CCBS_ALIQI = :CCBS_ALIQI,'
+      'CINSSRETIDO = :CINSSRETIDO'
+      ''
       ''
       ''
       'where'
@@ -26732,7 +26740,8 @@ object DM1: TDM1
       'CCBS_ALIQF,'
       'CCBS_ALIQG,'
       'CCBS_ALIQH,'
-      'CCBS_ALIQI'
+      'CCBS_ALIQI,'
+      'CINSSRETIDO'
       ''
       ''
       ')'
@@ -26844,7 +26853,8 @@ object DM1: TDM1
       ':CCBS_ALIQF,'
       ':CCBS_ALIQG,'
       ':CCBS_ALIQH,'
-      ':CCBS_ALIQI,'
+      ':CCBS_ALIQI'
+      ',:CINSSRETIDO'
       ''
       ')')
     DeleteSQL.Strings = (

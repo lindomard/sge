@@ -258,7 +258,7 @@ type
     RLDBText53: TRLDBText;
     RLDBText54: TRLDBText;
     RLDBText55: TRLDBText;
-    RLBand7: TRLBand;
+    RLBand_cabitens_01: TRLBand;
     RLLabel118: TRLLabel;
     RLLabel119: TRLLabel;
     RLLabel120: TRLLabel;
@@ -272,7 +272,7 @@ type
     RLLabel125: TRLLabel;
     RLLabel126: TRLLabel;
     RLLabel127: TRLLabel;
-    RLBand8: TRLBand;
+    RLBand_detitens_01: TRLBand;
     RLDBText56: TRLDBText;
     RLDBText57: TRLDBText;
     RLDBText58: TRLDBText;
@@ -924,6 +924,31 @@ type
     Qr_PF02lotes: TStringField;
     RLDBText98: TRLDBText;
     RLDBText3: TRLDBText;
+    RLBand_cabitens_02: TRLBand;
+    lbl_nompro_cab02: TRLLabel;
+    lbl_codpro_mod02: TRLLabel;
+    lbl_cabund_mod02: TRLLabel;
+    lbl_cadqtdped_mod02: TRLMemo;
+    lbl_cabpu_mod02: TRLMemo;
+    lblcab_codbar_mod02: TRLLabel;
+    lblcab_codbar_cx_fec_mod02: TRLLabel;
+    RLLabel42: TRLLabel;
+    RLLabel178: TRLLabel;
+    RLLabel180: TRLLabel;
+    RLLabel181: TRLLabel;
+    RLBand_detitens_02: TRLBand;
+    RLDBText2: TRLDBText;
+    RLDBText4: TRLDBText;
+    RLDBText5: TRLDBText;
+    RLDBText6: TRLDBText;
+    RLDBText7: TRLDBText;
+    RLDBText8: TRLDBText;
+    RLDBText11: TRLDBText;
+    RLDBText25: TRLDBText;
+    RLDBText34: TRLDBText;
+    RLDBText35: TRLDBText;
+    Qr_PF02codbar: TStringField;
+    Qr_PF02codbar_cx_fec: TStringField;
     procedure RLBand3AfterPrint(Sender: TObject);
     procedure RLBand4BeforePrint(Sender: TObject; var PrintIt: Boolean);
     procedure modelo01BeforePrint(Sender: TObject; var PrintIt: Boolean);
@@ -1428,7 +1453,10 @@ var
 query_lotes: tQuery;
 
 begin
-if flqr1('PDNOME, PDUND','PD','CADPRO','N','PDCODPRO',Qr_PF02PF2CODPRO.AsString) then
+if flqr1('PDNOME, PDUND,PDCODBAR,'
+   +'(SELECT MAX(CBCODBAR) FROM CADPRO_CODBAR FORA WHERE CBCODPRO=PDCODPRO '
+   +' AND CBQTDMULT=(SELECT MAX(CBQTDMULT) FROM CADPRO_CODBAR DENTRO WHERE DENTRO.CBCODPRO=FORA.CBCODPRO) '
+   +' ) AS CODBAR_CX_FEC ','PD','CADPRO','N','PDCODPRO',Qr_PF02PF2CODPRO.AsString) then
    begin
 
    if Qr_PF02PF2NOMPRO.IsNull then
@@ -1437,6 +1465,10 @@ if flqr1('PDNOME, PDUND','PD','CADPRO','N','PDCODPRO',Qr_PF02PF2CODPRO.AsString)
      Qr_PF02NOMPRO.Value:=Qr_PF02PF2NOMPRO.AsString;
 
    Qr_PF02undpro.Value:=DM1.Query1.Fields[1].AsString;
+   Qr_PF02codbar.Value:=DM1.Query1.Fields[2].AsString;
+   Qr_PF02codbar_cx_fec.Value:=DM1.Query1.Fields[3].AsString;
+
+
    end;
 Qr_PF02totbru.Value:=Arredonda(Qr_PF02PF2PU.Value*Qr_PF02PF2QTDP.Value,2);
 //Qr_PF02totdes.Value:=(Qr_PF02PF2TOTDES.Value+Qr_PF02PF2DESCRAT.Value);

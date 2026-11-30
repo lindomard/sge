@@ -2175,7 +2175,7 @@ object Frm_Fatur_OrcGrupo: TFrm_Fatur_OrcGrupo
             Left = 0
             Top = 0
             Width = 716
-            Height = 18
+            Height = 15
             Align = faTop
             Alignment = taCenter
             AutoSize = False
@@ -2242,7 +2242,7 @@ object Frm_Fatur_OrcGrupo: TFrm_Fatur_OrcGrupo
             Height = 18
             Alignment = taCenter
             AutoSize = False
-            Caption = 'Total Bruto: R$'
+            Caption = 'Total Liquido: R$'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
             Font.Height = -15

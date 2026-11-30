@@ -1836,7 +1836,7 @@ object frm_stru: Tfrm_stru
         Top = 355
         Width = 1116
         Height = 193
-        ActivePage = tsCadp02_NR
+        ActivePage = tsGerarDuplic
         Align = alBottom
         TabOrder = 2
         object tsCADPF: TTabSheet
@@ -22907,7 +22907,7 @@ object frm_stru: Tfrm_stru
     SQL.Strings = (
       'Select * from cep'
       'where cep is null')
-    Left = 336
+    Left = 344
     Top = 80
     object Tb_CepCOMPL: TStringField
       FieldName = 'COMPL'

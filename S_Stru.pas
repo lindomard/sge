@@ -53837,8 +53837,17 @@ if (marqsol='') or (marqatual=marqsol) then
    Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
    Frm_Stru.STG1.Cells[2,mlinha]:='1';
    Frm_Stru.STG1.Cells[3,mlinha]:='';
+   Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 1 NOT NULL';
+   Frm_Stru.STG1.Cells[5,mlinha]:='calcula 1 - Não Retido; 2 - Retido pelo Tomador; 3 - Retido pelo Intermediário;issretido ';
+
+   mlinha:=mlinha+1;
+   Frm_Stru.STG1.RowCount:=mlinha+1;
+   Frm_Stru.STG1.Cells[0,mlinha]:='CINSSRETIDO';
+   Frm_Stru.STG1.Cells[1,mlinha]:=pcInteger;
+   Frm_Stru.STG1.Cells[2,mlinha]:='1';
+   Frm_Stru.STG1.Cells[3,mlinha]:='';
    Frm_Stru.STG1.Cells[4,mlinha]:='DEFAULT 0 NOT NULL';
-   Frm_Stru.STG1.Cells[5,mlinha]:='calcula issretido 0-nao 1-sim';
+   Frm_Stru.STG1.Cells[5,mlinha]:='Inss Retido 0-nao 1-sim';
 
 
 

@@ -872,7 +872,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
       Top = 1
       Width = 898
       Height = 160
-      ActivePage = tsConfigMasterContinua
+      ActivePage = tsCabecalho
       Align = alTop
       TabOrder = 0
       TabStop = False
@@ -2138,7 +2138,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
             object Label32: TLabel
               Left = 1
               Top = 1
-              Width = 129
+              Width = 735
               Height = 13
               Align = alTop
               Alignment = taCenter
@@ -5827,6 +5827,15 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
           Caption = 'Utilizar POS-Cielo Integrado'
           TabOrder = 12
           OnClick = CB_POSCIELOClick
+        end
+        object CB_TOTAIS_NEG_CENTRAZADO: TCheckBox
+          Left = 578
+          Top = 110
+          Width = 302
+          Height = 17
+          Caption = 'Totais Centralizados e Negritos P/Pedidos e Orcamentos'
+          TabOrder = 13
+          OnClick = CB_TOTAIS_NEG_CENTRAZADOClick
         end
       end
     end

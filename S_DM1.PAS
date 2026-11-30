@@ -4206,6 +4206,7 @@ type
     Tb_FPFPVINCULO_TPAG: TFloatField;
     Tb_NsNSNFSERV_CH_ACESSO: TStringField;
     Tb_NsNSNFSERV_LINK_DANFE: TStringField;
+    Tb_CliCINSSRETIDO: TFloatField;
     procedure Tb_FuncaoBeforeInsert(DataSet: TDataSet);
     procedure Tb_CliAfterInsert(DataSet: TDataSet);
     procedure Tb_CliBeforeInsert(DataSet: TDataSet);

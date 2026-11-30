@@ -82,7 +82,6 @@ inherited Frm_Cli: TFrm_Cli
     Top = 71
     Width = 799
     Height = 426
-    ActivePage = tab_dadfiscal
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label1: TLabel
@@ -4362,8 +4361,8 @@ inherited Frm_Cli: TFrm_Cli
         ParentFont = False
       end
       object Label167: TLabel
-        Left = 10
-        Top = 263
+        Left = 266
+        Top = 247
         Width = 117
         Height = 13
         Caption = 'Desonera'#231#227'o de ICMS..:'
@@ -4392,7 +4391,7 @@ inherited Frm_Cli: TFrm_Cli
         Left = 0
         Top = 23
         Width = 236
-        Height = 235
+        Height = 260
         Caption = 'Diversos:'
         Ctl3D = False
         ParentCtl3D = False
@@ -4403,6 +4402,13 @@ inherited Frm_Cli: TFrm_Cli
           Width = 56
           Height = 13
           Caption = 'Icms do IPI:'
+        end
+        object Label85: TLabel
+          Left = 10
+          Top = 239
+          Width = 73
+          Height = 13
+          Caption = 'ISSQN Retirdo:'
         end
         object ICMSR: TDBCheckBox
           Left = 7
@@ -4542,12 +4548,12 @@ inherited Frm_Cli: TFrm_Cli
           Top = 195
           Width = 218
           Height = 17
-          Caption = 'Isento de Inscri'#231#227'o Estadual'
-          DataField = 'CISENTOIE'
+          Caption = 'Inss Retido'
+          DataField = 'CINSSRETIDO'
           DataSource = DM1.Src_Cli
           TabOrder = 12
-          ValueChecked = 'S'
-          ValueUnchecked = 'N'
+          ValueChecked = '1'
+          ValueUnchecked = '0'
         end
         object RxDBComboBox1: TRxDBComboBox
           Left = 66
@@ -4569,17 +4575,25 @@ inherited Frm_Cli: TFrm_Cli
             '1'
             '2')
         end
-        object DBCheckBox2: TDBCheckBox
-          Left = 9
-          Top = 212
-          Width = 218
-          Height = 17
-          Caption = 'ISS Retido'
+        object RxDBComboBox2: TRxDBComboBox
+          Left = 88
+          Top = 234
+          Width = 137
+          Height = 21
+          Style = csDropDownList
           DataField = 'CISSRETIDO'
           DataSource = DM1.Src_Cli
+          EnableValues = True
+          ItemHeight = 13
+          Items.Strings = (
+            '1 - N'#227'o Retido; '
+            '2 - Retido pelo Tomador; '
+            '3 - Retido pelo Intermedi'#225'rio;')
           TabOrder = 13
-          ValueChecked = '1'
-          ValueUnchecked = '0'
+          Values.Strings = (
+            '1'
+            '2'
+            '3')
         end
       end
       object GB_LIMINAR: TGroupBox
@@ -5473,8 +5487,8 @@ inherited Frm_Cli: TFrm_Cli
         OnClick = btn_salva_fiscaisClick
       end
       object RxDBCB_APURA_ICMS: TRxDBComboBox
-        Left = 128
-        Top = 260
+        Left = 384
+        Top = 244
         Width = 255
         Height = 21
         Style = csDropDownList
@@ -6727,65 +6741,88 @@ inherited Frm_Cli: TFrm_Cli
           item
             Expanded = False
             FieldName = 'CCODCLI'
+            Title.Alignment = taCenter
+            Width = 47
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CRAZAO'
-            Width = 302
+            Title.Alignment = taCenter
+            Width = 228
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CCNPJ'
+            Title.Alignment = taCenter
+            Width = 127
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CDENOM'
+            Title.Alignment = taCenter
+            Width = 277
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CCIDADE'
+            Title.Alignment = taCenter
             Width = 154
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CUF'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CFONE01'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CFONE02'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CFONE03'
+            Title.Alignment = taCenter
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'dtcad'
+            Title.Alignment = taCenter
             Title.Caption = 'Data Cad'
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CCPF'
+            Title.Alignment = taCenter
             Width = 120
             Visible = True
           end
           item
             Expanded = False
             FieldName = 'CIE'
+            Title.Alignment = taCenter
+            Width = 179
+            Visible = True
+          end
+          item
+            Expanded = False
+            FieldName = 'CCODRED'
+            Title.Alignment = taCenter
+            Width = 72
             Visible = True
           end>
       end

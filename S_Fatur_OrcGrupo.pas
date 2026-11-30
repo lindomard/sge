@@ -2045,7 +2045,7 @@ procedure TFrm_Fatur_OrcGrupo.RLSubDetail1BeforePrint(Sender: TObject;
 begin
 RLMensTotdes.Caption := 'Desconto: R$'+FormatFloat('#,##0.00',DM2.Qr_CabP1TOTDES.AsFloat);
 RL_TOTALST.Caption  :='ICMS ST: R$' +FormatFloat('#,##0.00',DM2.Qr_CabP1ICMSR.AsFloat);
-RLMensTotall.Caption:= 'Total Bruto: R$'+FormatFloat('#,##0.00',DM2.Qr_CabP1TOTALL.AsFloat);
+RLMensTotall.Caption:= 'Total Liquido: R$'+FormatFloat('#,##0.00',DM2.Qr_CabP1TOTALL.AsFloat);
 fAjustarBandas;
 
 //RLTotall.Caption:=FormatFloat('#,##0.00',DM2.Qr_CabP1TOTALL.AsFloat+DM2.Qr_CabP1ICMSR.AsFloat);

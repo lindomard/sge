@@ -19,7 +19,7 @@ object Qr_PFor01: TQr_PFor01
     Top = 0
     Width = 851
     Height = 677
-    ActivePage = tsmodelo03
+    ActivePage = tsmodelo02
     Align = alClient
     TabOrder = 0
     object tsmodelo01: TTabSheet
@@ -4119,7 +4119,7 @@ object Qr_PFor01: TQr_PFor01
             ParentFont = False
           end
         end
-        object RLBand7: TRLBand
+        object RLBand_cabitens_01: TRLBand
           Left = 19
           Top = 439
           Width = 756
@@ -4329,9 +4329,9 @@ object Qr_PFor01: TQr_PFor01
             ParentFont = False
           end
         end
-        object RLBand8: TRLBand
+        object RLBand_detitens_01: TRLBand
           Left = 19
-          Top = 472
+          Top = 505
           Width = 756
           Height = 14
           Borders.Sides = sdCustom
@@ -4546,7 +4546,7 @@ object Qr_PFor01: TQr_PFor01
         end
         object RLBand9: TRLBand
           Left = 19
-          Top = 486
+          Top = 533
           Width = 756
           Height = 81
           BandType = btSummary
@@ -4692,7 +4692,7 @@ object Qr_PFor01: TQr_PFor01
         end
         object RLBand10: TRLBand
           Left = 19
-          Top = 567
+          Top = 614
           Width = 756
           Height = 17
           BandType = btFooter
@@ -4749,6 +4749,371 @@ object Qr_PFor01: TQr_PFor01
             Font.Height = -11
             Font.Name = 'Arial'
             Font.Style = []
+            ParentFont = False
+          end
+        end
+        object RLBand_cabitens_02: TRLBand
+          Left = 19
+          Top = 472
+          Width = 756
+          Height = 33
+          BandType = btTitle
+          Borders.Sides = sdCustom
+          Borders.DrawLeft = True
+          Borders.DrawTop = True
+          Borders.DrawRight = True
+          Borders.DrawBottom = True
+          object lbl_nompro_cab02: TRLLabel
+            Left = 65
+            Top = 18
+            Width = 232
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'Descri'#231#227'o do Produto'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl_codpro_mod02: TRLLabel
+            Left = 3
+            Top = 18
+            Width = 32
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'C'#243'digo'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl_cabund_mod02: TRLLabel
+            Left = 42
+            Top = 18
+            Width = 20
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'Un.'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl_cadqtdped_mod02: TRLMemo
+            Left = 496
+            Top = 5
+            Width = 46
+            Height = 25
+            Alignment = taCenter
+            AutoSize = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Lines.Strings = (
+              'Qtde.'
+              'Pedida')
+            ParentFont = False
+          end
+          object lbl_cabpu_mod02: TRLMemo
+            Left = 548
+            Top = 5
+            Width = 46
+            Height = 25
+            Alignment = taCenter
+            AutoSize = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Lines.Strings = (
+              'Valor'
+              'Unit'#225'rio')
+            ParentFont = False
+          end
+          object lblcab_codbar_mod02: TRLLabel
+            Left = 296
+            Top = 18
+            Width = 74
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'C'#243'digo Barras'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lblcab_codbar_cx_fec_mod02: TRLLabel
+            Left = 369
+            Top = 18
+            Width = 122
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'C'#243'digo Barras Cx Fechada'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel42: TRLLabel
+            Left = 596
+            Top = 5
+            Width = 142
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = '---------------VALOR TOTAL---------------'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel178: TRLLabel
+            Left = 597
+            Top = 18
+            Width = 46
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'Bruto'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel180: TRLLabel
+            Left = 644
+            Top = 18
+            Width = 46
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'Descontos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel181: TRLLabel
+            Left = 692
+            Top = 18
+            Width = 46
+            Height = 12
+            Alignment = taCenter
+            AutoSize = False
+            Caption = 'L'#237'quido'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            ParentFont = False
+          end
+        end
+        object RLBand_detitens_02: TRLBand
+          Left = 19
+          Top = 519
+          Width = 756
+          Height = 14
+          Borders.Sides = sdCustom
+          Borders.DrawLeft = True
+          Borders.DrawTop = True
+          Borders.DrawRight = True
+          Borders.DrawBottom = True
+          AfterPrint = RLBand3AfterPrint
+          object RLDBText2: TRLDBText
+            Left = 65
+            Top = 1
+            Width = 232
+            Height = 12
+            AutoSize = False
+            Borders.Sides = sdCustom
+            Borders.DrawLeft = False
+            Borders.DrawTop = False
+            Borders.DrawRight = False
+            Borders.DrawBottom = False
+            DataField = 'nompro'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lbl_nompro_cab02
+            ParentFont = False
+          end
+          object RLDBText4: TRLDBText
+            Left = 3
+            Top = 1
+            Width = 32
+            Height = 12
+            AutoSize = False
+            DataField = 'PF2CODPRO'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lbl_codpro_mod02
+            ParentFont = False
+          end
+          object RLDBText5: TRLDBText
+            Left = 42
+            Top = 1
+            Width = 20
+            Height = 12
+            AutoSize = False
+            DataField = 'undpro'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lbl_cabund_mod02
+            ParentFont = False
+          end
+          object RLDBText6: TRLDBText
+            Left = 496
+            Top = 1
+            Width = 46
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'PF2QTDP'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lbl_cadqtdped_mod02
+            ParentFont = False
+          end
+          object RLDBText7: TRLDBText
+            Left = 548
+            Top = 1
+            Width = 46
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'pcoimp'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lbl_cabpu_mod02
+            ParentFont = False
+          end
+          object RLDBText8: TRLDBText
+            Left = 296
+            Top = 1
+            Width = 74
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'codbar'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lblcab_codbar_mod02
+            ParentFont = False
+          end
+          object RLDBText11: TRLDBText
+            Left = 597
+            Top = 1
+            Width = 46
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'totbru'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = RLLabel125
+            ParentFont = False
+          end
+          object RLDBText25: TRLDBText
+            Left = 644
+            Top = 1
+            Width = 46
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'totdes'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = RLLabel126
+            ParentFont = False
+          end
+          object RLDBText34: TRLDBText
+            Left = 692
+            Top = 1
+            Width = 46
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'totliq'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = RLLabel127
+            ParentFont = False
+          end
+          object RLDBText35: TRLDBText
+            Left = 369
+            Top = 2
+            Width = 122
+            Height = 12
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'codbar_cx_fec'
+            DataSource = Src_PFor02
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'Arial'
+            Font.Style = []
+            Holder = lblcab_codbar_cx_fec_mod02
             ParentFont = False
           end
         end
@@ -10353,6 +10718,16 @@ object Qr_PFor01: TQr_PFor01
       FieldKind = fkCalculated
       FieldName = 'lotes'
       Size = 254
+      Calculated = True
+    end
+    object Qr_PF02codbar: TStringField
+      FieldKind = fkCalculated
+      FieldName = 'codbar'
+      Calculated = True
+    end
+    object Qr_PF02codbar_cx_fec: TStringField
+      FieldKind = fkCalculated
+      FieldName = 'codbar_cx_fec'
       Calculated = True
     end
   end

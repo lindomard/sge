@@ -174,6 +174,7 @@ if not fimp_folhaabre(0) then
 if RG_TPIMPRES.ItemIndex=0 then
    begin
    Application.CreateForm(TQr_Folha, Qr_Folha);
+   Qr_Folha.QRTipoDoc.Caption:='Recibo de Pagamento de Salário';
    Qr_Folha.Qr_Periodo.Caption:=tabmes[Qr_RFolRFMES.AsInteger]+'/'+FormatFloat('0000',Qr_RFolRFANO.Value);
    if CB_VISUAL.Checked then
       begin
@@ -728,7 +729,27 @@ if not Fimp_FolhaAbre(2) then
    Fmensagem('Não ha recibo a ser Impresso!',0,['0'],0);
    exit;
    end;
-fImp_folhaMat(2);
+
+if RG_TPIMPRES.ItemIndex=0 then
+   begin
+   Application.CreateForm(TQr_Folha, Qr_Folha);
+   Qr_Folha.QRTipoDoc.Caption:='13o Adiantamento';
+
+   Qr_Folha.Qr_Periodo.Caption:=tabmes[Qr_RFolRFMES.AsInteger]+'/'+FormatFloat('0000',Qr_RFolRFANO.Value);
+   if CB_VISUAL.Checked then
+      begin
+      verteclado(0);
+      Qr_Folha.PreviewModal;
+      end
+   else
+      Qr_Folha.Print;
+   Qr_Folha.Free;
+   end
+else if RG_TPIMPRES.ItemIndex=1 then
+   begin
+   fImp_folhaMat(2);
+   end;
+
 
 
 end;
@@ -740,7 +761,25 @@ if not Fimp_FolhaAbre(3) then
    Fmensagem('Não ha recibo a ser Impresso!',0,['0'],0);
    exit;
    end;
-fImp_folhaMat(3);
+if RG_TPIMPRES.ItemIndex=0 then
+   begin
+   Application.CreateForm(TQr_Folha, Qr_Folha);
+   Qr_Folha.QRTipoDoc.Caption:='Recibo 2a Parcela 13o';
+
+   Qr_Folha.Qr_Periodo.Caption:=tabmes[Qr_RFolRFMES.AsInteger]+'/'+FormatFloat('0000',Qr_RFolRFANO.Value);
+   if CB_VISUAL.Checked then
+      begin
+      verteclado(0);
+      Qr_Folha.PreviewModal;
+      end
+   else
+      Qr_Folha.Print;
+   Qr_Folha.Free;
+   end
+else if RG_TPIMPRES.ItemIndex=1 then
+   begin
+   fImp_folhaMat(3);
+   end;
 
 end;
 
@@ -751,7 +790,25 @@ if not Fimp_FolhaAbre(1) then
    Fmensagem('Não ha recibo a ser Impresso!',0,['0'],0);
    exit;
    end;
-fImp_folhaMat(1);
+if RG_TPIMPRES.ItemIndex=0 then
+   begin
+   Application.CreateForm(TQr_Folha, Qr_Folha);
+   Qr_Folha.QRTipoDoc.Caption:='Recibo 13a Parcela Unica';
+
+   Qr_Folha.Qr_Periodo.Caption:=tabmes[Qr_RFolRFMES.AsInteger]+'/'+FormatFloat('0000',Qr_RFolRFANO.Value);
+   if CB_VISUAL.Checked then
+      begin
+      verteclado(0);
+      Qr_Folha.PreviewModal;
+      end
+   else
+      Qr_Folha.Print;
+   Qr_Folha.Free;
+   end
+else if RG_TPIMPRES.ItemIndex=1 then
+   begin
+   fImp_folhaMat(1);
+   end;
 
 end;
 
@@ -762,7 +819,25 @@ if not Fimp_FolhaAbre(4) then
    Fmensagem('Não ha recibo a ser Impresso!',0,['0'],0);
    exit;
    end;
-fImp_folhaMat(4);
+if RG_TPIMPRES.ItemIndex=0 then
+   begin
+   Application.CreateForm(TQr_Folha, Qr_Folha);
+   Qr_Folha.QRTipoDoc.Caption:='Recibo de Férias';
+
+   Qr_Folha.Qr_Periodo.Caption:=tabmes[Qr_RFolRFMES.AsInteger]+'/'+FormatFloat('0000',Qr_RFolRFANO.Value);
+   if CB_VISUAL.Checked then
+      begin
+      verteclado(0);
+      Qr_Folha.PreviewModal;
+      end
+   else
+      Qr_Folha.Print;
+   Qr_Folha.Free;
+   end
+else if RG_TPIMPRES.ItemIndex=1 then
+   begin
+   fImp_folhaMat(4);
+   end;
 
 end;
 

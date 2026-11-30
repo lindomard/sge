@@ -1267,7 +1267,8 @@ try
     Result.PXMLNFCE.Add(fGeraXMLString(0,'idDest','1'));
 
     Result.PXMLNFCE.Add(fGeraXMLReal(0, 'cMunFG', dm1.Tb_Empcodloc_ibge.AsInteger));
-    Result.PXMLNFCE.Add(fGeraXMLReal(0, 'tpImp', Query_Ped01.FieldByName('P1NFCE_TPIMP').AsInteger));
+    Result.PXMLNFCE.Add(fGeraXMLReal(0, 'tpImp', 5));
+//    Result.PXMLNFCE.Add(fGeraXMLReal(0, 'tpImp', Query_Ped01.FieldByName('P1NFCE_TPIMP').AsInteger));
     Result.PXMLNFCE.Add(fGeraXMLReal(0, 'tpEmis',  Query_Ped01.FieldByName('P1NFCE_TPEMIS').AsInteger));
 
     Result.PXMLNFCE.Add(fGeraXMLReal(0, 'cDV', valint(mNFE_Chave_Acesso_Dig)));
@@ -2623,6 +2624,7 @@ pDadosNFCEChvAcesso.pCNF:=pDadosNFCEChvAcesso.pCNF +copy(mcinst3,length(pDadosNF
 
 pDadosNFCEChvAcesso.pCNPJEmitente        :=insere(DM1.Tb_EmpCGC.AsString,'0',14);
 pDadosNFCEChvAcesso.pCodLocIBGEEmitente  :=DM1.Tb_Empcodloc_ibge.AsInteger;
+
 pDadosNFCEChvAcesso.pchv_acesso          :=fGerarChavedeAcesso(pDadosNFCEChvAcesso);
 //pDadosNFCEChvAcesso.pContigencia_xJust   :='';
 
@@ -3737,6 +3739,7 @@ else
                     +',P1NFCE_SERIE = :P1NFCE_SERIE '
                     +',P1NFCE_CNF   = :P1NFCE_CNF '
                     +',P1NFCE_MODELO = :P1NFCE_MODELO '
+                    +',P1CUPOM       = 1 '
                     +',P1NFCE_CHV_ACESSO = :P1NFCE_CHV_ACESSO'
                     +',P1NFCE_TPEMIS = :P1NFCE_TPEMIS');
 

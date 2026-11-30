@@ -1055,6 +1055,7 @@ type
     Tb_ped02S_preP2SCODTRIB_MUN: TStringField;
     Tb_ped02S_preP2SCODTRIB_NAC: TStringField;
     Tb_ped02S_preP2SCODCNAE: TStringField;
+    CB_TOTAIS_NEG_CENTRAZADO: TCheckBox;
     procedure sbnIncluirClick(Sender: TObject);
     procedure edt_codcliExit(Sender: TObject);
     procedure edt_codcliKeyPress(Sender: TObject; var Key: Char);
@@ -1531,6 +1532,7 @@ type
     procedure DBGrid_servicosColEnter(Sender: TObject);
     procedure CB_P2SINDOP_IBSCBSExit(Sender: TObject);
     procedure CB_P2SCST_PISExit(Sender: TObject);
+    procedure CB_TOTAIS_NEG_CENTRAZADOClick(Sender: TObject);
 
   private
    { Private declarations }
@@ -2512,6 +2514,8 @@ if flfilpad(-10,'_VENDA_PRE','CB_XML_ICMS_PIS_COFINS') then
 if flfilpad(-10,'_VENDA_PRE','CB_XML_CBS_IBS') then
    CB_XML_CBS_IBS.Checked := DM4.Tb_FilPad2FPVALOR.AsString='true';
 
+if flfilpad(-4,'_VENDA_PRE','CB_TOTAIS_NEG_CENTRAZADO') then
+   CB_TOTAIS_NEG_CENTRAZADO.Checked := DM4.Tb_FilPad2FPVALOR.AsString='true';
 
 if flfilpad(0,'_frm_venda_pre_metalurgica','') then
    begin
@@ -36923,6 +36927,14 @@ except on e : exception do
    end;
 Tb_EmpCnae.close;
 freeandnil(Tb_EmpCnae);
+
+end;
+
+procedure TFrm_Venda_Pre.CB_TOTAIS_NEG_CENTRAZADOClick(Sender: TObject);
+begin
+fDeletaPadroes(-4,'_VENDA_PRE','CB_TOTAIS_NEG_CENTRAZADO');
+if CB_TOTAIS_NEG_CENTRAZADO.Checked=true then
+    fGravaPadroes(-4,'CB_TOTAIS_NEG_CENTRAZADO'    ,'checked'   ,'_VENDA_PRE',iif(CB_TOTAIS_NEG_CENTRAZADO.Checked=true,'true','false'));
 
 end;
 
