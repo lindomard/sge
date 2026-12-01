@@ -324,7 +324,7 @@ type
     edt_url_numnfse: TEdit;
     cb_url_amb: TComboBox;
     Memo_link: TMemo;
-    bbBaixarNfse: TBitBtn;
+    bbBuscarXmlNFSE: TBitBtn;
     bbVisualiarNFSe: TBitBtn;
     bbSalvarNFSe: TBitBtn;
     cb_base64: TCheckBox;
@@ -388,7 +388,7 @@ type
     procedure bbCancelarClick(Sender: TObject);
     procedure BitBtn3Click(Sender: TObject);
     procedure bbConsNfceClick(Sender: TObject);
-    procedure bbBaixarNfseClick(Sender: TObject);
+    procedure bbBuscarXmlNFSEClick(Sender: TObject);
     procedure bbVisualiarNFSeClick(Sender: TObject);
     procedure bbSalvarNFSeClick(Sender: TObject);
     procedure BitBtn5Click(Sender: TObject);
@@ -1560,7 +1560,7 @@ if not (DM1.Tb_Ns.state in [dsedit,dsinsert]) then
    begin
    fatualizadatehota(DM1.Tb_nsNSDTEMIS.AsDateTime,edt_dtemis_data,edt_dtemis_hora);
    end;
-bbBaixarNfse.Visible   :=DM1.Tb_NsNSTIPO.AsInteger=2;
+bbBuscarXmlNFSE.Visible   :=DM1.Tb_NsNSTIPO.AsInteger=2;
 bbVisualiarNFSe.Visible:=DM1.Tb_NsNSTIPO.AsInteger=2;
 bbSalvarNFSe.Visible   :=DM1.Tb_NsNSTIPO.AsInteger=2;
 
@@ -2603,9 +2603,44 @@ Memo_link.Lines.add(mExecutar);
  }
 end;
 
-procedure TFrm_NS.bbBaixarNfseClick(Sender: TObject);
+procedure TFrm_NS.bbBuscarXmlNFSEClick(Sender: TObject);
+var
+  adoQuery_temp: TADOQuery;
+
 begin
-fBaixarNfseDoSite(true);
+if (not DM1.Tb_Ns.Active) or (DM1.Tb_NsNSNFSERV_NUMNF.IsNull) then
+   begin
+   MessageDlg('Não é uma NFE Válida!',mtWarning,[mbOk],0);
+   exit;
+   end;
+if opd1.Execute then
+   begin
+   adoQuery_temp:=TADOQuery.Create(nil);
+   adoQuery_temp.Connection:=DM1_ADO.ADOConnection1;
+   adoQuery_temp.Close;
+   adoQuery_temp.SQL.Clear;
+   adoQuery_temp.SQL.Add('Update CADNS set'
+                            +' NSNFE_XML_CLIENTE=:NFE_XML_CLIENTE ');
+   adoQuery_temp.SQL.Add(' where NSCHAVEP=:CHAVE '
+                            +' and NSLOTSEQ_CP=:CHAVE_ANO '
+                            +' and NSCODEMP=:CODEMP ');
+//                            +'  and NSTIPO<2 ' );
+   adoQuery_temp.Parameters.ParamByName('NFE_XML_CLIENTE').LoadFromFile(opd1.FileName,ftMemo);
+   adoQuery_temp.Parameters.ParamByName('CHAVE').Value:=DM1.Tb_NsNSCHAVEP.AsInteger;
+   adoQuery_temp.Parameters.ParamByName('CHAVE_ANO').Value:=DM1.Tb_NsNSLOTSEQ_CP.AsInteger;
+   adoQuery_temp.Parameters.ParamByName('CODEMP').Value:=DM1.Tb_NsNSCODEMP.AsInteger;
+   try
+      adoQuery_temp.ExecSQL;
+      fdm1StartCommit;
+   except ON E: Exception do
+      begin
+      ex_erroSql_ado(adoQuery_temp,1668,'_stru'+e.message,'user');
+      end;
+      end;
+    adoQuery_temp.close;
+   FreeAndNil(adoQuery_temp);
+   end;
+
 
 end;
 
@@ -2756,7 +2791,7 @@ var
    adoQuery_temp.Close;
    adoQuery_temp.SQL.Clear;
    adoQuery_temp.SQL.Add('SELECT NSNFE_XML_CLIENTE as xml from CADNS ');
-   adoQuery_temp.SQL.Add(' where NSID_NEWP=:CHAVE AND NSNFE_NOTXML_CLIENTE IS NULL' );
+   adoQuery_temp.SQL.Add(' where NSID_NEW=:CHAVE AND NOT NSNFE_XML_CLIENTE IS NULL' );
    adoQuery_temp.Parameters.ParamByName('CHAVE').Value:=DM1.Tb_NsNSID_NEW.AsInteger;
    try
      adoQuery_temp.Open;
@@ -2801,14 +2836,14 @@ adoQuery_temp.Connection:=DM1_ADO.ADOConnection1;
 
 if not flernota then
    begin
-   fBaixarNfseDoSite(false);
-   if not fLerNota then
-      begin
+//   fBaixarNfseDoSite(false);
+//   if not fLerNota then
+  //    begin
       messagedlg('nao foi possivel encontrar o XML do cliente ',mtWarning,[mbOk],0);
       pFecharTudo;
       exit;
 
-      end;
+    //  end;
    end;
 
    

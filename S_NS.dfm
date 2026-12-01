@@ -77,7 +77,7 @@ inherited Frm_NS: TFrm_NS
     Top = 63
     Width = 1045
     Height = 407
-    ActivePage = TabSheet1
+    ActivePage = TsNFE
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label2: TLabel
@@ -2963,7 +2963,7 @@ inherited Frm_NS: TFrm_NS
       object Label86: TLabel
         Left = 0
         Top = 366
-        Width = 1037
+        Width = 316
         Height = 13
         Align = alBottom
         Alignment = taCenter
@@ -3800,15 +3800,16 @@ inherited Frm_NS: TFrm_NS
         3333777777333333333333333333333333333333333333333333}
       NumGlyphs = 2
     end
-    object bbBaixarNfse: TBitBtn
+    object bbBuscarXmlNFSE: TBitBtn
       Left = 483
       Top = 45
       Width = 174
       Height = 20
       Cursor = crHandPoint
-      Caption = 'Baixar do Site XML NFSe'
+      Caption = 'Buscar XML NFSe'
       TabOrder = 15
-      OnClick = bbBaixarNfseClick
+      Visible = False
+      OnClick = bbBuscarXmlNFSEClick
       Glyph.Data = {
         76010000424D7601000000000000760000002800000020000000100000000100
         04000000000000010000120B0000120B00001000000000000000000000000000
@@ -3830,7 +3831,7 @@ inherited Frm_NS: TFrm_NS
       Width = 174
       Height = 20
       Cursor = crHandPoint
-      Caption = 'Visualizar NFSe(DANFE)'
+      Caption = 'Visualizar NFSe'
       TabOrder = 16
       OnClick = bbVisualiarNFSeClick
       Glyph.Data = {
@@ -3975,8 +3976,8 @@ inherited Frm_NS: TFrm_NS
   object src_ns: TDataSource
     DataSet = DM1.Tb_Ns
     OnDataChange = src_nsDataChange
-    Left = 436
-    Top = 127
+    Left = 396
+    Top = 119
   end
   object opd1: TOpenDialog
     Filter = '*.xml|*.xml'

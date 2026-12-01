@@ -1,6 +1,6 @@
 object Frm_NFE_Impressao: TFrm_NFE_Impressao
-  Left = 98
-  Top = 96
+  Left = 352
+  Top = 70
   Width = 1095
   Height = 720
   Caption = 'Emitir Nota Fiscal Eletronica'
@@ -26,8 +26,8 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
     object ts_Retrato: TTabSheet
       Caption = 'Retrato'
       object rl_Retrato_Simples: TRLReport
-        Left = 123
-        Top = -370
+        Left = 91
+        Top = -368
         Width = 794
         Height = 1123
         Background.Align = faBottom
@@ -247,7 +247,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLBand2: TRLBand
           Left = 38
-          Top = 702
+          Top = 693
           Width = 718
           Height = 1
           Borders.Sides = sdCustom
@@ -258,7 +258,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLSubDetail2: TRLSubDetail
           Left = 38
-          Top = 703
+          Top = 694
           Width = 718
           Height = 484
           Borders.Sides = sdCustom
@@ -269,7 +269,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           DataSource = src_detalhe
           object RLBand4: TRLBand
             Left = 0
-            Top = 235
+            Top = 230
             Width = 718
             Height = 11
             Font.Charset = DEFAULT_CHARSET
@@ -573,14 +573,14 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLBand_rodape_simples: TRLBand
             Left = 0
-            Top = 308
+            Top = 287
             Width = 718
-            Height = 170
+            Height = 128
             BandType = btFooter
             AfterPrint = RLBand_rodape_simplesAfterPrint
             object RLDraw126: TRLDraw
               Left = 1
-              Top = 61
+              Top = 16
               Width = 330
               Height = 106
               Font.Charset = DEFAULT_CHARSET
@@ -591,7 +591,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             end
             object RLDBMemo8: TRLDBMemo
               Left = 332
-              Top = 61
+              Top = 16
               Width = 384
               Height = 106
               Alignment = taCenter
@@ -606,7 +606,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             end
             object RLLabel116: TRLLabel
               Left = 335
-              Top = 47
+              Top = 2
               Width = 207
               Height = 12
               Caption = 'OBSERVA'#199#213'ES RESERVADAS AO FISCO'
@@ -619,7 +619,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             end
             object RLLabel172: TRLLabel
               Left = 4
-              Top = 46
+              Top = 1
               Width = 101
               Height = 12
               Caption = 'DADOS ADICIONAIS'
@@ -632,7 +632,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             end
             object RLretSimples_INFADICINFCPL: TRLDBMemo
               Left = 11
-              Top = 70
+              Top = 25
               Width = 308
               Height = 89
               Alignment = taJustify
@@ -648,7 +648,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLBand13: TRLBand
             Left = 0
-            Top = 192
+            Top = 187
             Width = 718
             Height = 43
             BandType = btColumnHeader
@@ -933,7 +933,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object rlRetSim_Complemento: TRLBand
             Left = 0
-            Top = 246
+            Top = 241
             Width = 718
             Height = 20
             Borders.Sides = sdCustom
@@ -960,9 +960,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLBand_qrcode: TRLBand
             Left = 0
-            Top = 268
+            Top = 263
             Width = 718
-            Height = 40
+            Height = 24
             BandType = btSummary
             Visible = False
             object RLImage_QrCode: TRLImage
@@ -975,7 +975,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLBand_linha: TRLBand
             Left = 0
-            Top = 266
+            Top = 261
             Width = 718
             Height = 2
             Borders.Sides = sdCustom
@@ -988,13 +988,13 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Left = 0
             Top = 0
             Width = 718
-            Height = 114
+            Height = 109
             BandType = btColumnHeader
             Color = clWhite
             ParentColor = False
             Transparent = False
             object RLDraw29: TRLDraw
-              Left = 184
+              Left = 179
               Top = 76
               Width = 175
               Height = 29
@@ -1005,7 +1005,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw30: TRLDraw
-              Left = 363
+              Left = 362
               Top = 75
               Width = 175
               Height = 29
@@ -1016,7 +1016,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw31: TRLDraw
-              Left = 542
+              Left = 541
               Top = 75
               Width = 175
               Height = 29
@@ -1105,7 +1105,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw97: TRLDraw
-              Left = 5
+              Left = 0
               Top = 12
               Width = 140
               Height = 29
@@ -1236,7 +1236,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLDraw23: TRLDraw
-              Left = 6
+              Left = 0
               Top = 43
               Width = 175
               Height = 29
@@ -1270,7 +1270,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLDraw25: TRLDraw
-              Left = 184
+              Left = 179
               Top = 44
               Width = 175
               Height = 29
@@ -1361,7 +1361,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLDraw28: TRLDraw
-              Left = 6
+              Left = 0
               Top = 75
               Width = 175
               Height = 29
@@ -1374,10 +1374,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel83: TRLLabel
               Left = 5
               Top = 77
-              Width = 125
+              Width = 100
               Height = 11
               HelpType = htKeyword
-              Caption = 'BC DO ICMS MONOFASICO'
+              Caption = 'BC do Icms Monof'#225'sico'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1397,10 +1397,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel84: TRLLabel
               Left = 189
               Top = 78
-              Width = 145
+              Width = 109
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DO ICMS MONOFASICO'
+              Caption = 'Valor do Icms Monof'#225'sico'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1420,10 +1420,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel86: TRLLabel
               Left = 368
               Top = 77
-              Width = 199
+              Width = 127
               Height = 11
               HelpType = htKeyword
-              Caption = 'BC DO ICMS MONOFASICO POR RETENCAO'
+              Caption = 'Bc do Icms Monof p/Reten'#231#227'o'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1441,12 +1441,12 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLLabel92: TRLLabel
-              Left = 559
+              Left = 554
               Top = 77
-              Width = 237
+              Width = 159
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DO  DO ICMS MONOFASICO POR RETEN'#199#195'O'
+              Caption = 'Valor do Icms Monof'#225'sico P/Reten'#231#227'o'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1458,7 +1458,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Left = 601
               Top = 89
               Width = 87
-              Height = 14
+              Height = 16
               Alignment = taRightJustify
               DataField = 'vICMSMonoReten'
               DataSource = src_cabecalho
@@ -1466,7 +1466,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLBand_tot_ibs_cbs_is: TRLBand
             Left = 0
-            Top = 114
+            Top = 109
             Width = 718
             Height = 78
             BandType = btColumnHeader
@@ -1485,7 +1485,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw37: TRLDraw
-              Left = 540
+              Left = 541
               Top = 12
               Width = 175
               Height = 29
@@ -1510,16 +1510,16 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               ParentFont = False
             end
             object RLDBText103: TRLDBText
-              Left = 578
+              Left = 662
               Top = 26
-              Width = 102
+              Width = 18
               Height = 14
               Alignment = taRightJustify
-              DataField = 'TOTALICMSTOTVST'
+              DataField = 'vIS'
               DataSource = src_cabecalho
             end
             object RLDraw38: TRLDraw
-              Left = 361
+              Left = 362
               Top = 12
               Width = 175
               Height = 29
@@ -1530,7 +1530,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw39: TRLDraw
-              Left = 184
+              Left = 179
               Top = 12
               Width = 175
               Height = 29
@@ -1541,7 +1541,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Font.Style = [fsBold]
             end
             object RLDraw40: TRLDraw
-              Left = 5
+              Left = 0
               Top = 12
               Width = 175
               Height = 29
@@ -1649,7 +1649,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLDraw41: TRLDraw
-              Left = 6
+              Left = 0
               Top = 43
               Width = 175
               Height = 29
@@ -1662,10 +1662,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel173: TRLLabel
               Left = 5
               Top = 45
-              Width = 139
+              Width = 104
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DO IBS MONOF'#193'SICO '
+              Caption = 'Valor do IBS Monof'#225'isco'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1683,7 +1683,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               DataSource = src_cabecalho
             end
             object RLDraw42: TRLDraw
-              Left = 184
+              Left = 179
               Top = 44
               Width = 175
               Height = 29
@@ -1696,10 +1696,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel174: TRLLabel
               Left = 189
               Top = 46
-              Width = 143
+              Width = 106
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DA CBS MONOF'#193'SICA '
+              Caption = 'Valor do CBS Monof'#225'isco'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1730,10 +1730,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel184: TRLLabel
               Left = 367
               Top = 46
-              Width = 219
+              Width = 157
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DA CBS MONOF'#193'SICA POR RETEN'#199#195'O  '
+              Caption = 'Valor da CBS Monof'#225'isco  p/Reten'#231#227'o'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1753,10 +1753,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             object RLLabel185: TRLLabel
               Left = 552
               Top = 46
-              Width = 219
+              Width = 143
               Height = 11
               HelpType = htKeyword
-              Caption = 'VALOR DA CBS MONOF'#193'SICA POR RETEN'#199#195'O  '
+              Caption = 'Valor CBS Monof'#225'sico p/Reten'#231#227'o'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
               Font.Height = -9
@@ -1779,7 +1779,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           Left = 38
           Top = 89
           Width = 718
-          Height = 205
+          Height = 194
           BandType = btColumnHeader
           Borders.Sides = sdCustom
           Borders.DrawLeft = False
@@ -3144,9 +3144,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLBand1_cab02_simples: TRLBand
           Left = 38
-          Top = 294
+          Top = 283
           Width = 718
-          Height = 281
+          Height = 275
           BandType = btColumnHeader
           AfterPrint = RLBand1_cab02_simplesAfterPrint
           object RLDraw84: TRLDraw
@@ -3614,7 +3614,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           end
           object RLDraw111: TRLDraw
             Left = 564
-            Top = 250
+            Top = 176
             Width = 17
             Height = 29
           end
@@ -4186,19 +4186,10 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataField = 'hora_saida'
             DataSource = src_cabecalho
           end
-          object DBEdit1: TDBEdit
-            Left = 48
-            Top = 608
-            Width = 43
-            Height = 22
-            DataField = 'CSOSN'
-            DataSource = src_detalhe
-            TabOrder = 91
-          end
         end
         object RLBand_totprod_totnota: TRLBand
           Left = 38
-          Top = 575
+          Top = 558
           Width = 718
           Height = 81
           BandType = btColumnHeader
@@ -4424,9 +4415,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLBand_issqn: TRLBand
           Left = 38
-          Top = 656
+          Top = 639
           Width = 718
-          Height = 46
+          Height = 54
           BandType = btColumnHeader
           Color = clWhite
           ParentColor = False
@@ -4600,26 +4591,6 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Alignment = taRightJustify
             DataField = 'TOTALISSQNTOTVBC'
             DataSource = src_cabecalho
-          end
-          object RLLabel89: TRLLabel
-            Left = 1
-            Top = 0
-            Width = 717
-            Height = 13
-            HelpType = htKeyword
-            AutoSize = False
-            Borders.Sides = sdCustom
-            Borders.DrawLeft = False
-            Borders.DrawTop = True
-            Borders.DrawRight = False
-            Borders.DrawBottom = False
-            Caption = 'C'#193'LCULO DO ISSQN'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
           end
         end
       end
@@ -13674,6 +13645,15 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
     object cds_cabecalhovCBSMonoReten: TFloatField
       FieldName = 'vCBSMonoReten'
     end
+    object cds_cabecalhovIS: TFloatField
+      FieldName = 'vIS'
+    end
+    object cds_cabecalhovIBSMonoReten: TFloatField
+      FieldName = 'vIBSMonoReten'
+    end
+    object cds_cabecalhovICMSMonoReten: TFloatField
+      FieldName = 'vICMSMonoReten'
+    end
   end
   object src_cabecalho: TDataSource
     DataSet = cds_cabecalho
@@ -13946,8 +13926,8 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
   object cds_nfse_cab: TClientDataSet
     Aggregates = <>
     Params = <>
-    Left = 324
-    Top = 56
+    Left = 300
+    Top = 48
     object cds_nfse_cabdadosprefl01: TStringField
       FieldName = 'dadosprefl01'
       Size = 100

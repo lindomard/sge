@@ -2084,8 +2084,8 @@ const
 
               mXml_servico.Add(fGeraXMLString(0,'cstIBSCBS',query_serv.fieldbyname('P2SCBS_CST').AsString));
 
+              mXml_servico.Add(fGeraXMLString(0,'vBcISSRetido','0'));
 //              mXml_servico.Add(fGeraXMLString(0,'vBcISSRetido',query_serv.fieldbyname('CISSRETIDO').AsString));
-
                mXml_servico.Add(fGeraXMLString(0,'cClassTribIBSCBS',query_serv.fieldbyname('P2SCODCLASSTRIB').AsString));
 
 // ATE AQUI REVISADO

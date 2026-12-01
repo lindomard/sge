@@ -922,7 +922,6 @@ type
     RLLabel81: TRLLabel;
     RLDBText98: TRLDBText;
     RLDraw27: TRLDraw;
-    DBEdit1: TDBEdit;
     cds_cabecalhovICMSUFDest: TFloatField;
     cds_cabecalhovFCPUFDest: TFloatField;
     cds_cabecalhoqBCMono: TFloatField;
@@ -988,7 +987,9 @@ type
     RLDraw68: TRLDraw;
     RLDraw67: TRLDraw;
     RLDraw66: TRLDraw;
-    RLLabel89: TRLLabel;
+    cds_cabecalhovIS: TFloatField;
+    cds_cabecalhovIBSMonoReten: TFloatField;
+    cds_cabecalhovICMSMonoReten: TFloatField;
     procedure SpeedButton1Click(Sender: TObject);
     procedure bbProcessarClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -1999,6 +2000,69 @@ try
                                        NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['VISS'].text));
 
    cds_cabecalhoEMITIM.Value       := NodeMaster.ChildNodes['ide'].ChildNodes['emit'].ChildNodes['IM'].text;
+
+
+// inicio
+
+   cds_cabecalhovIBSUF.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                       ChildNodes['gIBS'].ChildNodes['gIBSUF'].ChildNodes['vIBSUF'].text));
+
+
+   cds_cabecalhovIBSMun.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                       ChildNodes['gIBS'].ChildNodes['gIBSMun'].ChildNodes['vIBSMun'].text));
+
+   cds_cabecalhoqBCMono.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].ChildNodes['gMono'].ChildNodes['qBCMono'].text));
+
+
+   cds_cabecalhoTOTALICMSTOTVFCP.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCP'].text));
+
+
+//REVIsado acima
+
+
+   cds_cabecalhoTOTALICMSTOTVFCPRETIDO.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCPSTRet'].text));
+
+   cds_cabecalhovICMSUFDest.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSUFDest'].text));
+
+   cds_cabecalhovFCPUFDest.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCPUFDest'].text));
+
+
+
+   cds_cabecalhovICMSMono.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSMono'].text));
+
+
+   cds_cabecalhoqBCMonoReten.Value       :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['qBCMonoReten'].text));
+
+
+
+   cds_cabecalhovCBS.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBS'].text));
+
+   cds_cabecalhovCBSMono.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBSMono'].text));
+
+   cds_cabecalhovCBSMonoReten.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBSMonoReten'].text));
+   cds_cabecalhovIS.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vIS'].text));
+
+   cds_cabecalhovIBSMonoReten.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vIBSMonoReten'].text));
+
+   cds_cabecalhovICMSMonoReten.Value          :=valfloat(mudapv(
+                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSMonoReten'].text));
+
+
+                                       // termino
 
 
    fGerarEvento('1510-continua');
@@ -3172,6 +3236,28 @@ cds_nfse_cabtotal_deducoes.displayformat:=mcasas;
 cds_nfse_cabtotal_base_calculo.displayformat:=mcasas;
 cds_nfse_cabissqn_valor.displayformat:=mcasas;
 
+
+// INICIO
+
+cds_cabecalhoTOTALICMSTOTVFCP.displayformat:=mcasas;
+cds_cabecalhoTOTALICMSTOTVFCPRETIDO.displayformat:=mcasas;
+cds_cabecalhovICMSUFDest.displayformat:=mcasas;
+cds_cabecalhovFCPUFDest.displayformat:=mcasas;
+cds_cabecalhoqBCMono.displayformat:=mcasas;
+cds_cabecalhovICMSMono.displayformat:=mcasas;
+cds_cabecalhoqBCMonoReten.displayformat:=mcasas;
+cds_cabecalhovIBSUF.displayformat:=mcasas;
+cds_cabecalhovIBSMun.displayformat:=mcasas;
+cds_cabecalhovCBS.displayformat:=mcasas;
+cds_cabecalhovIBSMono.displayformat:=mcasas;
+cds_cabecalhovCBSMono.displayformat:=mcasas;
+cds_cabecalhovCBSMonoReten.displayformat:=mcasas;
+cds_cabecalhovIS.displayformat:=mcasas;
+cds_cabecalhovIBSMonoReten.displayformat:=mcasas;
+cds_cabecalhovICMSMonoReten.displayformat:=mcasas;
+
+
+// TERMINO
 
 cds_nfse_cabtotal_issqn_retido_Tomador.displayformat:=mcasas;
 RLReport_NFSE.Borders.DrawLeft:=true;
