@@ -97,15 +97,15 @@ object frm_NFE: Tfrm_NFE
     Top = 0
     Width = 1236
     Height = 624
-    ActivePage = TabSheet2
+    ActivePage = TabSheet1
     Align = alTop
     TabOrder = 3
     Visible = False
     object TabSheet1: TTabSheet
       Caption = 'Retrato'
       object rl_retrato: TRLReport
-        Left = 112
-        Top = -464
+        Left = 208
+        Top = -232
         Width = 794
         Height = 1123
         Background.Align = faBottom
@@ -302,7 +302,7 @@ object frm_NFE: Tfrm_NFE
         end
         object RLBand5: TRLBand
           Left = 38
-          Top = 634
+          Top = 740
           Width = 718
           Height = 1
           Borders.Sides = sdCustom
@@ -313,7 +313,7 @@ object frm_NFE: Tfrm_NFE
         end
         object RLSubDetail1: TRLSubDetail
           Left = 38
-          Top = 635
+          Top = 741
           Width = 718
           Height = 280
           Borders.Sides = sdCustom
@@ -2616,20 +2616,9 @@ object frm_NFE: Tfrm_NFE
           Left = 38
           Top = 287
           Width = 718
-          Height = 347
+          Height = 266
           BandType = btColumnHeader
           AfterPrint = RLBand1_cab02AfterPrint
-          object RLDraw40: TRLDraw
-            Left = 0
-            Top = 250
-            Width = 311
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
           object RLLabel19: TRLLabel
             Left = -1
             Top = 1
@@ -3093,17 +3082,6 @@ object frm_NFE: Tfrm_NFE
             Font.Name = 'Arial'
             Font.Style = [fsBold]
           end
-          object RLDraw32: TRLDraw
-            Left = 576
-            Top = 173
-            Width = 140
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
           object RLLabel35: TRLLabel
             Left = 3
             Top = 175
@@ -3160,20 +3138,6 @@ object frm_NFE: Tfrm_NFE
             Font.Style = []
             ParentFont = False
           end
-          object RLLabel39: TRLLabel
-            Left = 579
-            Top = 175
-            Width = 100
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Valor Total dos Produtos'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
           object RLDBText22: TRLDBText
             Left = 28
             Top = 187
@@ -3210,41 +3174,10 @@ object frm_NFE: Tfrm_NFE
             DataField = 'TOTALICMSTOTVST'
             DataSource = Src_Cabecalho
           end
-          object RLDBText44: TRLDBText
-            Left = 595
-            Top = 187
-            Width = 117
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TOTALICMSTOTVPROD'
-            DataSource = Src_Cabecalho
-          end
-          object RLDraw34: TRLDraw
-            Left = 93
-            Top = 206
-            Width = 120
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
           object RLDraw33: TRLDraw
             Left = 0
             Top = 206
             Width = 92
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw35: TRLDraw
-            Left = 214
-            Top = 206
-            Width = 121
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3284,48 +3217,6 @@ object frm_NFE: Tfrm_NFE
             Font.Height = -11
             Font.Name = 'Arial'
             Font.Style = [fsBold]
-          end
-          object RLLabel40: TRLLabel
-            Left = 3
-            Top = 208
-            Width = 60
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Valor do Frete'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel41: TRLLabel
-            Left = 96
-            Top = 208
-            Width = 66
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Valor do Seguro'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel42: TRLLabel
-            Left = 217
-            Top = 208
-            Width = 41
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Desconto'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
           end
           object RLLabel43: TRLLabel
             Left = 347
@@ -3369,34 +3260,6 @@ object frm_NFE: Tfrm_NFE
             Font.Style = []
             ParentFont = False
           end
-          object RLDBText36: TRLDBText
-            Left = 3
-            Top = 220
-            Width = 85
-            Height = 14
-            Alignment = taRightJustify
-            AutoSize = False
-            DataField = 'TOTALICMSTOTVFRETE'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText37: TRLDBText
-            Left = 96
-            Top = 220
-            Width = 110
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TOTALICMSTOTVSEG'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText38: TRLDBText
-            Left = 218
-            Top = 220
-            Width = 116
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TOTALICMSTOTVDESC'
-            DataSource = Src_Cabecalho
-          end
           object RLDBText39: TRLDBText
             Left = 341
             Top = 220
@@ -3424,568 +3287,6 @@ object frm_NFE: Tfrm_NFE
             DataField = 'TOTALICMSTOTVNF'
             DataSource = Src_Cabecalho
           end
-          object RLLabel47: TRLLabel
-            Left = 0
-            Top = 238
-            Width = 217
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'TRANSPORTADOR/VOLUMES TRANSPORTADOS'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLDraw43: TRLDraw
-            Left = 312
-            Top = 250
-            Width = 76
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw45: TRLDraw
-            Left = 389
-            Top = 250
-            Width = 76
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw46: TRLDraw
-            Left = 466
-            Top = 250
-            Width = 80
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw47: TRLDraw
-            Left = 547
-            Top = 250
-            Width = 29
-            Height = 29
-          end
-          object RLDraw48: TRLDraw
-            Left = 577
-            Top = 250
-            Width = 139
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLLabel48: TRLLabel
-            Left = 2
-            Top = 251
-            Width = 53
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Raz'#227'o Social'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel52: TRLLabel
-            Left = 312
-            Top = 251
-            Width = 59
-            Height = 10
-            HelpType = htKeyword
-            Caption = 'Frete Por Conta'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -8
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel55: TRLLabel
-            Left = 399
-            Top = 251
-            Width = 57
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'C'#243'digo ANTT'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel56: TRLLabel
-            Left = 470
-            Top = 251
-            Width = 71
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Placa do Ve'#237'culo'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel57: TRLLabel
-            Left = 551
-            Top = 251
-            Width = 14
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'UF'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel58: TRLLabel
-            Left = 582
-            Top = 251
-            Width = 47
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'CNPJ/CPF'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel53: TRLLabel
-            Left = 314
-            Top = 260
-            Width = 43
-            Height = 10
-            HelpType = htKeyword
-            Caption = '1 - Emitente'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -8
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel54: TRLLabel
-            Left = 313
-            Top = 268
-            Width = 58
-            Height = 10
-            HelpType = htKeyword
-            Caption = '2 - Destinatario'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -8
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLDraw44: TRLDraw
-            Left = 375
-            Top = 262
-            Width = 11
-            Height = 17
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDBText23: TRLDBText
-            Left = 4
-            Top = 263
-            Width = 57
-            Height = 14
-            DataField = 'TT_XNOME'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText99: TRLDBText
-            Left = 376
-            Top = 263
-            Width = 12
-            Height = 14
-            AutoSize = False
-            DataField = 'frete_cif_fob'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText32: TRLDBText
-            Left = 470
-            Top = 263
-            Width = 143
-            Height = 14
-            DataField = 'TRANSPVEICTRANSPPLACA'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText33: TRLDBText
-            Left = 549
-            Top = 263
-            Width = 121
-            Height = 14
-            DataField = 'TRANSPVEICTRANSPUF'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText28: TRLDBText
-            Left = 582
-            Top = 263
-            Width = 131
-            Height = 14
-            AutoSize = False
-            DataField = 'transp_cnpj'
-            DataSource = Src_Cabecalho
-          end
-          object RLDraw41: TRLDraw
-            Left = 0
-            Top = 282
-            Width = 311
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw49: TRLDraw
-            Left = 312
-            Top = 282
-            Width = 234
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw51: TRLDraw
-            Left = 577
-            Top = 282
-            Width = 139
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw50: TRLDraw
-            Left = 547
-            Top = 282
-            Width = 29
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLLabel49: TRLLabel
-            Left = 2
-            Top = 283
-            Width = 41
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Endere'#231'o'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel59: TRLLabel
-            Left = 314
-            Top = 283
-            Width = 43
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Mun'#237'cipio'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel60: TRLLabel
-            Left = 552
-            Top = 283
-            Width = 14
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'UF'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel61: TRLLabel
-            Left = 582
-            Top = 283
-            Width = 77
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Inscri'#231#227'o Estadual'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLDBText24: TRLDBText
-            Left = 4
-            Top = 296
-            Width = 61
-            Height = 14
-            DataField = 'TT_XENDER'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText25: TRLDBText
-            Left = 316
-            Top = 296
-            Width = 50
-            Height = 14
-            DataField = 'TT_XMUN'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText27: TRLDBText
-            Left = 582
-            Top = 296
-            Width = 29
-            Height = 14
-            DataField = 'TT_IE'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText26: TRLDBText
-            Left = 551
-            Top = 296
-            Width = 34
-            Height = 14
-            DataField = 'TT_UF'
-            DataSource = Src_Cabecalho
-          end
-          object RLDraw42: TRLDraw
-            Left = 0
-            Top = 315
-            Width = 133
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw52: TRLDraw
-            Left = 134
-            Top = 315
-            Width = 120
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw53: TRLDraw
-            Left = 255
-            Top = 315
-            Width = 123
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw54: TRLDraw
-            Left = 379
-            Top = 315
-            Width = 121
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw55: TRLDraw
-            Left = 501
-            Top = 315
-            Width = 107
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLDraw56: TRLDraw
-            Left = 609
-            Top = 315
-            Width = 107
-            Height = 29
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Arial'
-            Font.Style = [fsBold]
-          end
-          object RLLabel50: TRLLabel
-            Left = 2
-            Top = 318
-            Width = 49
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Quantidade'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel62: TRLLabel
-            Left = 136
-            Top = 318
-            Width = 34
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Esp'#233'cie'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel63: TRLLabel
-            Left = 257
-            Top = 318
-            Width = 29
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Marca'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel64: TRLLabel
-            Left = 381
-            Top = 318
-            Width = 50
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Numera'#231#227'o'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel65: TRLLabel
-            Left = 503
-            Top = 318
-            Width = 47
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Peso Bruto'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLLabel66: TRLLabel
-            Left = 611
-            Top = 318
-            Width = 54
-            Height = 11
-            HelpType = htKeyword
-            Caption = 'Peso L'#237'quido'
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -9
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLDBText29: TRLDBText
-            Left = 36
-            Top = 330
-            Width = 95
-            Height = 13
-            Alignment = taRightJustify
-            DataField = 'TRANSPVOLQVOL'
-            DataSource = Src_Cabecalho
-            Font.Charset = ANSI_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'MS Serif'
-            Font.Style = []
-            ParentFont = False
-          end
-          object RLDBText30: TRLDBText
-            Left = 166
-            Top = 329
-            Width = 85
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TRANSPVOLESP'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText31: TRLDBText
-            Left = 271
-            Top = 329
-            Width = 104
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TRANSPVOLMARCA'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText34: TRLDBText
-            Left = 504
-            Top = 329
-            Width = 100
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TRANSPVOLPESOB'
-            DataSource = Src_Cabecalho
-          end
-          object RLDBText35: TRLDBText
-            Left = 613
-            Top = 329
-            Width = 99
-            Height = 14
-            Alignment = taRightJustify
-            DataField = 'TRANSPVOLPESOL'
-            DataSource = Src_Cabecalho
-          end
           object RLDBText6: TRLDBText
             Left = 290
             Top = 94
@@ -4010,14 +3311,752 @@ object frm_NFE: Tfrm_NFE
             DataSource = Src_Cabecalho
           end
         end
+        object RLBand_transp: TRLBand
+          Left = 38
+          Top = 553
+          Width = 718
+          Height = 111
+          BandType = btColumnHeader
+          object RLDraw44: TRLDraw
+            Left = 375
+            Top = 25
+            Width = 11
+            Height = 17
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw46: TRLDraw
+            Left = 466
+            Top = 14
+            Width = 80
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw48: TRLDraw
+            Left = 577
+            Top = 15
+            Width = 139
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw45: TRLDraw
+            Left = 397
+            Top = 14
+            Width = 76
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw43: TRLDraw
+            Left = 312
+            Top = 14
+            Width = 76
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw42: TRLDraw
+            Left = 0
+            Top = 81
+            Width = 133
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw54: TRLDraw
+            Left = 379
+            Top = 81
+            Width = 121
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw53: TRLDraw
+            Left = 255
+            Top = 81
+            Width = 123
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw56: TRLDraw
+            Left = 609
+            Top = 81
+            Width = 107
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw52: TRLDraw
+            Left = 134
+            Top = 81
+            Width = 120
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw55: TRLDraw
+            Left = 501
+            Top = 81
+            Width = 107
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel50: TRLLabel
+            Left = 2
+            Top = 82
+            Width = 49
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Quantidade'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel62: TRLLabel
+            Left = 136
+            Top = 82
+            Width = 34
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Esp'#233'cie'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel63: TRLLabel
+            Left = 257
+            Top = 82
+            Width = 29
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Marca'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel64: TRLLabel
+            Left = 381
+            Top = 82
+            Width = 50
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Numera'#231#227'o'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel65: TRLLabel
+            Left = 503
+            Top = 82
+            Width = 47
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Peso Bruto'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel66: TRLLabel
+            Left = 611
+            Top = 82
+            Width = 54
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Peso L'#237'quido'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText29: TRLDBText
+            Left = 36
+            Top = 96
+            Width = 95
+            Height = 13
+            Alignment = taRightJustify
+            DataField = 'TRANSPVOLQVOL'
+            DataSource = Src_Cabecalho
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText30: TRLDBText
+            Left = 166
+            Top = 95
+            Width = 85
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TRANSPVOLESP'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText31: TRLDBText
+            Left = 271
+            Top = 95
+            Width = 104
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TRANSPVOLMARCA'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText34: TRLDBText
+            Left = 504
+            Top = 95
+            Width = 100
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TRANSPVOLPESOB'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText35: TRLDBText
+            Left = 613
+            Top = 95
+            Width = 99
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TRANSPVOLPESOL'
+            DataSource = Src_Cabecalho
+          end
+          object RLLabel47: TRLLabel
+            Left = 0
+            Top = 1
+            Width = 217
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'TRANSPORTADOR/VOLUMES TRANSPORTADOS'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel48: TRLLabel
+            Left = 2
+            Top = 34
+            Width = 53
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Raz'#227'o Social'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDraw40: TRLDraw
+            Left = 0
+            Top = 14
+            Width = 311
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel53: TRLLabel
+            Left = 314
+            Top = 14
+            Width = 43
+            Height = 10
+            HelpType = htKeyword
+            Caption = '1 - Emitente'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -8
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel52: TRLLabel
+            Left = 312
+            Top = 23
+            Width = 59
+            Height = 10
+            HelpType = htKeyword
+            Caption = 'Frete Por Conta'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -8
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel54: TRLLabel
+            Left = 313
+            Top = 31
+            Width = 58
+            Height = 10
+            HelpType = htKeyword
+            Caption = '2 - Destinatario'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -8
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel55: TRLLabel
+            Left = 399
+            Top = 30
+            Width = 57
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'C'#243'digo ANTT'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText99: TRLDBText
+            Left = 373
+            Top = 28
+            Width = 12
+            Height = 14
+            AutoSize = False
+            DataField = 'frete_cif_fob'
+            DataSource = Src_Cabecalho
+          end
+          object RLLabel56: TRLLabel
+            Left = 470
+            Top = 16
+            Width = 71
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Placa do Ve'#237'culo'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel58: TRLLabel
+            Left = 582
+            Top = 13
+            Width = 47
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'CNPJ/CPF'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText28: TRLDBText
+            Left = 582
+            Top = 26
+            Width = 131
+            Height = 14
+            AutoSize = False
+            DataField = 'transp_cnpj'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText23: TRLDBText
+            Left = 4
+            Top = 16
+            Width = 57
+            Height = 14
+            DataField = 'TT_XNOME'
+            DataSource = Src_Cabecalho
+          end
+          object RLDraw47: TRLDraw
+            Left = 547
+            Top = 14
+            Width = 29
+            Height = 29
+          end
+          object RLLabel57: TRLLabel
+            Left = 551
+            Top = 16
+            Width = 14
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'UF'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText32: TRLDBText
+            Left = 470
+            Top = 27
+            Width = 143
+            Height = 14
+            DataField = 'TRANSPVEICTRANSPPLACA'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText33: TRLDBText
+            Left = 549
+            Top = 26
+            Width = 121
+            Height = 14
+            DataField = 'TRANSPVEICTRANSPUF'
+            DataSource = Src_Cabecalho
+          end
+          object RLDraw51: TRLDraw
+            Left = 577
+            Top = 47
+            Width = 139
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw41: TRLDraw
+            Left = 0
+            Top = 47
+            Width = 311
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw49: TRLDraw
+            Left = 312
+            Top = 47
+            Width = 234
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel49: TRLLabel
+            Left = 2
+            Top = 49
+            Width = 41
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Endere'#231'o'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel59: TRLLabel
+            Left = 314
+            Top = 49
+            Width = 43
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Mun'#237'cipio'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel60: TRLLabel
+            Left = 552
+            Top = 49
+            Width = 14
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'UF'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel61: TRLLabel
+            Left = 582
+            Top = 49
+            Width = 77
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Inscri'#231#227'o Estadual'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText24: TRLDBText
+            Left = 4
+            Top = 61
+            Width = 61
+            Height = 14
+            DataField = 'TT_XENDER'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText25: TRLDBText
+            Left = 316
+            Top = 61
+            Width = 50
+            Height = 14
+            DataField = 'TT_XMUN'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText26: TRLDBText
+            Left = 551
+            Top = 61
+            Width = 34
+            Height = 14
+            DataField = 'TT_UF'
+            DataSource = Src_Cabecalho
+          end
+          object RLDBText27: TRLDBText
+            Left = 582
+            Top = 61
+            Width = 29
+            Height = 14
+            DataField = 'TT_IE'
+            DataSource = Src_Cabecalho
+          end
+          object RLDraw50: TRLDraw
+            Left = 547
+            Top = 47
+            Width = 29
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+        end
+        object RLBand_total_prod_e_nota: TRLBand
+          Left = 38
+          Top = 664
+          Width = 718
+          Height = 76
+          BandType = btColumnHeader
+          object RLDraw34: TRLDraw
+            Left = 236
+            Top = 11
+            Width = 120
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLDraw32: TRLDraw
+            Left = 0
+            Top = 11
+            Width = 140
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel185: TRLLabel
+            Left = -1
+            Top = -1
+            Width = 190
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'TOTAL DOS PRODUTOS E TOTAL DA NOTA'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLLabel39: TRLLabel
+            Left = 6
+            Top = 13
+            Width = 100
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Valor Total dos Produtos'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText44: TRLDBText
+            Left = 6
+            Top = 25
+            Width = 117
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TOTALICMSTOTVPROD'
+            DataSource = Src_Cabecalho
+          end
+          object RLDraw141: TRLDraw
+            Left = 142
+            Top = 11
+            Width = 92
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel40: TRLLabel
+            Left = 144
+            Top = 13
+            Width = 60
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Valor do Frete'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText36: TRLDBText
+            Left = 144
+            Top = 25
+            Width = 85
+            Height = 14
+            Alignment = taRightJustify
+            AutoSize = False
+            DataField = 'TOTALICMSTOTVFRETE'
+            DataSource = Src_Cabecalho
+          end
+          object RLLabel41: TRLLabel
+            Left = 240
+            Top = 10
+            Width = 66
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Valor do Seguro'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText37: TRLDBText
+            Left = 240
+            Top = 24
+            Width = 110
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TOTALICMSTOTVSEG'
+            DataSource = Src_Cabecalho
+          end
+          object RLDraw35: TRLDraw
+            Left = 358
+            Top = 10
+            Width = 121
+            Height = 29
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -11
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+          end
+          object RLLabel42: TRLLabel
+            Left = 361
+            Top = 11
+            Width = 41
+            Height = 11
+            HelpType = htKeyword
+            Caption = 'Desconto'
+            Font.Charset = ANSI_CHARSET
+            Font.Color = clBlack
+            Font.Height = -9
+            Font.Name = 'MS Serif'
+            Font.Style = []
+            ParentFont = False
+          end
+          object RLDBText38: TRLDBText
+            Left = 362
+            Top = 24
+            Width = 116
+            Height = 14
+            Alignment = taRightJustify
+            DataField = 'TOTALICMSTOTVDESC'
+            DataSource = Src_Cabecalho
+          end
+        end
       end
     end
     object TabSheet2: TTabSheet
       Caption = 'Paisagem'
       ImageIndex = 1
       object rl_paisagem: TRLReport
-        Left = 40
-        Top = -296
+        Left = 16
+        Top = -120
         Width = 1123
         Height = 794
         Background.Height = 100

@@ -268,7 +268,7 @@ object Frm_Agde: TFrm_Agde
   object DM_MYSQL: TTimer
     Interval = 3000
     OnTimer = DM_MYSQLTimer
-    Left = 120
-    Top = 160
+    Left = 88
+    Top = 152
   end
 end
