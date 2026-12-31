@@ -423,7 +423,7 @@ no evento onCreate do formulário principal, o seguinte:
 TwoDigitYearCenturyWindow:=2}
 
 function QrpToImg(QR: TQuickRep; Nomearq: string; Tipo: Integer):Boolean;
-Function EnDeCripta (Texto : String; Chave: Word) : String;
+Function EnDeCripta(Texto : String; Chave: Word) : String;
 function ObterIPRealInternet(Const vUrl : String): String;
 function fTravaTeclado(pTipo: Integer): Boolean;
 Function BlockInput (fBlockInput: boolean): dword; stdcall; external 'user32.dll';
@@ -1047,8 +1047,8 @@ pMascHora :String='99:99:99 ';
 // ppconsemp: Boolean=True;                
  pexec2        :Boolean=False;
  pexecutar     :Boolean=False;
- pversao       :String='2.5.451';
- pver_Trig     :String='1.4.134';
+ pversao       :String='2.5.455';
+ pver_Trig     :String='1.4.135';
  pver_constraint    :String='1.0.16';
  pGrupo_Versao :String='1.0.0';
  pfuso_horario :string='-03:00';
@@ -15711,8 +15711,14 @@ else
 end;
 
 function fExecutarArquivo(pNomeArq: String): boolean;
+var
+  Res: HINST;
 begin
-  ShellExecute(Application.Handle,'Open',pchar(pNomeArq),nil,nil,SW_HIDE);
+  Res := ShellExecute(Application.Handle, 'open', PChar(pNomeArq), nil, nil, SW_SHOWNORMAL);
+
+if Res <= 32 then
+    MessageDlg(Format('Não foi possível abrir o PDF. Código de erro: %d', [Res]), mtError, [mbOK], 0);
+      
 result:=true;
 
 end;

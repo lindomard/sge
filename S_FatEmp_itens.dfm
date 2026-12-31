@@ -2272,6 +2272,9 @@ object Frm_FatEmp_itens: TFrm_FatEmp_itens
     object tb_ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
     end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
   end
   object cds_aliquotas: TClientDataSet
     Aggregates = <>
@@ -2398,6 +2401,9 @@ object Frm_FatEmp_itens: TFrm_FatEmp_itens
     end
     object cds_aliquotasal_ibs_uf: TFloatField
       FieldName = 'al_ibs_uf'
+    end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
     end
   end
   object U_Ped: TUpdateSQL

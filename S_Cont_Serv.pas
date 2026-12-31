@@ -221,6 +221,7 @@ type
     tb_ped02s_preP2SCODTRIB_MUN: TStringField;
     tb_ped02s_preP2SCODTRIB_NAC: TStringField;
     tb_ped02s_preP2SCODCNAE: TStringField;
+    cds_aliquotasal_is: TFloatField;
     procedure CODCLIKeyPress(Sender: TObject; var Key: Char);
     procedure CODCLIExit(Sender: TObject);
     procedure DIAVIExit(Sender: TObject);
@@ -486,7 +487,7 @@ Tb_ped02S_preP2SPIR.Value              := query_cademp_cnae.fieldByName('ECNAE_P
 Tb_ped02S_preP2SPCOFINS.Value          := query_cademp_cnae.fieldByName('ECNAE_PCOFINS').AsFloat;
 Tb_ped02S_preP2SCODTRIB_MUN.Value      := query_cademp_cnae.fieldByName('ECNAE_COD_ATIV').AsString;
 Tb_ped02S_preP2SCODTRIB_NAC.Value      := query_cademp_cnae.fieldByName('ECNAE_TRIB_NAC').AsString;
-Tb_ped02S_preP2SCODCNAE.Value          := query_cademp_cnae.fieldByName('ECNAE_TRIB_NAC').AsString;
+Tb_ped02S_preP2SCODCNAE.Value          := query_cademp_cnae.fieldByName('ecnae_id_cnae').AsString;
 
 
 if (Tb_CServ01TOTAL_VALOR_CONT_DESC.AsFloat>0) then
@@ -1154,6 +1155,7 @@ else
    mDataEmis:=date;
    end;
 
+
 mem_meses.Append;
 mem_mesesfat_mes.Value:=valint(formatDateTime('mm',mDataEmis));
 mem_mesesfat_ano.Value:=valint(formatDatetime('yyyy',mDataEmis));
@@ -1161,6 +1163,8 @@ mem_mesesfat_mes_comp.Value:=valint(formatDateTime('mm',mDataCompetencia));
 mem_mesesfat_ano_comp.Value:=valint(formatDatetime('yyyy',mDataCompetencia));
 
 mem_meses.Post;
+
+//sHOWMESSAGE('ano competencia '+formatdatetime(fdt2, mDataCompetencia));
 
 if flfilpad(0,'_cont_serv','edt_pastatemporaria') then
    edt_pastatemporaria.text:=DM4.Tb_FilPadFPVALOR.AsString

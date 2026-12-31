@@ -1836,7 +1836,7 @@ object frm_stru: Tfrm_stru
         Top = 355
         Width = 1116
         Height = 193
-        ActivePage = tsGerarDuplic
+        ActivePage = tsCadp02_NR
         Align = alBottom
         TabOrder = 2
         object tsCADPF: TTabSheet
@@ -8246,6 +8246,8 @@ object frm_stru: Tfrm_stru
               #9#9#9#9#9#9#9' ,P2IBS_MUN_ALIQ'
               ''
               ''
+              #9#9#9#9#9#9#9' ,P2IS_ALIQ'
+              ''
               ''
               ''
               '                          ) values ('
@@ -8444,6 +8446,7 @@ object frm_stru: Tfrm_stru
               #9#9#9#9#9#9#9' ,:NEW.P2T_CBS_ALIQ'
               #9#9#9#9#9#9#9' ,:NEW.P2T_IBS_UF_ALIQ'
               #9#9#9#9#9#9#9' ,:NEW.P2T_IBS_MUN_ALIQ'
+              #9#9#9#9#9#9#9' ,:NEW.P2T_IS_ALIQ'
               ''
               ''
               ''
@@ -8969,7 +8972,8 @@ object frm_stru: Tfrm_stru
               
                 '                             ,P2CODCLASSTRIB = :NEW.P2T_CODCLASS' +
                 'TRIB'
-              '                             ,P2CBS_ALIQ = :NEW.P2T_CBS_ALIQ '
+              '                             ,P2CBS_ALIQ = :NEW.P2T_CBS_ALIQ'
+              '                             ,P2IS_ALIQ = :NEW.P2T_IS_ALIQ'
               
                 '                             ,P2IBS_UF_ALIQ = :NEW.P2T_IBS_UF_AL' +
                 'IQ'
@@ -11792,7 +11796,7 @@ object frm_stru: Tfrm_stru
               ''
               
                 ',P2CBS_BC=CASE WHEN P2CBS_ALIQ>0 OR P2IBS_UF_ALIQ>0 OR P2IBS_MUN' +
-                '_ALIQ>0  THEN '
+                '_ALIQ>0  THEN'
               
                 '         ROUND( (( (P2TOTLIQ+P2VSEGRAT_BCICMS+P2VDESPACESRAT_BCI' +
                 'CMS+P2VFRERAT_BCICMS)'
@@ -11801,7 +11805,16 @@ object frm_stru: Tfrm_stru
                 '*P2ALIPI)/100),2) ELSE 0 END)),2)'
               '   ELSE 0 END'
               ''
-              ',P2CBS_VALOR=CASE WHEN P2CBS_ALIQ>0   THEN '
+              ',P2IS_BC=CASE WHEN P2IS_ALIQ>0  THEN'
+              
+                '         ROUND( (( (P2TOTLIQ+P2VSEGRAT_BCICMS+P2VDESPACESRAT_BCI' +
+                'CMS+P2VFRERAT_BCICMS)'
+              
+                '+CASE WHEN P2ICMS_ALIPI>0 THEN round( ((ROUND((P2PRECO*P2QTD),2)' +
+                '*P2ALIPI)/100),2) ELSE 0 END)),2)'
+              '   ELSE 0 END'
+              ''
+              ',P2CBS_VALOR=CASE WHEN P2CBS_ALIQ>0   THEN'
               
                 '         ROUND( (( (P2TOTLIQ+P2VSEGRAT_BCICMS+P2VDESPACESRAT_BCI' +
                 'CMS+P2VFRERAT_BCICMS)'
@@ -11810,7 +11823,17 @@ object frm_stru: Tfrm_stru
                 '*P2ALIPI)/100),2) ELSE 0 END)*P2CBS_ALIQ/100),2)'
               'ELSE 0 END'
               ''
-              ',P2IBS_MUN_VALOR=CASE WHEN P2IBS_MUN_ALIQ>0   THEN '
+              ',P2IS_VALOR=CASE WHEN P2IS_ALIQ>0   THEN'
+              
+                '         ROUND( (( (P2TOTLIQ+P2VSEGRAT_BCICMS+P2VDESPACESRAT_BCI' +
+                'CMS+P2VFRERAT_BCICMS)'
+              
+                '+CASE WHEN P2ICMS_ALIPI>0 THEN round( ((ROUND((P2PRECO*P2QTD),2)' +
+                '*P2ALIPI)/100),2) ELSE 0 END)*P2IS_ALIQ/100),2)'
+              'ELSE 0 END'
+              ''
+              ''
+              ',P2IBS_MUN_VALOR=CASE WHEN P2IBS_MUN_ALIQ>0   THEN'
               
                 '         ROUND( (( (P2TOTLIQ+P2VSEGRAT_BCICMS+P2VDESPACESRAT_BCI' +
                 'CMS+P2VFRERAT_BCICMS)'

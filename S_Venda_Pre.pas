@@ -1056,6 +1056,11 @@ type
     Tb_ped02S_preP2SCODTRIB_NAC: TStringField;
     Tb_ped02S_preP2SCODCNAE: TStringField;
     CB_TOTAIS_NEG_CENTRAZADO: TCheckBox;
+    cds_aliquotasal_is: TFloatField;
+    Tb_Ped02_preP2IS_ALIQ: TFloatField;
+    Tb_Ped02_preP2IS_VALOR: TFloatField;
+    Tb_Ped02_preP2IS_BC: TFloatField;
+    Qr_itens_pedoriP2IS_ALIQ: TFloatField;
     procedure sbnIncluirClick(Sender: TObject);
     procedure edt_codcliExit(Sender: TObject);
     procedure edt_codcliKeyPress(Sender: TObject; var Key: Char);
@@ -2964,6 +2969,11 @@ Tb_Ped02_preP2TOTDES.DisplayFormat       :=mCasas;
 Tb_Ped02_preP2CBS_ALIQ.DisplayFormat        :=mcasas_pct;
 Tb_Ped02_preP2IBS_UF_ALIQ.DisplayFormat     :=mcasas_pct;
 Tb_Ped02_preP2IBS_MUN_ALIQ.DisplayFormat    :=mcasas_pct;
+
+Tb_Ped02_preP2IS_ALIQ.DisplayFormat       :=mcasas_pct;
+Tb_Ped02_preP2IS_VALOR.DisplayFormat      :=mcasas;
+Tb_Ped02_preP2IS_BC.DisplayFormat         :=mcasas;
+
 
 tb_ped02_preP2PRECO.DisplayFormat        :=mPed1_DFCasasPU;
 tb_ped02_preVALOR_TOTAL.DisplayFormat    :=mCasas;
@@ -5772,6 +5782,10 @@ Query_Ped02_Temp.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
                     +',max(P2CBS_ALIQ) AS P2CBS_ALIQ '
                     +',max(P2IBS_UF_ALIQ) AS P2IBS_UF_ALIQ '
                     +',max(P2IBS_MUN_ALIQ) AS P2ICMS_PERC '
+
+                    +',max(P2IS_ALIQ) AS P2IS_ALIQ '
+                    +',max(P2IS_BC) AS P2IS_BC '
+                    +',max(P2IS_VALOR) AS P2IS_VALOR '
 
 
                     +',max(P2ALIQICMSDES) AS P2ICMS_DESPERC '
@@ -11608,9 +11622,15 @@ Tb_Ped02_pre.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
                     +',sum(P2IRRF_VALOR) AS P2IRRF_VALOR '
                     +',max(P2CSLL_PERC) AS P2CSLL_PERC '
                     +',sum(P2CSLL_VALOR) AS P2CSLL_VALOR '
-                     +',max(P2CBS_CST) as P2CBS_CST, '
+                     +',max(P2CBS_CST) as P2CBS_CST '
 
-                     +'max(P2CODCLASSTRIB) as P2CODCLASSTRIB, '
+                    +',max(P2IS_ALIQ) AS P2IS_ALIQ '
+                    +',sum(P2IS_BC) AS P2IS_BC '
+                    +',sum(P2IS_VALOR) AS P2IS_VALOR '
+
+
+
+                     +',max(P2CODCLASSTRIB) as P2CODCLASSTRIB, '
                      +'max(P2CBS_ALIQ) as P2CBS_ALIQ, '
                      +'max(P2CBS_BC) as P2CBS_BC, '
                      +'max(P2CBS_VALOR) as P2CBS_VALOR, '
@@ -11619,7 +11639,7 @@ Tb_Ped02_pre.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
                      +'max(P2IBS_MUN_ALIQ) as P2IBS_MUN_ALIQ, '
                      +'max(P2IBS_MUN_VALOR) as P2IBS_MUN_VALOR, '
                      +'max(P2CBS_DEV_TRIB) as P2CBS_DEV_TRIB '
-                    
+
 
                     +' FROM '
                     +' cadp02'+iif(la_tabelas='','',',')+la_tabelas
@@ -15413,6 +15433,10 @@ Query_Ped02_Temp.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
        +',max(P2IBS_UF_ALIQ) as  P2IBS_UF_ALIQ '
        +',max(P2IBS_MUN_ALIQ) as  P2IBS_MUN_ALIQ '
 
+                    +',max(P2IS_ALIQ) AS P2IS_ALIQ '
+                    +',sum(P2IS_BC) AS P2IS_BC '
+                    +',sum(P2IS_VALOR) AS P2IS_VALOR '
+
 
                     +' ,max(case when P2CODEMP>100 THEN 0 ELSE P2REDUTICM END) AS P2ICMS_PPRED '
                     +' ,max(case when P2CODEMP>100 THEN 0 ELSE P2MODBCST  END)  AS P2MODBCST '
@@ -15437,6 +15461,10 @@ Query_Ped02_Temp.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
                     +',max(P2CBS_ALIQ) AS P2CBS_ALIQ '
                     +',max(P2IBS_UF_ALIQ) AS P2IBS_UF_ALIQ '
                     +',max(P2IBS_MUN_ALIQ) AS P2ICMS_PERC '
+
+                    +',max(P2IS_ALIQ) AS P2IS_ALIQ '
+                    +',sum(P2IS_BC) AS P2IS_BC '
+                    +',sum(P2IS_VALOR) AS P2IS_VALOR '
 
                     +',max(P2ALIQICMSDES) AS P2ICMS_DESPERC '
                     +',max(P2ALIQAPROXTRIB) AS P2ALIQAPROXTRIB '
@@ -17576,8 +17604,8 @@ mNumnf: Integer;
 ParametrosNfce: tParametrosNfce;
 
 form_ocorrencias: TFrm_Ocorrencias;
-
 peletronica: boolean;
+
 mmensagem: string;
 
 begin
@@ -17630,6 +17658,14 @@ try
       exit;
       end;
 except
+   end;
+
+
+
+if not fTestarServidor_NFE(codemp,'SERIE1',mmensagem, peletronica) then
+   begin
+   MessageDlg('Servidor de Nota Fiscal Eletronica Não esta Ativa!',mtWarning,[mbOk],0);
+   exit;
    end;
 
 
@@ -18968,7 +19004,7 @@ else
 
 if mtitulosBaixados then
    begin
-   if not fPed01ExcluiPagamento(0,query_nfe) then
+   if not fPed01ExcluiPagamento(0,query_nfe,false) then
       begin
       verteclado(0);
       fMensagem('Não foi possível excluir a(s) forma(s) de Pagamento automaticamente,'+#13
@@ -19211,6 +19247,11 @@ query_itens.SQL.Add(',max(P2DESC1) AS P2DESC_PERC01 '
                     +',max(P2CBS_ALIQ) AS P2CBS_ALIQ '
                     +',max(P2IBS_UF_ALIQ) AS P2IBS_UF_ALIQ '
                     +',max(P2IBS_MUN_ALIQ) AS P2ICMS_PERC '
+
+
+                    +',max(P2IS_ALIQ) AS P2IS_ALIQ '
+                    +',sum(P2IS_BC) AS P2IS_BC '
+                    +',sum(P2IS_VALOR) AS P2IS_VALOR '
 
                     +',max(P2ALIQICMSDES) AS P2ICMS_DESPERC '
                     +',max(P2ALIQAPROXTRIB) AS P2ALIQAPROXTRIB '
@@ -21180,6 +21221,9 @@ pTabPed02.Fieldbyname('P2CBS_ALIQ').AsFloat:=0;
 pTabPed02.Fieldbyname('P2IBS_UF_ALIQ').AsFloat:=0;
 pTabPed02.Fieldbyname('P2IBS_MUN_ALIQ').AsFloat:=0;
 
+pTabPed02.Fieldbyname('P2IS_ALIQ').AsFloat:=0;
+pTabPed02.Fieldbyname('P2IS_BC').AsFloat:=0;
+pTabPed02.Fieldbyname('P2IS_VALOR').AsFloat:=0;
 
 fParametrosConulta;
 
@@ -21358,6 +21402,10 @@ pTabPed02.Fieldbyname('P2MODBCST').AsInteger  :=0;
 pTabPed02.Fieldbyname('P2CBS_ALIQ').AsFloat :=0;
 pTabPed02.Fieldbyname('P2IBS_UF_ALIQ').AsFloat :=0;
 pTabPed02.Fieldbyname('P2ICMS_PERC').AsFloat :=0;
+
+pTabPed02.Fieldbyname('P2IS_ALIQ').AsFloat :=0;
+pTabPed02.Fieldbyname('P2IS_BC').AsFloat :=0;
+pTabPed02.Fieldbyname('P2IS_VALOR').AsFloat :=0;
 
 
 pTabPed02.Fieldbyname('P2ICMS_PPRED_101').AsFloat :=0;
@@ -21590,6 +21638,8 @@ else
     pTabPed02.Fieldbyname('P2IBS_UF_ALIQ').AsFloat  :=0;
     end;
 
+pTabPed02.Fieldbyname('P2IS_ALIQ').AsFloat :=cds_aliquotasal_is.AsFloat;
+
 
 fGerarEvento('18126 PERCENTUAL DE ICMS '+pTabPed02.Fieldbyname('P2ICMS_PERC').AsString+' cds icms trib '+cds_aliquotasal_IcmsTrib.Asstring);
 
@@ -21695,6 +21745,8 @@ if trim(mVenda_GP.mCSOSN_Trib)<>'' then
           pTabPed02.Fieldbyname('P2IBS_UF_ALIQ').AsFloat      :=Qr_itens_pedoriP2IBS_UF_ALIQ.AsFloat;
           pTabPed02.Fieldbyname('P2IBS_MUN_ALIQ').AsFloat      :=Qr_itens_pedoriP2IBS_MUN_ALIQ.AsFloat;
 
+
+          pTabPed02.Fieldbyname('P2IS_ALIQ').AsFloat      :=Qr_itens_pedoriP2IS_ALIQ.AsFloat;
 
 {
           showmessage('no produto '+dm1.Tb_ProPDCODPRO.AsString
@@ -24456,6 +24508,7 @@ var
   mp2ibs_uf_aliq: string;
   mp2ibs_mun_aliq: string;
 
+  mp2is_aliq: string;
 
 
   mp2cst_ipi: string;
@@ -24732,6 +24785,7 @@ if (mped1_tpped=3) OR (cds_aliquotasrequer_pedori.AsInteger=1) then
    mp2cbs_aliq    :='PF2CBS_ALIQ';
    mp2ibs_uf_aliq :='PF2IBS_UF_ALIQ';
    mp2ibs_mun_aliq:='PF2IBS_MUN_ALIQ';
+   mp2is_aliq     :='0';
 
 
 
@@ -24845,6 +24899,8 @@ else
    mp2ibs_uf_aliq :='P2IBS_UF_ALIQ';
    mp2ibs_mun_aliq:='P2IBS_MUN_ALIQ';
 
+   mp2is_aliq     :='P2IS_ALIQ';
+
    mp2codven     :='P2CODVEN';
    mp2alipi      :='P2ALIPI';
    mp2descrat    :='P2DESCRAT';
@@ -24926,6 +24982,8 @@ Qr_itens_pedori.SQL.Add('Select sum('+mp2QTD+') as P2QTD, '
                        +'max('+mp2cbs_aliq+') as P2CBS_ALIQ, '
                        +'max('+mp2ibs_uf_aliq+') as P2IBS_UF_ALIQ, '
                        +'max('+mp2ibs_mun_aliq+') as P2IBS_MUN_ALIQ, '
+
+                       +'max('+mp2is_aliq+') as P2IS_ALIQ, '
 
 
                        +'max('+mp2CODVEN+') as P2CODVEN,'

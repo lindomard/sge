@@ -2082,8 +2082,8 @@ if DM4.Tb_Par01PINCTB.AsInteger > 0 then
 else
   RLTotout2.Caption       :=FormatFloat(mcasas, 0);
 
-if DM2.Qr_CabP1TOTALB.Value<>DM2.Qr_CabP1TOTALL.Value then
-//if DM2.Qr_CabP1TOTALB.Value<>DM2.Qr_CabP1TOTALL.Value+DM2.Qr_CabP1ICMSR.ASFLOAT then
+if RoundTo(DM2.Qr_CabP1TOTALB.Value,2)<>RoundTo(DM2.Qr_CabP1TOTALL.Value,2) then
+
    begin
    RLMensTotalb2.Caption:='Total Bruto: R$';
    RLMensTotdes2.Visible:=true;
@@ -2194,7 +2194,8 @@ if DM4.Tb_Par01PINCTB.AsInteger > 0 then
   lbl_totout.Caption       :='Outras Despesas: R$'+FormatFloat(mcasas, DM2.Qr_CabP1TARBAN.Value)
 else
   lbl_totout.Caption       :='Outras Despesas: R$'+FormatFloat(mcasas, 0);
-if DM2.Qr_CabP1TOTALB.Value<>DM2.Qr_CabP1TOTALL.Value then
+if RoundTo(DM2.Qr_CabP1TOTALB.Value,2)<>RoundTo(DM2.Qr_CabP1TOTALL.Value,2) then
+
 //if DM2.Qr_CabP1TOTALB.Value<>DM2.Qr_CabP1TOTALL.Value+DM2.Qr_CabP1ICMSR.ASFLOAT then
    begin
 //   RLMensTotalb.Caption:='Total Bruto: R$';
@@ -2261,7 +2262,9 @@ RLMensTotalb.Visible := true;
 RL_TOTALST.Visible   := true;
 lbl_totout.Visible   := true;
 
-if (xTotalP+xTotalAdd)=DM2.Qr_CabP1TOTALL.AsFloat then
+//if (xTotalP+xTotalAdd)=DM2.Qr_CabP1TOTALL.AsFloat then
+if RoundTo(DM2.Qr_CabP1TOTALB.Value,2)=RoundTo(DM2.Qr_CabP1TOTALL.Value,2) then
+
    begin
    RLMensTotalb.Visible := false;
 

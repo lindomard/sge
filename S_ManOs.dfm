@@ -3406,6 +3406,9 @@ object Frm_ManOs: TFrm_ManOs
       FieldName = 'P2NRECEITUARIO'
       Size = 0
     end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
   end
   object tb_ped02s_pre: TClientDataSet
     Aggregates = <>
@@ -3666,6 +3669,9 @@ object Frm_ManOs: TFrm_ManOs
     end
     object cds_aliquotasal_cbs: TFloatField
       FieldName = 'al_cbs'
+    end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
     end
   end
   object cds_os02: TClientDataSet

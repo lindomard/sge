@@ -1,8 +1,8 @@
 object DM1: TDM1
   OldCreateOrder = False
   OnCreate = DataModuleCreate
-  Left = 484
-  Top = 180
+  Left = 421
+  Top = 92
   Height = 701
   Width = 998
   object Tb_Emp: TQuery
@@ -462,7 +462,7 @@ object DM1: TDM1
       'OBJECT MODE=TRUE'
       'PASSWORD=DEZENOVE')
     SessionName = 'Default'
-    Left = 16
+    Left = 8
     Top = 36
   end
   object Src_Emp: TDataSource
@@ -13027,6 +13027,42 @@ object DM1: TDM1
       FieldName = 'PIBS_ALIQI'
       Origin = 'SG_ASSOC.CADUF.PIBS_ALIQI'
     end
+    object Tb_UFPIS_ALIQA: TFloatField
+      FieldName = 'PIS_ALIQA'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQA'
+    end
+    object Tb_UFPIS_ALIQB: TFloatField
+      FieldName = 'PIS_ALIQB'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQB'
+    end
+    object Tb_UFPIS_ALIQC: TFloatField
+      FieldName = 'PIS_ALIQC'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQC'
+    end
+    object Tb_UFPIS_ALIQD: TFloatField
+      FieldName = 'PIS_ALIQD'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQD'
+    end
+    object Tb_UFPIS_ALIQE: TFloatField
+      FieldName = 'PIS_ALIQE'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQE'
+    end
+    object Tb_UFPIS_ALIQF: TFloatField
+      FieldName = 'PIS_ALIQF'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQF'
+    end
+    object Tb_UFPIS_ALIQG: TFloatField
+      FieldName = 'PIS_ALIQG'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQG'
+    end
+    object Tb_UFPIS_ALIQH: TFloatField
+      FieldName = 'PIS_ALIQH'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQH'
+    end
+    object Tb_UFPIS_ALIQI: TFloatField
+      FieldName = 'PIS_ALIQI'
+      Origin = 'SG_ASSOC.CADUF.PIS_ALIQI'
+    end
   end
   object Src_UF: TDataSource
     DataSet = Tb_UF
@@ -16427,6 +16463,42 @@ object DM1: TDM1
     object Tb_CliCINSSRETIDO: TFloatField
       FieldName = 'CINSSRETIDO'
       Origin = 'SG_ASSOC.CADCLI.CINSSRETIDO'
+    end
+    object Tb_CliCIS_ALIQA: TFloatField
+      FieldName = 'CIS_ALIQA'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQA'
+    end
+    object Tb_CliCIS_ALIQB: TFloatField
+      FieldName = 'CIS_ALIQB'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQB'
+    end
+    object Tb_CliCIS_ALIQC: TFloatField
+      FieldName = 'CIS_ALIQC'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQC'
+    end
+    object Tb_CliCIS_ALIQD: TFloatField
+      FieldName = 'CIS_ALIQD'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQD'
+    end
+    object Tb_CliCIS_ALIQE: TFloatField
+      FieldName = 'CIS_ALIQE'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQE'
+    end
+    object Tb_CliCIS_ALIQF: TFloatField
+      FieldName = 'CIS_ALIQF'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQF'
+    end
+    object Tb_CliCIS_ALIQG: TFloatField
+      FieldName = 'CIS_ALIQG'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQG'
+    end
+    object Tb_CliCIS_ALIQH: TFloatField
+      FieldName = 'CIS_ALIQH'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQH'
+    end
+    object Tb_CliCIS_ALIQI: TFloatField
+      FieldName = 'CIS_ALIQI'
+      Origin = 'SG_ASSOC.CADCLI.CIS_ALIQI'
     end
   end
   object Src_Cli: TDataSource
@@ -24907,8 +24979,19 @@ object DM1: TDM1
       '  PREDUTNG_CF = :PREDUTNG_CF,'
       '  PREDUTNH_CF = :PREDUTNH_CF,'
       '  PREDUTNI_CF = :PREDUTNI_CF,'
-      '  PREDICMSNOR_BC_PISCOFINS=:PREDICMSNOR_BC_PISCOFINS,'
-      '  PGERARDIFAL =:PGERARDIFAL'
+      '  PREDICMSNOR_BC_PISCOFINS = :PREDICMSNOR_BC_PISCOFINS,'
+      '  PGERARDIFAL = :PGERARDIFAL,'
+      '  PIS_ALIQA = :PIS_ALIQA,'
+      '  PIS_ALIQB = :PIS_ALIQB,'
+      '  PIS_ALIQC = :PIS_ALIQC,'
+      '  PIS_ALIQD = :PIS_ALIQD,'
+      '  PIS_ALIQE = :PIS_ALIQE,'
+      '  PIS_ALIQF = :PIS_ALIQF,'
+      '  PIS_ALIQG = :PIS_ALIQG,'
+      '  PIS_ALIQH = :PIS_ALIQH,'
+      '  PIS_ALIQI = :PIS_ALIQI'
+      ''
+      ''
       ''
       'where'
       '  PCODEMP = :OLD_PCODEMP and'
@@ -24959,55 +25042,77 @@ object DM1: TDM1
       'PREDUTNG_CF, PREDUTNH_CF, '
       '   PREDUTNI_CF'
       '   ,   PREDICMSNOR_BC_PISCOFINS'
-      '   ,PGERARDIFAL'
+      '   ,PGERARDIFAL,'
+      ''
+      ''
+      'PIS_ALIQA,'
+      'PIS_ALIQB,'
+      'PIS_ALIQC,'
+      'PIS_ALIQD,'
+      'PIS_ALIQE,'
+      'PIS_ALIQF,'
+      'PIS_ALIQG,'
+      'PIS_ALIQH,'
+      'PIS_ALIQI'
+      ''
+      ''
       '   )'
       'values'
       
         '  (:PCODEMP, :PUF, :PNOM, :PORG, :PDEP, :PEND, :PCID, :PBAN, :PC' +
-        'UF, '
-      ':PIESUB, '
+        'UF,'
+      ':PIESUB,'
       
         '   :PICMSC, :PICMSD, :PIVAINA, :PIVANEG, :PIVAPOS, :PREDUTRA, :P' +
-        'REDUTRB, '
-      
-        '   :PREDUTNA, :PREDUTNB, :PREPAS, :PBICMS, :PLIMINA1, :PLIMINA2,' +
-        ' '
-      ':PSEPTAB, '
+        'REDUTRB,'
+      '   :PREDUTNA, :PREDUTNB, :PREPAS, :PBICMS, :PLIMINA1, :PLIMINA2,'
+      ':PSEPTAB,'
       
         '   :PTIPCAL, :PTIPOPC, :PTIPOPCO, :PALISSQN, :PCOMIS, :PICMSA, :' +
-        'PICMSB, '
-      '   :PSTATUS, :PCODUSR, :PDTALT, :PHRALT, :PCALCRET, :PCFOSER, '
-      ':PICMSNOR, '
+        'PICMSB,'
+      '   :PSTATUS, :PCODUSR, :PDTALT, :PHRALT, :PCALCRET, :PCFOSER,'
+      ':PICMSNOR,'
       
         '   :PICMSFRETE, :PICMSIPI, :PICMSSEGURO, :PICMSOUTDESP, :PCIMP_S' +
-        'ER, '
-      ':PREDUTRC, '
-      '   :PREDUTRD, :PREDUTRE, :PREDUTRF, :PREDUTRG, :PREDUTRH, '
-      ':PREDUTRI, :PREDUTNC, '
-      '   :PREDUTND, :PREDUTNE, :PREDUTNF, :PREDUTNG, :PREDUTNH, '
-      ':PREDUTNI, :PICMSNC, '
-      '   :PICMSND, :PICMSNE, :PICMSNF, :PICMSNG, :PICMSNH, :PICMSNI, '
-      ':PCFOSER_DEV, '
+        'ER,'
+      ':PREDUTRC,'
+      '   :PREDUTRD, :PREDUTRE, :PREDUTRF, :PREDUTRG, :PREDUTRH,'
+      ':PREDUTRI, :PREDUTNC,'
+      '   :PREDUTND, :PREDUTNE, :PREDUTNF, :PREDUTNG, :PREDUTNH,'
+      ':PREDUTNI, :PICMSNC,'
+      '   :PICMSND, :PICMSNE, :PICMSNF, :PICMSNG, :PICMSNH, :PICMSNI,'
+      ':PCFOSER_DEV,'
       
         '   :PCODUF_IBGE, :PCODREG_IBGE, :PICMSC_SN, :PICMSD_SN, :PIVAINA' +
-        '_SN, '
-      ':PIVANEG_SN, '
-      '   :PIVAPOS_SN, :PREDUTRA_SN, :PREDUTRB_SN, :PREDUTRC_SN, '
-      ':PREDUTRD_SN, '
-      '   :PREDUTRE_SN, :PREDUTRF_SN, :PREDUTRG_SN, :PREDUTRH_SN, '
-      ':PREDUTRI_SN, '
+        '_SN,'
+      ':PIVANEG_SN,'
+      '   :PIVAPOS_SN, :PREDUTRA_SN, :PREDUTRB_SN, :PREDUTRC_SN,'
+      ':PREDUTRD_SN,'
+      '   :PREDUTRE_SN, :PREDUTRF_SN, :PREDUTRG_SN, :PREDUTRH_SN,'
+      ':PREDUTRI_SN,'
       
         '   :PALIQ_CBA, :PALIQ_CBB, :PALIQ_CBC, :PALIQ_CBD, :PALIQ_CBE, :' +
-        'PALIQ_CBF, '
-      '   :PALIQ_CBG, :PALIQ_CBH, :PALIQ_CBI, :PICMSPART_CRED, '
+        'PALIQ_CBF,'
+      '   :PALIQ_CBG, :PALIQ_CBH, :PALIQ_CBI, :PICMSPART_CRED,'
       ':PICMSPART_DEB,'
-      '   :PREDUTNA_CF, :PREDUTNB_CF, :PREDUTNC_CF, :PREDUTND_CF, '
-      ':PREDUTNE_CF, '
+      '   :PREDUTNA_CF, :PREDUTNB_CF, :PREDUTNC_CF, :PREDUTND_CF,'
+      ':PREDUTNE_CF,'
       '   :PREDUTNF_CF, :PREDUTNG_CF, :PREDUTNH_CF, :PREDUTNI_CF'
       ''
       ''
       '   ,:PREDICMSNOR_BC_PISCOFINS'
-      '   ,:PGERARDIFAL'
+      '   ,:PGERARDIFAL,'
+      ':PIS_ALIQA,'
+      ':PIS_ALIQB,'
+      ':PIS_ALIQC,'
+      ':PIS_ALIQD,'
+      ':PIS_ALIQE,'
+      ':PIS_ALIQF,'
+      ':PIS_ALIQG,'
+      ':PIS_ALIQH,'
+      ':PIS_ALIQI'
+      ''
+      ''
       ')')
     DeleteSQL.Strings = (
       'delete from CADUF'
@@ -26640,7 +26745,16 @@ object DM1: TDM1
       'CCBS_ALIQG = :CCBS_ALIQG,'
       'CCBS_ALIQH = :CCBS_ALIQH,'
       'CCBS_ALIQI = :CCBS_ALIQI,'
-      'CINSSRETIDO = :CINSSRETIDO'
+      'CINSSRETIDO = :CINSSRETIDO,'
+      'CIS_ALIQA = :CIS_ALIQA,'
+      'CIS_ALIQB = :CIS_ALIQB,'
+      'CIS_ALIQC = :CIS_ALIQC,'
+      'CIS_ALIQD = :CIS_ALIQD,'
+      'CIS_ALIQE = :CIS_ALIQE,'
+      'CIS_ALIQF = :CIS_ALIQF,'
+      'CIS_ALIQG = :CIS_ALIQG,'
+      'CIS_ALIQH = :CIS_ALIQH,'
+      'CIS_ALIQI = :CIS_ALIQI'
       ''
       ''
       ''
@@ -26741,7 +26855,17 @@ object DM1: TDM1
       'CCBS_ALIQG,'
       'CCBS_ALIQH,'
       'CCBS_ALIQI,'
-      'CINSSRETIDO'
+      'CINSSRETIDO,'
+      ''
+      'CIS_ALIQA,'
+      'CIS_ALIQB,'
+      'CIS_ALIQC,'
+      'CIS_ALIQD,'
+      'CIS_ALIQE,'
+      'CIS_ALIQF,'
+      'CIS_ALIQG,'
+      'CIS_ALIQH,'
+      'CIS_ALIQI'
       ''
       ''
       ')'
@@ -26854,7 +26978,18 @@ object DM1: TDM1
       ':CCBS_ALIQG,'
       ':CCBS_ALIQH,'
       ':CCBS_ALIQI'
-      ',:CINSSRETIDO'
+      ',:CINSSRETIDO.'
+      ''
+      ':CIS_ALIQA,'
+      ':CIS_ALIQB,'
+      ':CIS_ALIQC,'
+      ':CIS_ALIQD,'
+      ':CIS_ALIQE,'
+      ':CIS_ALIQF,'
+      ':CIS_ALIQG,'
+      ':CIS_ALIQH,'
+      ':CIS_ALIQI'
+      ''
       ''
       ')')
     DeleteSQL.Strings = (
@@ -28158,7 +28293,7 @@ object DM1: TDM1
   end
   object Query_Soma: TQuery
     DatabaseName = 'SG_ASSOC'
-    Left = 817
+    Left = 825
     Top = 215
   end
   object Qr_Soma: TQuery
@@ -28529,7 +28664,7 @@ object DM1: TDM1
   object cds_retorno: TClientDataSet
     Aggregates = <>
     Params = <>
-    Left = 800
+    Left = 784
     Top = 400
     object cds_retornoce_motivo: TMemoField
       FieldName = 'ce_motivo'

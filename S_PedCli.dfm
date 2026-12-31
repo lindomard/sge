@@ -8582,8 +8582,8 @@ object Frm_PedCli: TFrm_PedCli
       '  and PDCODPRO=P2CODPRO'
       'order by P2CODEMP,P2CHAVE,P2ORDEM,P2ITEM'
       '')
-    Left = 160
-    Top = 200
+    Left = 224
+    Top = 184
     object Tb_Ped02P2CODEMP: TFloatField
       DisplayLabel = 'Empresa'
       FieldName = 'P2CODEMP'

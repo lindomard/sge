@@ -2020,46 +2020,73 @@ try
    cds_cabecalhoTOTALICMSTOTVFCP.Value       :=valfloat(mudapv(
                                        NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCP'].text));
 
-
-//REVIsado acima
-
-
-   cds_cabecalhoTOTALICMSTOTVFCPRETIDO.Value       :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCPSTRet'].text));
-
-   cds_cabecalhovICMSUFDest.Value       :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSUFDest'].text));
-
-   cds_cabecalhovFCPUFDest.Value       :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vFCPUFDest'].text));
+   cds_cabecalhoTOTALICMSTOTVFCP.Value := valfloat(mudapv(
+                             NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                             ChildNodes['vFCP'].Text));
 
 
-
-   cds_cabecalhovICMSMono.Value       :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSMono'].text));
-
-
-   cds_cabecalhoqBCMonoReten.Value       :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['qBCMonoReten'].text));
+   cds_cabecalhoTOTALICMSTOTVFCPRETIDO.Value := valfloat(mudapv(
+                                  NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                                  ChildNodes['vFCPSTRet'].Text));
 
 
+   cds_cabecalhovICMSUFDest.Value := valfloat(mudapv(
+                                    NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                                    ChildNodes['vICMSUFDest'].Text));
 
-   cds_cabecalhovCBS.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBS'].text));
+   cds_cabecalhovFCPUFDest.Value := valfloat(mudapv(
+                                   NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                                   ChildNodes['vFCPUFDest'].Text));
 
-   cds_cabecalhovCBSMono.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBSMono'].text));
 
-   cds_cabecalhovCBSMonoReten.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vCBSMonoReten'].text));
-   cds_cabecalhovIS.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vIS'].text));
+   cds_cabecalhovICMSMono.Value :=  valfloat(mudapv(
+                                  NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                                  ChildNodes['vICMSMono'].Text));
+   cds_cabecalhoqBCMonoReten.Value := valfloat(mudapv(
+                                     NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].
+                                     ChildNodes['qBCMonoReten'].Text));
 
-   cds_cabecalhovIBSMonoReten.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vIBSMonoReten'].text));
 
-   cds_cabecalhovICMSMonoReten.Value          :=valfloat(mudapv(
-                                       NodeMaster.ChildNodes['total'].ChildNodes['ICMSTot'].ChildNodes['vICMSMonoReten'].text));
+
+   cds_cabecalhovCBS.Value := valfloat(mudapv(
+                             NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                             ChildNodes['gCBS'].ChildNodes['vCBS'].Text));
+
+   cds_cabecalhovCBSMono.Value := valfloat(mudapv(
+                                 NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                 ChildNodes['gMono'].ChildNodes['vCBSMono'].Text));
+
+   cds_cabecalhovCBSMonoReten.Value := valfloat(mudapv(
+                                      NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                      ChildNodes['gMono'].ChildNodes['vCBSMonoReten'].Text));
+
+   cds_cabecalhovIS.Value := valfloat(mudapv(
+                            NodeMaster.ChildNodes['total'].ChildNodes['ISTot'].
+                            ChildNodes['vIS'].Text));
+
+
+    cds_cabecalhovIBSMonoReten.Value := valfloat(mudapv(
+                                      NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                      ChildNodes['gMono'].ChildNodes['vIBSMonoReten'].Text));
+
+ cds_cabecalhovIBSMonoReten.Value := valfloat(mudapv(
+                                      NodeMaster.ChildNodes['total'].ChildNodes['IBSCBSTot'].
+                                      ChildNodes['gMono'].ChildNodes['vIBSMonoReten'].Text));
+
+                             //REVIsado acima
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
                                        // termino

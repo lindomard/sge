@@ -26,8 +26,8 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
     object ts_Retrato: TTabSheet
       Caption = 'Retrato'
       object rl_Retrato_Simples: TRLReport
-        Left = 91
-        Top = -368
+        Left = 59
+        Top = -352
         Width = 794
         Height = 1123
         Background.Align = faBottom
@@ -247,7 +247,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLBand2: TRLBand
           Left = 38
-          Top = 693
+          Top = 658
           Width = 718
           Height = 1
           Borders.Sides = sdCustom
@@ -258,7 +258,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLSubDetail2: TRLSubDetail
           Left = 38
-          Top = 694
+          Top = 659
           Width = 718
           Height = 484
           Borders.Sides = sdCustom
@@ -1458,7 +1458,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
               Left = 601
               Top = 89
               Width = 87
-              Height = 16
+              Height = 14
               Alignment = taRightJustify
               DataField = 'vICMSMonoReten'
               DataSource = src_cabecalho
@@ -3929,7 +3929,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           object RLDraw118: TRLDraw
             Left = 0
             Top = 242
-            Width = 133
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3938,9 +3938,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw119: TRLDraw
-            Left = 134
-            Top = 241
-            Width = 120
+            Left = 123
+            Top = 242
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3949,9 +3949,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw120: TRLDraw
-            Left = 255
+            Left = 244
             Top = 242
-            Width = 123
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3960,9 +3960,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw121: TRLDraw
-            Left = 379
-            Top = 241
-            Width = 121
+            Left = 365
+            Top = 242
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3971,9 +3971,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw122: TRLDraw
-            Left = 501
-            Top = 243
-            Width = 107
+            Left = 484
+            Top = 242
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -3982,9 +3982,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw123: TRLDraw
-            Left = 609
-            Top = 243
-            Width = 107
+            Left = 601
+            Top = 242
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4007,7 +4007,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel159: TRLLabel
-            Left = 136
+            Left = 126
             Top = 244
             Width = 34
             Height = 11
@@ -4021,7 +4021,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel160: TRLLabel
-            Left = 257
+            Left = 249
             Top = 244
             Width = 29
             Height = 11
@@ -4035,7 +4035,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel161: TRLLabel
-            Left = 381
+            Left = 364
             Top = 244
             Width = 50
             Height = 11
@@ -4049,7 +4049,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel162: TRLLabel
-            Left = 503
+            Left = 485
             Top = 244
             Width = 47
             Height = 11
@@ -4063,7 +4063,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel163: TRLLabel
-            Left = 611
+            Left = 609
             Top = 244
             Width = 54
             Height = 11
@@ -4077,7 +4077,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText186: TRLDBText
-            Left = 36
+            Left = 21
             Top = 256
             Width = 95
             Height = 13
@@ -4092,7 +4092,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText187: TRLDBText
-            Left = 166
+            Left = 135
             Top = 255
             Width = 85
             Height = 14
@@ -4101,7 +4101,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataSource = src_cabecalho
           end
           object RLDBText188: TRLDBText
-            Left = 271
+            Left = 248
             Top = 255
             Width = 104
             Height = 14
@@ -4110,7 +4110,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataSource = src_cabecalho
           end
           object RLDBText189: TRLDBText
-            Left = 504
+            Left = 491
             Top = 255
             Width = 100
             Height = 14
@@ -4119,7 +4119,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataSource = src_cabecalho
           end
           object RLDBText190: TRLDBText
-            Left = 613
+            Left = 606
             Top = 255
             Width = 99
             Height = 14
@@ -4191,12 +4191,12 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           Left = 38
           Top = 558
           Width = 718
-          Height = 81
+          Height = 46
           BandType = btColumnHeader
           object RLDraw107: TRLDraw
-            Left = 4
-            Top = 46
-            Width = 711
+            Left = 602
+            Top = 14
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4205,9 +4205,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw105: TRLDraw
-            Left = 576
-            Top = 13
-            Width = 140
+            Left = 484
+            Top = 14
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4216,9 +4216,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw104: TRLDraw
-            Left = 433
+            Left = 364
             Top = 14
-            Width = 140
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4227,9 +4227,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw102: TRLDraw
-            Left = 290
+            Left = 242
             Top = 14
-            Width = 140
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4238,9 +4238,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             Font.Style = [fsBold]
           end
           object RLDraw103: TRLDraw
-            Left = 147
+            Left = 122
             Top = 14
-            Width = 140
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4251,7 +4251,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
           object RLDraw101: TRLDraw
             Left = 5
             Top = 14
-            Width = 140
+            Width = 115
             Height = 29
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clBlack
@@ -4274,9 +4274,9 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText170: TRLDBText
-            Left = 24
+            Left = 12
             Top = 28
-            Width = 117
+            Width = 102
             Height = 14
             Alignment = taRightJustify
             DataField = 'TOTALICMSTOTVPROD'
@@ -4297,7 +4297,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLLabel139: TRLLabel
-            Left = 150
+            Left = 137
             Top = 16
             Width = 60
             Height = 11
@@ -4311,7 +4311,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText171: TRLDBText
-            Left = 150
+            Left = 137
             Top = 28
             Width = 85
             Height = 14
@@ -4321,7 +4321,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataSource = src_cabecalho
           end
           object RLLabel140: TRLLabel
-            Left = 293
+            Left = 245
             Top = 16
             Width = 66
             Height = 11
@@ -4335,7 +4335,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText172: TRLDBText
-            Left = 293
+            Left = 245
             Top = 28
             Width = 110
             Height = 14
@@ -4344,7 +4344,7 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             DataSource = src_cabecalho
           end
           object RLLabel141: TRLLabel
-            Left = 436
+            Left = 375
             Top = 16
             Width = 41
             Height = 11
@@ -4358,21 +4358,21 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText173: TRLDBText
-            Left = 437
+            Left = 373
             Top = 28
-            Width = 116
+            Width = 100
             Height = 14
             Alignment = taRightJustify
             DataField = 'TOTALICMSTOTVDESC'
             DataSource = src_cabecalho
           end
           object RLLabel142: TRLLabel
-            Left = 587
+            Left = 505
             Top = 15
-            Width = 114
+            Width = 67
             Height = 11
             HelpType = htKeyword
-            Caption = 'Outras Depesas/Acessorios'
+            Caption = 'Outras Des/Acessorios'
             Font.Charset = ANSI_CHARSET
             Font.Color = clBlack
             Font.Height = -9
@@ -4381,17 +4381,17 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText174: TRLDBText
-            Left = 581
+            Left = 484
             Top = 27
-            Width = 125
+            Width = 96
             Height = 14
             Alignment = taRightJustify
             DataField = 'TOTALICMSTOTVOUTRO'
             DataSource = src_cabecalho
           end
           object RLLabel144: TRLLabel
-            Left = 7
-            Top = 48
+            Left = 604
+            Top = 16
             Width = 80
             Height = 11
             HelpType = htKeyword
@@ -4404,8 +4404,8 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
             ParentFont = False
           end
           object RLDBText176: TRLDBText
-            Left = 42
-            Top = 60
+            Left = 606
+            Top = 28
             Width = 102
             Height = 14
             Alignment = taRightJustify
@@ -4415,13 +4415,14 @@ object Frm_NFE_Impressao: TFrm_NFE_Impressao
         end
         object RLBand_issqn: TRLBand
           Left = 38
-          Top = 639
+          Top = 604
           Width = 718
           Height = 54
           BandType = btColumnHeader
           Color = clWhite
           ParentColor = False
           Transparent = False
+          Visible = False
           object RLDraw66: TRLDraw
             Left = 0
             Top = 14

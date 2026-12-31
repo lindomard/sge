@@ -518,6 +518,9 @@ object Frm_Compras_Orc_GerarOrcVendas: TFrm_Compras_Orc_GerarOrcVendas
     object cds_aliquotasal_cbs: TFloatField
       FieldName = 'al_cbs'
     end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
+    end
   end
   object tb_ped02_pre: TClientDataSet
     Aggregates = <>
@@ -775,6 +778,9 @@ object Frm_Compras_Orc_GerarOrcVendas: TFrm_Compras_Orc_GerarOrcVendas
     end
     object tb_ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
+    end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
     end
   end
 end

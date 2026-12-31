@@ -88,11 +88,14 @@ If DM4.Tb_UsrCODUSR.AsInteger=ValInt(MCODUSR.Text) then
       DM4.Tb_UsrSENHA.Value:=Crip(Trim(edt_senha.Text),DM4.Tb_UsrCODUSR.AsInteger);
       DM4.Tb_Usr.Post;
       fGerarSenhaGenesis(DM4.Tb_UsrCODUSR.AsInteger,trim(edt_senha.Text));
+      fFalvarSenhaUsuario(DM4.Tb_UsrCODUSR.AsInteger, trim(edt_senha.Text));
 
       if trim(DM4.Tb_UsrSENHA.Value)='' then
          fmensagem('Erro ao gravar a Senha',0,['0'],0)
       else
          fmensagem('Senha Gravada!',0,['0'],0);
+
+
       MCODUSR.Text:='';
       Edit2.Text:='';
       edt_senha.Text:='';

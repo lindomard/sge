@@ -1033,6 +1033,9 @@ object Frm_PedidoEletronico: TFrm_PedidoEletronico
     object tb_ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
     end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
   end
   object cds_aliquotas: TClientDataSet
     Aggregates = <>
@@ -1159,6 +1162,9 @@ object Frm_PedidoEletronico: TFrm_PedidoEletronico
     end
     object cds_aliquotasal_ibs_mun: TFloatField
       FieldName = 'al_ibs_mun'
+    end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
     end
   end
   object Timer_fatauto: TTimer

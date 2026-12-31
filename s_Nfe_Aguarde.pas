@@ -153,6 +153,7 @@ type
 
 
 
+
   public
     { Public declarations }
 
@@ -1146,7 +1147,7 @@ fSalvarTextoparaArquivo2(murl);
 fSalvarTextoparaArquivo2(lParams.Text);
 fSalvarTextoparaArquivo3(lParams.Text);
 
-ANomePDF:='NFS0711.PDF';
+  ANomePDF:='NFS0711.PDF';
   LCaminhoFinal := ExtractFilePath(ParamStr(0)) + ANomePDF;
   LArquivoTemp := ExtractFilePath(ParamStr(0)) + 'temp_resposta.json';
 
@@ -1216,17 +1217,19 @@ try
     DecodeStream(LStreamBase64, LStreamPDF);
 
     // Salva o PDF final na raiz do projeto
-    if fTamanhoArq(LCaminhoFinal)>0 then
+//    if fTamanhoArq(LCaminhoFinal)>0 then
        begin
        LStreamPDF.SaveToFile(LCaminhoFinal);
        fExecutarArquivo(LCaminhoFinal)
        end
+{
     else
        begin
        MessageDlg('Nao Foi Possivel Baixar o PDF da nota '+ IntToStr(mNFEretorno.mentra_numnf),mtWarning,[mbOk],0);
        result:=false;
 
        end;
+}       
 
   finally
     LStreamOriginal.Free;
@@ -1241,6 +1244,7 @@ try
 close;
 
 end;
+
 
 
 

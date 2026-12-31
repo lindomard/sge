@@ -119,7 +119,7 @@ Query1.SQL.Add('   P2CODPRO AS CODPRO,                   ');
 Query1.SQL.Add('   PDNOME AS NOME,                       ');
 Query1.SQL.Add('   PDUND  AS UND,                        ');
 Query1.SQL.Add('   PDMARCA AS MARCA,                     ');
-Query1.SQL.Add('   max(P2COMPLEMENTO) AS MODELO,    ');
+Query1.SQL.Add('   P2COMPLEMENTO AS MODELO,    ');
 Query1.SQL.Add('   case                                  ');
 Query1.SQL.Add('     when P1FORMACE = 1                  ');
 Query1.SQL.Add('       then max(P2QTD)                   ');

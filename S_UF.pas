@@ -293,6 +293,16 @@ type
     bbExpDifal: TBitBtn;
     bbExpTipoPedido: TBitBtn;
     bbExpCadUf: TBitBtn;
+    Label57: TLabel;
+    DBE_PIS_ALIQA: TDBEdit;
+    DBE_PIS_ALIQb: TDBEdit;
+    DBE_PIS_ALIQC: TDBEdit;
+    DBE_PIS_ALIQD: TDBEdit;
+    DBE_PIS_ALIQE: TDBEdit;
+    DBE_PIS_ALIQF: TDBEdit;
+    DBE_PIS_ALIQG: TDBEdit;
+    DBE_PIS_ALIQH: TDBEdit;
+    DBE_PIS_ALIQI: TDBEdit;
     procedure BBnAtuClick(Sender: TObject);
     procedure INCLUIRClick(Sender: TObject);
     procedure DBEdit1Exit(Sender: TObject);

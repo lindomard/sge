@@ -677,8 +677,8 @@ object Frm_Fatur_OrcGrupo: TFrm_Fatur_OrcGrupo
       Caption = 'Relatorio'
       ImageIndex = 1
       object RLReport1: TRLReport
-        Left = -11
-        Top = -254
+        Left = -27
+        Top = -150
         Width = 794
         Height = 1123
         Borders.Sides = sdCustom

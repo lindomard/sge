@@ -191,6 +191,8 @@ type
     tb_ped02_preP2IBS_UF_ALIQ: TFloatField;
     f: TFloatField;
     tb_ped02_preP2NRECEITUARIO: TStringField;
+    cds_aliquotasal_is: TFloatField;
+    tb_ped02_preP2IS_ALIQ: TFloatField;
     procedure DBGrid_cabDblClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);

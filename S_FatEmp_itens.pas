@@ -387,6 +387,8 @@ type
     tb_ped02_preP2IBS_UF_ALIQ: TFloatField;
     tb_ped02_preP2IBS_MUN_ALIQ: TFloatField;
     tb_ped02_preP2NRECEITUARIO: TStringField;
+    cds_aliquotasal_is: TFloatField;
+    tb_ped02_preP2IS_ALIQ: TFloatField;
     procedure BBSAIRClick(Sender: TObject);
     procedure CODCLIKeyPress(Sender: TObject; var Key: Char);
     procedure CODCLIExit(Sender: TObject);

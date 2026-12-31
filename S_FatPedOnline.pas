@@ -195,6 +195,8 @@ type
     tb_ped02_preP2IBS_MUN_ALIQ: TFloatField;
     tb_ped02_preP2NRECEITUARIO: TStringField;
     cds_cabP1FPGTO: TFloatField;
+    cds_aliquotasal_is: TFloatField;
+    tb_ped02_preP2IS_ALIQ: TFloatField;
     procedure DBGrid_cabDblClick(Sender: TObject);
     procedure Qry_ItensCalcFields(DataSet: TDataSet);
     procedure FormCreate(Sender: TObject);

@@ -245,6 +245,8 @@ type
     edt_natfp_vda: TEdit;
     cb_fp_vda_evalido: TCheckBox;
     bbSalvarPadrao: TBitBtn;
+    cds_aliquotasal_is: TFloatField;
+    tb_ped02_preP2IS_ALIQ: TFloatField;
     procedure FormCreate(Sender: TObject);
     procedure BBSAIRClick(Sender: TObject);
     procedure DATAExit(Sender: TObject);

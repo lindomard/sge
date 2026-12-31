@@ -1798,7 +1798,7 @@ else if (Tb_PedP1NFCE_TPEMIS.AsInteger=9) and (trim(Tb_PedP1NFCE_NPROT.AsString)
    DBGrid1.Canvas.Brush.Color:=st_NFCE_contigencia.Brush.color;
    DBGrid1.DefaultDrawColumnCell(Rect,DataCol,Column,State);
    end
-else if (Tb_PedP1NFCE_NUMERO.AsFloat>0) and ((Tb_PedP1NFCE_NPROT.AsString)='') then
+else if (Tb_PedP1NFCE_NUMERO.AsFloat>0) and ((Tb_PedP1NFCE_NPROT.AsString)='') and (Tb_PedP1CODEMP.AsInteger<100) then
    begin
    DBGrid1.Canvas.Brush.Color:=ST_NFCE_com_erros.Brush.color;
    DBGrid1.DefaultDrawColumnCell(Rect,DataCol,Column,State);

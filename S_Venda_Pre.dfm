@@ -2138,7 +2138,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
             object Label32: TLabel
               Left = 1
               Top = 1
-              Width = 735
+              Width = 129
               Height = 13
               Align = alTop
               Alignment = taCenter
@@ -2311,7 +2311,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
               Top = 19
               Width = 456
               Height = 21
-              ItemHeight = 0
+              ItemHeight = 13
               MaxLength = 254
               TabOrder = 1
               OnChange = edt_tpc_tipos_cortesChange
@@ -4770,6 +4770,11 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
               Expanded = False
               FieldName = 'al_ibs_uf'
               Visible = True
+            end
+            item
+              Expanded = False
+              FieldName = 'al_is'
+              Visible = True
             end>
         end
       end
@@ -5566,7 +5571,7 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
             Top = 32
             Width = 150
             Height = 21
-            ItemHeight = 0
+            ItemHeight = 13
             TabOrder = 0
             OnClick = cb_impressoraClick
           end
@@ -9303,6 +9308,10 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
     object cds_aliquotasal_ibs_uf: TFloatField
       FieldName = 'al_ibs_uf'
     end
+    object cds_aliquotasal_is: TFloatField
+      DisplayLabel = '% IS'
+      FieldName = 'al_is'
+    end
   end
   object Tb_FP_pre: TQuery
     CachedUpdates = True
@@ -10006,6 +10015,15 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
     end
     object Tb_Ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
+    end
+    object Tb_Ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
+    object Tb_Ped02_preP2IS_VALOR: TFloatField
+      FieldName = 'P2IS_VALOR'
+    end
+    object Tb_Ped02_preP2IS_BC: TFloatField
+      FieldName = 'P2IS_BC'
     end
   end
   object U_Ped02_pre: TUpdateSQL
@@ -11267,9 +11285,12 @@ object Frm_Venda_Pre: TFrm_Venda_Pre
       FieldName = 'P2CODCLASSTRIB'
       Size = 6
     end
+    object Qr_itens_pedoriP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
   end
   object U_itens_pedori: TUpdateSQL
-    Left = 318
+    Left = 302
     Top = 201
   end
   object Timer_alteracao: TTimer

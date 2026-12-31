@@ -2324,7 +2324,7 @@ object Frm_Lic2: TFrm_Lic2
               Left = 0
               Top = 16
               Width = 718
-              Height = 23
+              Height = 18
               AutoSize = True
               Borders.Sides = sdCustom
               Borders.DrawLeft = False
@@ -2547,7 +2547,7 @@ object Frm_Lic2: TFrm_Lic2
                 Left = 168
                 Top = 0
                 Width = 233
-                Height = 23
+                Height = 18
                 DataField = 'LC2_DESCCOMP'
                 DataSource = Src_LC2
                 Font.Charset = DEFAULT_CHARSET
@@ -2561,7 +2561,7 @@ object Frm_Lic2: TFrm_Lic2
             end
             object RLBand_detExt01: TRLBand
               Left = 0
-              Top = 39
+              Top = 34
               Width = 718
               Height = 12
               AutoSize = True
@@ -2596,7 +2596,7 @@ object Frm_Lic2: TFrm_Lic2
             end
             object RLBand_detExt02: TRLBand
               Left = 0
-              Top = 51
+              Top = 46
               Width = 718
               Height = 16
               Borders.Sides = sdCustom
@@ -2670,7 +2670,7 @@ object Frm_Lic2: TFrm_Lic2
             end
             object rlbandtotgru_avista: TRLBand
               Left = 0
-              Top = 67
+              Top = 62
               Width = 718
               Height = 35
               BandType = btSummary
@@ -2720,7 +2720,7 @@ object Frm_Lic2: TFrm_Lic2
             end
             object rlbandtotgru_aprazo: TRLBand
               Left = 0
-              Top = 102
+              Top = 97
               Width = 718
               Height = 35
               BandType = btSummary
@@ -3354,7 +3354,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RLBand6: TRLBand
           Left = 39
-          Top = 630
+          Top = 625
           Width = 716
           Height = 1
           BandType = btSummary
@@ -3954,7 +3954,7 @@ object Frm_Lic2: TFrm_Lic2
           Left = 39
           Top = 334
           Width = 716
-          Height = 23
+          Height = 18
           AutoSize = True
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
@@ -4091,7 +4091,7 @@ object Frm_Lic2: TFrm_Lic2
             Left = 154
             Top = 0
             Width = 313
-            Height = 23
+            Height = 18
             DataField = 'LC2_DESCCOMP'
             DataSource = Src_Lic02
             Font.Charset = DEFAULT_CHARSET
@@ -4105,7 +4105,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RLBand5: TRLBand
           Left = 39
-          Top = 357
+          Top = 352
           Width = 716
           Height = 23
           BandType = btSummary
@@ -4137,7 +4137,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RLBand1: TRLBand
           Left = 39
-          Top = 380
+          Top = 375
           Width = 716
           Height = 46
           BandType = btSummary
@@ -4169,7 +4169,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_TOPO: TRLBand
           Left = 39
-          Top = 426
+          Top = 421
           Width = 716
           Height = 24
           BandType = btSummary
@@ -4193,7 +4193,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN1: TRLBand
           Left = 39
-          Top = 450
+          Top = 445
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4210,7 +4210,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN9: TRLBand
           Left = 39
-          Top = 594
+          Top = 589
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4227,7 +4227,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN8: TRLBand
           Left = 39
-          Top = 576
+          Top = 571
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4244,7 +4244,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN7: TRLBand
           Left = 39
-          Top = 558
+          Top = 553
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4261,7 +4261,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN6: TRLBand
           Left = 39
-          Top = 540
+          Top = 535
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4278,7 +4278,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN5: TRLBand
           Left = 39
-          Top = 522
+          Top = 517
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4295,7 +4295,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN4: TRLBand
           Left = 39
-          Top = 504
+          Top = 499
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4312,7 +4312,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN3: TRLBand
           Left = 39
-          Top = 486
+          Top = 481
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4329,7 +4329,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN2: TRLBand
           Left = 39
-          Top = 468
+          Top = 463
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4346,7 +4346,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_LN10: TRLBand
           Left = 39
-          Top = 612
+          Top = 607
           Width = 716
           Height = 18
           BandType = btSummary
@@ -4363,7 +4363,7 @@ object Frm_Lic2: TFrm_Lic2
         end
         object RL_DEC_DATA: TRLBand
           Left = 39
-          Top = 631
+          Top = 626
           Width = 716
           Height = 43
           BandType = btSummary
@@ -6088,6 +6088,9 @@ object Frm_Lic2: TFrm_Lic2
     object tb_ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
     end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
+    end
   end
   object Tb_LC1: TQuery
     CachedUpdates = True
@@ -7032,6 +7035,9 @@ object Frm_Lic2: TFrm_Lic2
     end
     object cds_aliquotasal_ibs_mun: TFloatField
       FieldName = 'al_ibs_mun'
+    end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
     end
   end
   object Src_LC_imagem: TDataSource

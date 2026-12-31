@@ -1334,8 +1334,9 @@ object Frm_Cont_Serv: TFrm_Cont_Serv
       Size = 3
     end
     object tb_ped02s_preP2SCODCLASSTRIB: TStringField
+      DisplayWidth = 6
       FieldName = 'P2SCODCLASSTRIB'
-      Size = 3
+      Size = 6
     end
     object tb_ped02s_preP2SCBS_ALIQ: TFloatField
       FieldName = 'P2SCBS_ALIQ'
@@ -1547,6 +1548,9 @@ object Frm_Cont_Serv: TFrm_Cont_Serv
     end
     object cds_aliquotasal_cbs: TFloatField
       FieldName = 'al_cbs'
+    end
+    object cds_aliquotasal_is: TFloatField
+      FieldName = 'al_is'
     end
   end
   object cds_chave_fat: TClientDataSet

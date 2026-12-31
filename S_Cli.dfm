@@ -82,6 +82,7 @@ inherited Frm_Cli: TFrm_Cli
     Top = 71
     Width = 799
     Height = 426
+    ActivePage = tab_dadfiscal
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label1: TLabel
@@ -4292,8 +4293,8 @@ inherited Frm_Cli: TFrm_Cli
       Enabled = False
       ImageIndex = 2
       object Label58: TLabel
-        Left = 663
-        Top = 83
+        Left = 692
+        Top = 82
         Width = 54
         Height = 13
         Caption = 'Al'#237' d'#233'b ST:'
@@ -4348,7 +4349,7 @@ inherited Frm_Cli: TFrm_Cli
         ParentFont = False
       end
       object Label138: TLabel
-        Left = 472
+        Left = 529
         Top = 83
         Width = 41
         Height = 13
@@ -4597,18 +4598,18 @@ inherited Frm_Cli: TFrm_Cli
         end
       end
       object GB_LIMINAR: TGroupBox
-        Left = 474
+        Left = 528
         Top = 23
-        Width = 309
+        Width = 254
         Height = 55
         Caption = 'Liminar para Destaque de ICMS:'
         Ctl3D = False
         ParentCtl3D = False
         TabOrder = 2
         object DBEdit89: TDBEdit
-          Left = 9
+          Left = 5
           Top = 15
-          Width = 337
+          Width = 242
           Height = 19
           Ctl3D = False
           DataField = 'CLIM1'
@@ -4618,9 +4619,9 @@ inherited Frm_Cli: TFrm_Cli
           OnKeyPress = db_razaoKeyPress
         end
         object DBEdit90: TDBEdit
-          Left = 9
+          Left = 3
           Top = 33
-          Width = 337
+          Width = 244
           Height = 19
           Ctl3D = False
           DataField = 'CLIM2'
@@ -4631,9 +4632,9 @@ inherited Frm_Cli: TFrm_Cli
         end
       end
       object DBE_ALIQDEB: TDBEdit
-        Left = 723
+        Left = 749
         Top = 79
-        Width = 60
+        Width = 34
         Height = 19
         Ctl3D = False
         DataField = 'CALIQDEB'
@@ -4644,10 +4645,10 @@ inherited Frm_Cli: TFrm_Cli
         OnKeyPress = DBE_CALIQAKeyPress
       end
       object gb_obs: TGroupBox
-        Left = 473
+        Left = 528
         Top = 110
-        Width = 317
-        Height = 107
+        Width = 257
+        Height = 108
         Caption = 'Observa'#231#245'es:'
         Ctl3D = False
         ParentCtl3D = False
@@ -4655,7 +4656,7 @@ inherited Frm_Cli: TFrm_Cli
         object DBEdit57: TDBEdit
           Left = 3
           Top = 13
-          Width = 310
+          Width = 250
           Height = 19
           Ctl3D = False
           DataField = 'COBS01'
@@ -4672,7 +4673,7 @@ inherited Frm_Cli: TFrm_Cli
         object DBEdit58: TDBEdit
           Left = 3
           Top = 31
-          Width = 310
+          Width = 250
           Height = 19
           Ctl3D = False
           DataField = 'COBS02'
@@ -4689,7 +4690,7 @@ inherited Frm_Cli: TFrm_Cli
         object DBEdit59: TDBEdit
           Left = 3
           Top = 48
-          Width = 310
+          Width = 250
           Height = 19
           Ctl3D = False
           DataField = 'COBS03'
@@ -4706,7 +4707,7 @@ inherited Frm_Cli: TFrm_Cli
         object DBEdit60: TDBEdit
           Left = 3
           Top = 66
-          Width = 310
+          Width = 250
           Height = 19
           Ctl3D = False
           DataField = 'COBS04'
@@ -4723,7 +4724,7 @@ inherited Frm_Cli: TFrm_Cli
         object DBEdit2: TDBEdit
           Left = 3
           Top = 84
-          Width = 310
+          Width = 250
           Height = 19
           Ctl3D = False
           DataField = 'COBS05'
@@ -4800,7 +4801,7 @@ inherited Frm_Cli: TFrm_Cli
       object gb_aliquota: TGroupBox
         Left = 245
         Top = 23
-        Width = 221
+        Width = 272
         Height = 206
         Caption = 'Al'#237'q Icms,CBS e IBS'
         Ctl3D = False
@@ -4903,6 +4904,13 @@ inherited Frm_Cli: TFrm_Cli
           Width = 52
           Height = 13
           Caption = '% IBS Mun'
+        end
+        object Label133: TLabel
+          Left = 228
+          Top = 16
+          Width = 21
+          Height = 13
+          Caption = '% IS'
         end
         object DBE_CALIQA: TDBEdit
           Left = 25
@@ -5336,9 +5344,117 @@ inherited Frm_Cli: TFrm_Cli
           TabOrder = 35
           OnKeyPress = DBE_CALIQAKeyPress
         end
+        object DBE_CIS_ALIQA: TDBEdit
+          Left = 209
+          Top = 34
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQA'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 36
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQB: TDBEdit
+          Left = 209
+          Top = 52
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQB'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 37
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQC: TDBEdit
+          Left = 209
+          Top = 70
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQC'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 38
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQD: TDBEdit
+          Left = 209
+          Top = 88
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQD'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 39
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQE: TDBEdit
+          Left = 209
+          Top = 106
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQE'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 40
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQF: TDBEdit
+          Left = 209
+          Top = 124
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQF'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 41
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQG: TDBEdit
+          Left = 209
+          Top = 142
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQG'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 42
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQH: TDBEdit
+          Left = 209
+          Top = 160
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQH'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 43
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
+        object DBE_CIS_ALIQI: TDBEdit
+          Left = 209
+          Top = 177
+          Width = 48
+          Height = 19
+          Ctl3D = False
+          DataField = 'CIS_ALIQI'
+          DataSource = DM1.Src_Cli
+          ParentCtl3D = False
+          TabOrder = 44
+          OnKeyPress = DBE_CALIQAKeyPress
+        end
       end
       object DBE_Status: TDBEdit
-        Left = 513
+        Left = 572
         Top = 80
         Width = 29
         Height = 19
@@ -5350,9 +5466,9 @@ inherited Frm_Cli: TFrm_Cli
         OnKeyPress = DBE_CALIQAKeyPress
       end
       object DBE_nomestatus: TDBEdit
-        Left = 541
+        Left = 601
         Top = 80
-        Width = 113
+        Width = 85
         Height = 19
         TabStop = False
         Ctl3D = False

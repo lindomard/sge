@@ -3854,6 +3854,51 @@ DM1.Tb_CliCALIQG.DisplayFormat      :=mcasas_pct;
 DM1.Tb_CliCALIQH.DisplayFormat      :=mcasas_pct;
 DM1.Tb_CliCALIQI.DisplayFormat      :=mcasas_pct;
 
+
+DM1.Tb_CliCIS_ALIQA.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQB.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQC.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQD.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQE.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQF.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQG.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQH.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIS_ALIQI.DisplayFormat      :=mcasas_pct;
+
+
+DM1.Tb_CliCIBS_ALIQ_UFA.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFB.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFC.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFD.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFE.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFF.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFG.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFH.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_UFI.DisplayFormat      :=mcasas_pct;
+
+
+DM1.Tb_CliCCBS_ALIQA.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQB.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQC.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQD.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQE.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQF.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQG.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQH.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCCBS_ALIQI.DisplayFormat      :=mcasas_pct;
+
+
+DM1.Tb_CliCIBS_ALIQ_MUNA.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNB.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNC.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUND.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNE.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNF.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNG.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNH.DisplayFormat      :=mcasas_pct;
+DM1.Tb_CliCIBS_ALIQ_MUNI.DisplayFormat      :=mcasas_pct;
+
+
 DM1.Tb_CliCIRRF_ALIQ.DisplayFormat :=mcasas_pct;
 DM1.Tb_CliCIRRF_RED.DisplayFormat  :=mcasas_pct;
 DM1.Tb_CliCINSS_ALIQ.DisplayFormat :=mcasas_pct;
@@ -4168,6 +4213,17 @@ DM1.Tb_UFPICMSNF.DisplayFormat      :=mcasas_pct;
 DM1.Tb_UFPICMSNG.DisplayFormat      :=mcasas_pct;
 DM1.Tb_UFPICMSNH.DisplayFormat      :=mcasas_pct;
 DM1.Tb_UFPICMSNI.DisplayFormat      :=mcasas_pct;
+
+
+DM1.Tb_UFPIS_ALIQA.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQB.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQC.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQD.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQE.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQF.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQG.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQH.DisplayFormat      :=mcasas_pct;
+DM1.Tb_UFPIS_ALIQI.DisplayFormat      :=mcasas_pct;
 
 DM1.Tb_UFPREDUTRA.DisplayFormat      :=mcasas_pct;
 DM1.Tb_UFPREDUTRB.DisplayFormat      :=mcasas_pct;

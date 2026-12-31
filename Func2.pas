@@ -1157,7 +1157,7 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                    +' max('+fRedirecionaCSOSN+') as P2CSOSN, max(P2CSOSN_ORI) as P2CSOSN_ORI,max(P2ALIPI) as P2ALIPI,'
                    +'   max(P2PCREDSN) as P2PCREDSN, max(P2VLRICMS_SN) as P2VLRICMS_SN, '
                    +'      P2DTVCTO as P2DTVCTO, P2LOTE AS P2LOTE, P2PCOMAX,P2PROMOCAO, max(P2DESCPR) as P2DESCPR, '
-                   +' P2COMPLEMENTO, '
+                   +' MAX(P2COMPLEMENTO) AS P2COMPLEMENTO, '
                    +' max(PDPRZVAL_DIAS) AS PDPRZVAL_DIAS,max(PDPRZVAL) as PDPRZVAL'
                    +' ,max(PDPRZVAL_ANOS) as  PDPRZVAL_ANOS, '
                    +' ,max(decode(trim(p2nompro_ori),null,pdnome,p2nompro_ori)) as PDNOME, '
@@ -1283,7 +1283,7 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
          DM2.Qr_Cor.SQL.Add('      and PDCODPRO=P2CODPRO ');
  }
 
-      DM2.Qr_Cor.SQL.Add('      group by '+mcinst+iif(mcinst='','', ',')+'P2LOTSEQ,P2CHAVE,P2CODPRO,P2PCOMAX,P2PROMOCAO,P2COMPLEMENTO, '
+      DM2.Qr_Cor.SQL.Add('      group by '+mcinst+iif(mcinst='','', ',')+'P2LOTSEQ,P2CHAVE,P2CODPRO,P2PCOMAX,P2PROMOCAO, '
                          +'      P2DESC1,P2DESC2,P2DESC3, P2DTVCTO,P2LOTE,'
                          +'      P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,PDMARCA,PDREFER,PDNIVEL,PDPMC,PDSECAO,PDLADO,PDPRAT,PDRUA ');
       if pformace=1 then
@@ -1357,7 +1357,9 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                               +'P2ALIPI,P2VALIPI,'
                               +' P2PCREDSN, P2VLRICMS_SN, '
                               +' P2PCOMIS,P2VCOMIS,P2PCOM02,P2VCOM02, '
-                              +'P2CFO,P2CFOSUBECF,P2BASER,P2ICMSR,P2LOTE,P2DTVCTO,P2PCOMAX,P2PROMOCAO, P2DESCPR,P2COMPLEMENTO,'
+                              +'P2CFO,P2CFOSUBECF,P2BASER,P2ICMSR,P2LOTE,P2DTVCTO,P2PCOMAX,P2PROMOCAO, P2DESCPR,'
+                                                 +' P2COMPLEMENTO AS P2COMPLEMENTO, '
+
                               +' decode(trim(p2nompro_ori),null,pdnome,p2nompro_ori) as PDNOME '
                               +' ,P2UND,PDUND,PDNOMCON,PDCODBAR,PDCODTIP,'
                               +' PDREFER, '
@@ -2079,7 +2081,8 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                               +'   max(P2PCREDSN) as P2PCREDSN, '
                               +'   max(P2VLRICMS_SN) as P2VLRICMS_SN, '
                               +'      P2DTVCTO as P2DTVCTO, P2LOTE AS P2LOTE, P2PCOMAX,P2PROMOCAO, max(P2DESCPR) as P2DESCPR, '
-                              +'      P2COMPLEMENTO, '
+                                                 +' MAX(P2COMPLEMENTO) AS P2COMPLEMENTO, '
+
                               +'      max(case when length(P2NOMPRO_ORI)>2 then P2NOMPRO_ORI else PDNOME end) as PDNOME '
                               +' ,P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,PDMARCA,PDREFER,PDNIVEL,'
                               +' max(PDPRZVAL_DIAS) AS PDPRZVAL_DIAS,max(PDPRZVAL) as PDPRZVAL'
@@ -2210,7 +2213,6 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
 
 
             DM2.Qr_Cor.SQL.Add('      group by '+mcinst+iif(mcinst='','', ',')+' P2LOTSEQ,P2CHAVE,P2CODPRO,P2PCOMAX,P2PROMOCAO, '
-                              +'      P2COMPLEMENTO, '
                               +'      P2DESC1,P2DESC2,P2DESC3, P2DTVCTO,P2LOTE,'
                               +'      P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,PDMARCA,PDREFER,PDNIVEL,PDPMC,PDSECAO,PDLADO,PDPRAT,PDRUA');
            if pformace=1 then
@@ -2368,7 +2370,8 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                               +'      P2DESC1,P2DESC2,P2DESC3,max(P2CFO) AS P2CFO,'
                               +'      max(P2CFOSUBECF) as P2CFOSUBECF, '
                               +'      P2DTVCTO,P2PCOMAX,P2PROMOCAO, max(P2DESCPR) as P2DESCPR,'
-                              +'      P2COMPLEMENTO, '
+                           +' MAX(P2COMPLEMENTO) AS P2COMPLEMENTO, '
+
                               +' max(PDPRZVAL_DIAS) AS PDPRZVAL_DIAS,max(PDPRZVAL) as PDPRZVAL'
                               +' ,max(PDPRZVAL_ANOS) as  PDPRZVAL_ANOS,'
                               +'      max(case when length(P2NOMPRO_ORI)>2 then P2NOMPRO_ORI else PDNOME end) as PDNOME ,P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,'
@@ -2485,7 +2488,6 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
 
             DM2.Qr_Cor.Sql.Add('      group by  '+mcinst+iif(mcinst='','', ',')+'P2LOTSEQ,P2CHAVE,P2CODPRO,P2SIT,P2CSOSN_ORI,P2ALIPI, '
                               +'      P2DESC1,P2DESC2,P2DESC3,P2DTVCTO, P2PCOMAX,P2PROMOCAO, '
-                              +'      P2COMPLEMENTO, '
                               +'      P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,PDMARCA,PDREFER,'
                               +'      PDNIVEL,PDPMC,PDCLAS,P2LISTA,P2ALIQ,P2ALIQNR,PDSECAO,PDLADO,PDPRAT,PDRUA ');
             if DM1.Tb_TDVCATCORDEM.Value>=0 Then
@@ -2501,6 +2503,10 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                else
                   DM2.Qr_Cor.SQL.Add(' order by '+mordem[DM1.Tb_TDVCATCORDEM.asinteger]);
                end;
+
+
+//     if codusr=1111 then
+  //       ex_erroSql_Novo(DM2.Qr_Cor,2507,'func2','CADP02');
 
             try
                DM2.Qr_Cor.Open;
@@ -2567,7 +2573,8 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
 
                               +' P2CFO,P2CFOSUBECF, '
                               +'   P2BASER,P2ICMSR,P2LOTE,P2DTVCTO,P2PCOMAX,P2PROMOCAO, P2DESCPR, '
-                              +'   P2COMPLEMENTO, '
+                   +' P2COMPLEMENTO AS P2COMPLEMENTO, '
+
                               +' PDPRZVAL_DIAS AS PDPRZVAL_DIAS,PDPRZVAL as PDPRZVAL'
                               +' ,PDPRZVAL_ANOS as  PDPRZVAL_ANOS,'
                               +'  case when length(P2NOMPRO_ORI)>2 then P2NOMPRO_ORI else PDNOME end as PDNOME ,P2UND,PDUND,PDCODBAR,PDCODTIP,'
@@ -3248,7 +3255,7 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
                               +'      P2DESC1,P2DESC2,P2DESC3, max(P2CFO) AS P2CFO,'
                               +'      max(P2CFOSUBECF) as P2CFOSUBECF, '
                               +'      P2PCOMAX,P2PROMOCAO, max(P2DESCPR) as P2DESCPR, '
-                              +'      P2COMPLEMENTO, '
+                   +' MAX(P2COMPLEMENTO) AS P2COMPLEMENTO, '
                               +' max(PDPRZVAL_DIAS) AS PDPRZVAL_DIAS,max(PDPRZVAL) as PDPRZVAL'
                               +' ,max(PDPRZVAL_ANOS) as  PDPRZVAL_ANOS,'
                               +'      max(PDNOME) as PDNOME,P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,'
@@ -3365,7 +3372,6 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
 
            DM2.Qr_Cor.SQL.Add('      group by '+mcinst+iif(mcinst='','', ',')+'P2LOTSEQ,P2CHAVE,P2CODPRO,P2PRECO,P2SIT,P2CSOSN_ORI,P2ALIPI, '
                                          +'      P2DESC1,P2DESC2,P2DESC3, P2DTVCTO,P2PCOMAX,P2PROMOCAO,'
-                              +'      P2COMPLEMENTO, '
                               +'      P2UND,PDUND,PDCODBAR,PDCODTIP,PDNOME2,'
                               +'      PDMARCA,PDREFER,PDNIVEL,PDPMC,PDCLAS,P2LISTA, '
                    +'  CASE WHEN P2VLRICMS_SN>0 AND P2CSOSN<>'+QuotedStr('900')+' THEN 0 ELSE P2ALIQ END '
@@ -3441,7 +3447,8 @@ if (DM2.Qr_CabP1TIPO.Value>90) and (DM2.Qr_CabP1TIPO.Value<99) then
 
                               +'P2CFO,  P2CFOSUBECF, '
                               +' P2BASER,P2ICMSR,P2LOTE,P2DTVCTO,P2PCOMAX,P2PROMOCAO, P2DESCPR, '
-                              +' P2COMPLEMENTO, '
+                   +' P2COMPLEMENTO AS P2COMPLEMENTO, '
+
                               +' PDPRZVAL_DIAS AS PDPRZVAL_DIAS,PDPRZVAL as PDPRZVAL'
                               +' ,PDPRZVAL_ANOS as  PDPRZVAL_ANOS,'
 
@@ -27709,7 +27716,8 @@ DM2.Qr_Cor.SQL.Add('Select min(P2CODEMP)   as P2CODEMP, '
                   +'      P2DESC1,P2DESC2,P2DESC3,max(P2CFO) AS P2CFO,'
                   +'      max(P2CFOSUBECF) as P2CFOSUBECF, '
                   +'      P2PCOMAX,P2PROMOCAO, max(P2DESCPR) as P2DESCPR, '
-                  +'      P2COMPLEMENTO, '
+                   +' MAX(P2COMPLEMENTO) AS P2COMPLEMENTO, '
+
                   +' max(PDPRZVAL_DIAS) AS PDPRZVAL_DIAS,max(PDPRZVAL) as PDPRZVAL'
                   +' ,max(PDPRZVAL_ANOS) as  PDPRZVAL_ANOS,'
 
@@ -27824,7 +27832,6 @@ DM2.Qr_Cor.Sql.Add(fla_EmpBaixaAlta(1,'CADPRO',' and ',round(pcodemp),'PDCODEMP'
 DM2.Qr_Cor.SQL.Add('      and PDCODPRO=P2CODPRO '
                   +'      group by  '+mcinst+iif(mcinst='','', ',')+'PDMARCA,PDREFER,P2LOTSEQ,P2CHAVE,P2CODPRO,P2PRECO,P2SIT,P2CSOSN,P2CSOSN_ORI,P2ALIPI, '
                   +'      P2DESC1,P2DESC2,P2DESC3, P2DTVCTO,P2PCOMAX,P2PROMOCAO,'
-                  +'      P2COMPLEMENTO, '
                   +'      PDUND,PDCODBAR,PDCODTIP,PDNOME2,'
                   +'      PDNIVEL,PDPMC,PDCLAS,P2LISTA,P2ALIQ,P2ALIQNR,PDSECAO,PDLADO,PDPRAT,PDRUA');
 if (DM2.Qr_CabP1SEPAMB.AsInteger<>1) and (DM1.Tb_TDVCATCORDEM.AsInteger>6)

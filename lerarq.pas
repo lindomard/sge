@@ -675,7 +675,8 @@ function FAtualizaBanco(pTipo: Integer; pNomeTab,pCampo_Empresa,pValor_Campo_Emp
 function FGerarAntes(pTipo: Integer; pNomeTab,pCampo_Empresa,pValor_Campo_Empresa,pCampo_CodNov,pCampo_dathor,pCampo_Usuario,pCampo_Status: String;  pCampos_Chave,pValor_Chave: array of string; pTabela: TDataSet): Integer;
 
 function fBloqDesPedido(pTipo: Integer;pCodemp,pLotSeq,pChave: Real): Boolean;
-function fPed01ExcluiPagamento(pTipo: Integer;pTabela: TDataSet): Boolean;
+function fPed01ExcluiPagamento(pTipo: Integer;pTabela: TDataSet; pExcluirTitulosTabem: boolean): Boolean;
+
 
 function fAjustaAcerto(pLote: Real;pTipoMov: Integer): Boolean;
 function fExcluirPedido(pTipo: Integer;pMotivo:String; PTabela: TDataSet): Boolean;
@@ -777,6 +778,8 @@ function fIncluirCadcliPedeleUsuario: boolean;
 
 function fExisteSequence(pNomeSequence: String): boolean;
 function fExisteCadIndOpIbsCbs(pCodigo: String; pMensagem: boolean; out pNome: String): boolean;
+
+procedure fFalvarSenhaUsuario(pCodUsr: integer; pSenha: String);
 
 function fParametrosAliquotas(pCodCli: Real;
 
@@ -4543,6 +4546,9 @@ for x_teste:=1 to 2 do
 
 //DM2.Tb_UF_TPPED.SQL.SaveToFile(SALVA_NOME('ErroSql\','EX'));
 
+//   ex_erroSql_Novo(DM2.Tb_UF_TPPED,4694,'SGE','CADTPPED');
+
+//if codusr=1111 then
 //   ex_erroSql_Novo(DM2.Tb_UF_TPPED,4694,'SGE','CADTPPED');
 
    try
@@ -16451,7 +16457,7 @@ FreeAndNil(query_exe);
 result:=true;
 end;
 
-function fPed01ExcluiPagamento(pTipo: Integer;pTabela: TDataSet): Boolean;
+function fPed01ExcluiPagamento(pTipo: Integer;pTabela: TDataSet; pExcluirTitulosTabem: boolean): Boolean;
 var
 mtotdup,mtotfp: Real;
 begin
@@ -16509,6 +16515,7 @@ While not pTabela.Eof do
                      +' and FPNUMERO=0'+DM1.Query7.FieldByName('CRNUMERO').AsString
                      +' and FPDESD='+chr(39)+Trim(DM1.Query7.FieldByName('CRDESD').AsString)+chr(39)
                      +' and FPTIPO=0'+DM1.Query7.FieldByName('CRDUP').AsString
+                     +' and FPCODCLI=0'+DM1.Query7.FieldByName('CRCODCLI').AsString
                      +' and FPDTEMIS='+chr(39)+FormatDatetime(fdt, DM1.Query7.FieldByName('CRDTEMIS').Value)+chr(39));
       DM1.Query4.Open;
       if DM1.Query4.Eof then
@@ -16523,11 +16530,13 @@ While not pTabela.Eof do
          end;
       mtotfp :=Arredonda(mtotfp,2);
       mtotdup:=Arredonda(mtotdup,2);
+{
       if mtotdup<>mtotfp then
          begin
          DM1.Query7.Next;
          Continue;
          end;
+}
       DM1.Query4.First;
       While not DM1.Query4.Eof do
          begin
@@ -16597,78 +16606,98 @@ While not pTabela.Eof do
             DM1.Query5.Next;
             end;
 
-         if not flcaddar(8,DM1.Query4.fieldByName('FPDUP_CODEMP').AsInteger,0
-               ,DM1.Query4.fieldByName('FPCODECF').AsInteger,0,
-               DM1.Query4.fieldByName('FPNUMERO').AsString,DM1.Query4.fieldByName('FPDESD').AsString,DM1.Query4.fieldByName('FPTIPO').AsString,DM1.Query4.fieldByName('FPDTEMIS').AsDateTime,'')  then
+         if pExcluirTitulosTabem then
             begin
-            DM1.Query4.Next;
-            Continue;
+            DM1.Query1.Close;
+            DM1.Query1.SQL.Clear;
+            DM1.Query1.SQL.Add('DELETE  '
+                     +'  from CADDAR where '
+                  +iif(DM1.Qr_TID.Locate('TINOME','CADDAR',[]),'',' CRCODEMP=0'+pTabela.FieldbyName('P1CODEMP').AsString+' and ')
+                  +' CRLOTSEQ_CP=0'+pTabela.FieldbyName('P1LOTSEQ').AsString
+                  +' and CRNPED=0'+pTabela.FieldbyName('P1CHAVE').AsString
+                  +' and CRORDEM=0'+pTabela.FieldbyName('P1ORDEM').AsString);
+
+            try
+               DM1.Query1.ExecSQL;
+               fdm1startCommit;
+            except
+               end;
             end
          else
             begin
-            DM1.Tb_Dar.Edit;
-            DM1.Tb_DarCRCODCTA.Value   :=codcai;
-            DM1.Tb_DarCRNOMCTA.Value   :=pldr_nombco;
-            DM1.Tb_DarCRNOMCC.Value    :=mnomccu;
-            DM1.Tb_DarCRCODCC.Value    :=mcodccu;
-            DM1.Tb_DarCRNATDC.Value    :=mnatdc;
-            DM1.Tb_DarCRNOMDEP.Value   :=mnomdep;
-            DM1.Tb_DarCRCODDEP.Value   :=mcoddep;
-            DM1.Tb_DarCRVALPAG.Value:=DM1.Tb_DarCRVALPAG.Value-DM1.Query4.fieldByName('FPVALOR').AsFloat;
-            DM1.Tb_DarCRDESC.Value  :=DM1.Tb_DarCRDESC.Value  -DM1.Query4.fieldByName('FPDESC').AsFloat;
-            DM1.Tb_DarCRJUROS.Value :=DM1.Tb_DarCRJUROS.Value -DM1.Query4.fieldByName('FPJUROS').AsFloat;
-            if DM1.Tb_DarCRVALPAG.Value<0 then
-               DM1.Tb_DarCRVALPAG.Value:=0;
-            if DM1.Tb_DarCRDESC.Value<0 then
-               DM1.Tb_DarCRDESC.Value:=0;
-            if DM1.Tb_DarCRJUROS.Value<0 then
-               DM1.Tb_DarCRJUROS.Value:=0;
-            if DM1.Tb_DarCRVALPAG.Value>0 then
-               DM1.Tb_DarCRSTATUS.Value:=1
+            if not flcaddar(8,DM1.Query4.fieldByName('FPDUP_CODEMP').AsInteger,0
+                  ,DM1.Query4.fieldByName('FPCODECF').AsInteger,0,
+                  DM1.Query4.fieldByName('FPNUMERO').AsString,DM1.Query4.fieldByName('FPDESD').AsString,DM1.Query4.fieldByName('FPTIPO').AsString,DM1.Query4.fieldByName('FPDTEMIS').AsDateTime,'')  then
+               begin
+               DM1.Query4.Next;
+               Continue;
+               end
             else
                begin
-               DM1.Tb_DarCRSTATUS.Value:=0;
-               DM1.Tb_DarCRCODLDR.Value:=0;
-               DM1.Tb_DarCRLOTSEQ_FC.Value:=0;
-               DM1.Tb_DarCRDTPAG.Value :=pdatanula;
-               DM1.Tb_DarCRDTBX.Value  :=pdatanula;
-              end;
-           if not DM1.Tb_LDR.Active then
-              flcadldr(0,0,0,'9999999');
-           DM1.Tb_LDR.Append;
-           DM1.Tb_LDRCODEMP.Value :=DM1.Tb_DarCRCODEMP.Value;
-           DM1.Tb_LDRDATADP.Value :=DM1.Tb_DarCRDTVCTO.Value;
-           DM1.Tb_LDRDATAREF.Value:=DM1.Tb_DarCRDTEMIS.Value;
-           DM1.Tb_LDRVALORP.Value :=DM1.Tb_DarCRVALOR.Value;
-           DM1.Tb_LDRNUMDOC.Value :=DM1.Tb_PargerPCRDOCSIG.Value+FormatFloat('000000',iif(DM1.Tb_PargerPCRDOC.Value=1,DM1.Tb_DarCRNPED.Value,DM1.Tb_DarCRNUMERO.Value))+'-'+DM1.Tb_DarCRDESD.Value;
-           DM1.Tb_LDRSTATUS.Value:=0;
-           DM1.Tb_LDRORIGEM.Value:=03;
-           DM1.Tb_LDRTIPO.Value  :='CL';
-           DM1.Tb_LDRCODIGO.Value:=DM1.Tb_DarCRCODCLI.Value;
-            if DM1.Tb_DarCRNPED.Value>0 then
-               DM1.Tb_LDRLOCDEP.Value:=3
-            else
-               DM1.Tb_LDRLOCDEP.Value:=4;
-            DM1.Tb_LDRDESCMV.Value:=mdesc_mov;
-            DM1.Tb_LDRCODCC.Value :=mcodccu;
-            DM1.Tb_LDRCODDEP.Value:=mcoddep;
-            DM1.Tb_LDRNOMBCO.Value:=pldr_nombco;
-            DM1.Tb_LDRNOMDEP.Value:=mnomdep;
-            DM1.Tb_LDRNOMCCU.Value:=mnomccu;
-            DM1.Tb_LDRNATDC.Value :=mnatdc;
-            DM1.Tb_LDRLOTMOV.Value:=lotmov;
-            if Trim(DM1.Tb_LDRNUMDOC.AsString)<>'' then
-               DM1.Tb_LDRDESCMV.Value:=trim(DM1.Tb_LDRDESCMV.Value)+' No.'+DM1.Tb_LDRNUMDOC.Value
-            else
-               DM1.Tb_LDRDESCMV.Value:=trim(DM1.Tb_LDRDESCMV.Value);
-            DM1.Tb_LDRDESCMV.Value:=Trim(DM1.Tb_LDRDESCMV.Value)+' '+DM1.Tb_LDRNOME.Value;
-            if length(DM1.Tb_LDRDESCMV.Value)>50 then
-               DM1.Tb_LDRDESCMV.Value:=copy(DM1.Tb_LDRDESCMV.Value,1,50);
-            DM1.Tb_LDRDESCMV.Value  :=DM1.Tb_LDRDESCMV.Value;
-            DM1.Tb_LDR.Post;
-            DM1.Tb_DarCRCODLDR.Value:=DM1.Tb_LDRCODLDR.Value;
-            DM1.Tb_Dar.Post;
-            end;
+               DM1.Tb_Dar.Edit;
+               DM1.Tb_DarCRCODCTA.Value   :=codcai;
+               DM1.Tb_DarCRNOMCTA.Value   :=pldr_nombco;
+               DM1.Tb_DarCRNOMCC.Value    :=mnomccu;
+               DM1.Tb_DarCRCODCC.Value    :=mcodccu;
+               DM1.Tb_DarCRNATDC.Value    :=mnatdc;
+               DM1.Tb_DarCRNOMDEP.Value   :=mnomdep;
+               DM1.Tb_DarCRCODDEP.Value   :=mcoddep;
+               DM1.Tb_DarCRVALPAG.Value:=DM1.Tb_DarCRVALPAG.Value-DM1.Query4.fieldByName('FPVALOR').AsFloat;
+               DM1.Tb_DarCRDESC.Value  :=DM1.Tb_DarCRDESC.Value  -DM1.Query4.fieldByName('FPDESC').AsFloat;
+               DM1.Tb_DarCRJUROS.Value :=DM1.Tb_DarCRJUROS.Value -DM1.Query4.fieldByName('FPJUROS').AsFloat;
+               if DM1.Tb_DarCRVALPAG.Value<0 then
+                  DM1.Tb_DarCRVALPAG.Value:=0;
+               if DM1.Tb_DarCRDESC.Value<0 then
+                  DM1.Tb_DarCRDESC.Value:=0;
+               if DM1.Tb_DarCRJUROS.Value<0 then
+                  DM1.Tb_DarCRJUROS.Value:=0;
+               if DM1.Tb_DarCRVALPAG.Value>0 then
+                  DM1.Tb_DarCRSTATUS.Value:=1
+               else
+                  begin
+                  DM1.Tb_DarCRSTATUS.Value:=0;
+                  DM1.Tb_DarCRCODLDR.Value:=0;
+                  DM1.Tb_DarCRLOTSEQ_FC.Value:=0;
+                  DM1.Tb_DarCRDTPAG.Value :=pdatanula;
+                  DM1.Tb_DarCRDTBX.Value  :=pdatanula;
+                 end;
+              if not DM1.Tb_LDR.Active then
+                 flcadldr(0,0,0,'9999999');
+              DM1.Tb_LDR.Append;
+              DM1.Tb_LDRCODEMP.Value :=DM1.Tb_DarCRCODEMP.Value;
+              DM1.Tb_LDRDATADP.Value :=DM1.Tb_DarCRDTVCTO.Value;
+              DM1.Tb_LDRDATAREF.Value:=DM1.Tb_DarCRDTEMIS.Value;
+              DM1.Tb_LDRVALORP.Value :=DM1.Tb_DarCRVALOR.Value;
+              DM1.Tb_LDRNUMDOC.Value :=DM1.Tb_PargerPCRDOCSIG.Value+FormatFloat('000000',iif(DM1.Tb_PargerPCRDOC.Value=1,DM1.Tb_DarCRNPED.Value,DM1.Tb_DarCRNUMERO.Value))+'-'+DM1.Tb_DarCRDESD.Value;
+              DM1.Tb_LDRSTATUS.Value:=0;
+              DM1.Tb_LDRORIGEM.Value:=03;
+              DM1.Tb_LDRTIPO.Value  :='CL';
+              DM1.Tb_LDRCODIGO.Value:=DM1.Tb_DarCRCODCLI.Value;
+               if DM1.Tb_DarCRNPED.Value>0 then
+                  DM1.Tb_LDRLOCDEP.Value:=3
+               else
+                  DM1.Tb_LDRLOCDEP.Value:=4;
+               DM1.Tb_LDRDESCMV.Value:=mdesc_mov;
+               DM1.Tb_LDRCODCC.Value :=mcodccu;
+               DM1.Tb_LDRCODDEP.Value:=mcoddep;
+               DM1.Tb_LDRNOMBCO.Value:=pldr_nombco;
+               DM1.Tb_LDRNOMDEP.Value:=mnomdep;
+               DM1.Tb_LDRNOMCCU.Value:=mnomccu;
+               DM1.Tb_LDRNATDC.Value :=mnatdc;
+               DM1.Tb_LDRLOTMOV.Value:=lotmov;
+               if Trim(DM1.Tb_LDRNUMDOC.AsString)<>'' then
+                  DM1.Tb_LDRDESCMV.Value:=trim(DM1.Tb_LDRDESCMV.Value)+' No.'+DM1.Tb_LDRNUMDOC.Value
+               else
+                  DM1.Tb_LDRDESCMV.Value:=trim(DM1.Tb_LDRDESCMV.Value);
+               DM1.Tb_LDRDESCMV.Value:=Trim(DM1.Tb_LDRDESCMV.Value)+' '+DM1.Tb_LDRNOME.Value;
+               if length(DM1.Tb_LDRDESCMV.Value)>50 then
+                  DM1.Tb_LDRDESCMV.Value:=copy(DM1.Tb_LDRDESCMV.Value,1,50);
+               DM1.Tb_LDRDESCMV.Value  :=DM1.Tb_LDRDESCMV.Value;
+               DM1.Tb_LDR.Post;
+               DM1.Tb_DarCRCODLDR.Value:=DM1.Tb_LDRCODLDR.Value;
+               DM1.Tb_Dar.Post;
+               end;
+            end;   
          DM1.Query4.Next;
          end;
       DM1.Query7.Next;
@@ -26489,7 +26518,7 @@ var
   query_temp: TQuery;
   mAliqIcms : Real;
   mValorParam01, mValorParam02, mValorParam03,mAliqPart_Debito,mAliqPart_Credito,mAliqCombPob : Real;
-  mAliqIbsUf, mAliqIbsMun, mAliqCbs: Real;
+  mAliqIbsUf, mAliqIbsMun, mAliqCbs, mAliqIs: Real;
 
 {
 *******************************************************************************
@@ -26504,7 +26533,7 @@ var
           ,pCfo_SubEcf_Ret,pCfo_SubEcf_Trib,pCfo_SubEcf_Isento,pcfo_servico,pmodBcST: Integer;
           pal_stAliqRed,pal_inss,pal_inss_pred,pal_irrf,pal_irrf_pred,pStAliqRed,pP2CPUFDEST,pP2ICMSUFDEST,pP2ICMSINTER,pDeduzirIcmsBcPisCofins: Real
           ; prequer_pedori: integer;
-          pAliqIbsUf,pAliqIbsMun,pAliqCbs: Real): Boolean;
+          pAliqIbsUf,pAliqIbsMun,pAliqCbs,pAliqIs: Real): Boolean;
 
 
       begin
@@ -26615,6 +26644,9 @@ var
 
       if pAliqCbs <>-1 then
          pAliquotas.fieldbyName('al_cbs').AsFloat:=pAliqCbs;
+
+      if pAliqIs <>-1 then
+         pAliquotas.fieldbyName('al_is').AsFloat:=pAliqIs;
 
       pAliquotas.Post;
 
@@ -26834,6 +26866,7 @@ for y:=0 to 1 do
        mAliqIbsUf :=DM1.Tb_Cli.FieldbyName('CIBS_ALIQ_UF'+chr(64+x)).AsFloat;
        mAliqIbsMun:=DM1.Tb_Cli.FieldbyName('CIBS_ALIQ_MUN'+chr(64+x)).AsFloat;
        mAliqCbs   :=DM1.Tb_Cli.FieldbyName('CCBS_ALIQ'+chr(64+x)).AsFloat;
+       mAliqIs    :=DM1.Tb_Cli.FieldbyName('CIS_ALIQ'+chr(64+x)).AsFloat;
        if (mAliqIbsMun=0) then
            mAliqIbsMun:=DM1.Query1.FieldbyName('LISSQN_ALIQ').AsFloat;
 
@@ -26844,6 +26877,9 @@ for y:=0 to 1 do
 
        if mAliqCbs=0 then
           mAliqCbs:=DM1.Tb_UF.FieldbyName('PCBS_ALIQ'+chr(64+x)).AsFloat;
+
+       if mAliqIs=0 then
+          mAliqIs:=DM1.Tb_UF.FieldbyName('PIS_ALIQ'+chr(64+x)).AsFloat;
 
 
        mAliqPart_Debito       := DM1.Tb_UFPICMSPART_DEB.AsFloat;
@@ -26906,6 +26942,7 @@ for y:=0 to 1 do
                    ,mAliqIbsUf   // ibs uf
                    ,mAliqIbsMun  // ibs mun
                    ,mAliqCbs // cbs
+                   ,mAliqIs
                    );
 
 
@@ -26964,6 +27001,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                    );
           query_uf_st.next;
@@ -27028,6 +27066,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
 
                    );
@@ -27134,6 +27173,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                   end
@@ -27175,6 +27215,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                    end;
@@ -27223,6 +27264,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                   end;
@@ -27271,6 +27313,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                   end;
@@ -27322,6 +27365,7 @@ for y:=0 to 1 do
                    ,-1 // ibs mun
                    ,-1 // cbs
 
+                   ,-1 // is
                 );
                 end
              else
@@ -27362,6 +27406,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                 );
                 end
@@ -27410,6 +27455,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                   end;
@@ -27458,6 +27504,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                      );
                  end;
@@ -27507,6 +27554,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                );
 
@@ -27555,6 +27603,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                );
            end;
@@ -27600,6 +27649,7 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
+                   ,-1 // is
 
                  );
              end;
@@ -27646,7 +27696,8 @@ for y:=0 to 1 do
                    ,-1 // ibs uf
                    ,-1 // ibs mun
                    ,-1 // cbs
-                             
+                   ,-1 // is
+
                  );
              end;
           end;
@@ -40536,5 +40587,25 @@ freeandnil(query_cons);
 
 end;
 
+procedure fFalvarSenhaUsuario(pCodUsr: integer; pSenha: String);
+var
+query_user: tQuery;
+begin
+query_user :=tQuery.create(nil);
+query_user.DatabaseName:=DM1.SG_ASSOC.DatabaseName;
+query_user.sql.add('update cadusr set USR_SENHA_PDV = :SENHA_PDV WHERE CODUSR = : CODUSR ');
+query_user.ParamByName('SENHA_PDV').AsString := Criptografa(pSenha, pCodUsr);
+query_user.ParamByName('CODUSR').AsInteger   := pCodUsr;
+try
+   query_user.ExecSQL;
+   fdm1StartCommit;
+except on e : exception do
+   begin
+   ex_erroSql_Novo(query_user,40604,'SGE','CADUSR');
+   end;
+   end;
+query_user.close;
+FreeAndNil(query_user);
+end;
 
 end.

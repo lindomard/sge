@@ -2570,7 +2570,7 @@ query_atu.SQL.add('MERGE INTO CADUF_TPPED T1 USING ('
             +'      case when ss.ESTADO_EMPRESA=UFTP_UF_NOVO then UFTP_SUBST_CFOP_ISENTO_DENTRO else UFTP_SUBST_CFOP_ISENTO_fora end    '
             +'      )    ');
 
-ex_erroSql_Novo(query_atu,2310,'CADUF_TPPED','CADUF_TPPED');
+//ex_erroSql_Novo(query_atu,2310,'CADUF_TPPED','CADUF_TPPED');
 
 try
    query_atu.ExecSQL;

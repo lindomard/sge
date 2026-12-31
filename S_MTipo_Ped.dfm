@@ -1219,7 +1219,6 @@ object Frm_MTipo_Ped: TFrm_MTipo_Ped
         Width = 369
         Height = 21
         ItemHeight = 13
-        ItemIndex = 1
         TabOrder = 7
         Text = '1 - NF-e normal;'
         Items.Strings = (
@@ -1227,7 +1226,9 @@ object Frm_MTipo_Ped: TFrm_MTipo_Ped
           '1 - NF-e normal;'
           '2 - NF-e complementar;'
           '3 - NF-e de ajuste;'
-          '4 - Devolu'#231#227'o de mercadoria.')
+          '4 - Devolu'#231#227'o de mercadoria.'
+          '5 - Nota de Credito'
+          '6 - Nota de D'#233'bito')
       end
     end
     object TsAliquotas: TTabSheet

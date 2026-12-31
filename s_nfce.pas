@@ -2552,6 +2552,34 @@ try
 except on e : exception do
   ex_erroSql_Novo(query_ped01,35,'func Erro:'+e.Message ,'CADEST');
   end;
+// inicio
+
+query_ped01.close;
+query_ped01.SQL.clear;
+
+
+query_ped01.SQL.add('select P1CODEMP,P1CHAVE,P1LOTSEQ,P1ORDEM,P1NFCE_DATA '
+                    +',P1DATDOC '
+                    +',P1NFCE_NUMERO'
+                    +',P1NFCE_CHV_ACESSO' );
+Query_ped01.SQL.add(',P1CUPOM' );
+Query_ped01.SQL.add(',P1STATUS');
+
+query_ped01.SQL.add(' from CADP01 where P1CODEMP=:CODEMP '
+                    +' and P1CHAVE=:CHAVE '
+                    +' and P1LOTSEQ=:LOTSEQ');
+query_ped01.ParamByName('CODEMP').AsInteger           := pDadosNFCEChvAcesso.pCodEmp;
+query_ped01.ParamByName('CHAVE').AsInteger            := pDadosNFCEChvAcesso.pChave;
+query_ped01.ParamByName('LOTSEQ').AsInteger           := pDadosNFCEChvAcesso.pChaveAno;
+
+try
+   query_ped01.Open;
+except on e : exception do
+   ex_erroSql_Novo(query_ped01,35,'func Erro:'+e.Message ,'CADEST');
+   end;
+
+
+fPed01ExcluiPagamento(0,query_ped01,true);
 query_ped01.close;
 freeandnil(query_ped01);
 

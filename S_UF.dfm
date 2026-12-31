@@ -675,7 +675,7 @@ inherited Frm_UF: TFrm_UF
         Top = 54
         Width = 1068
         Height = 294
-        ActivePage = ts_difal
+        ActivePage = ts_AliqRedut
         Align = alBottom
         Style = tsButtons
         TabOrder = 2
@@ -1324,7 +1324,7 @@ inherited Frm_UF: TFrm_UF
           object gb_icmsnormal: TGroupBox
             Left = 1
             Top = -1
-            Width = 472
+            Width = 535
             Height = 208
             Caption = 'Al'#237'quotas/Redutores p/Produtos Tributados'
             Color = 15132390
@@ -1589,6 +1589,22 @@ inherited Frm_UF: TFrm_UF
               Alignment = taCenter
               AutoSize = False
               Caption = '% IBS'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -11
+              Font.Name = 'MS Sans Serif'
+              Font.Style = [fsBold]
+              ParentFont = False
+              WordWrap = True
+            end
+            object Label57: TLabel
+              Left = 462
+              Top = 15
+              Width = 60
+              Height = 26
+              Alignment = taCenter
+              AutoSize = False
+              Caption = '% IS'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlue
               Font.Height = -11
@@ -2389,9 +2405,141 @@ inherited Frm_UF: TFrm_UF
               ParentCtl3D = False
               TabOrder = 53
             end
+            object DBE_PIS_ALIQA: TDBEdit
+              Left = 458
+              Top = 42
+              Width = 60
+              Height = 19
+              Color = 16776176
+              Ctl3D = False
+              DataField = 'PIS_ALIQA'
+              DataSource = DM1.Src_UF
+              ParentCtl3D = False
+              TabOrder = 54
+            end
+            object DBE_PIS_ALIQb: TDBEdit
+              Left = 458
+              Top = 60
+              Width = 60
+              Height = 19
+              Color = 13828095
+              Ctl3D = False
+              DataField = 'PIS_ALIQB'
+              DataSource = DM1.Src_UF
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -11
+              Font.Name = 'MS Sans Serif'
+              Font.Style = [fsBold]
+              ParentCtl3D = False
+              ParentFont = False
+              TabOrder = 55
+            end
+            object DBE_PIS_ALIQC: TDBEdit
+              Left = 458
+              Top = 78
+              Width = 60
+              Height = 19
+              Color = 16776176
+              Ctl3D = False
+              DataField = 'PIS_ALIQC'
+              DataSource = DM1.Src_UF
+              ParentCtl3D = False
+              TabOrder = 56
+            end
+            object DBE_PIS_ALIQD: TDBEdit
+              Left = 458
+              Top = 96
+              Width = 60
+              Height = 19
+              Color = 13828095
+              Ctl3D = False
+              DataField = 'PIS_ALIQD'
+              DataSource = DM1.Src_UF
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -11
+              Font.Name = 'MS Sans Serif'
+              Font.Style = [fsBold]
+              ParentCtl3D = False
+              ParentFont = False
+              TabOrder = 57
+            end
+            object DBE_PIS_ALIQE: TDBEdit
+              Left = 458
+              Top = 114
+              Width = 60
+              Height = 19
+              Color = 16776176
+              Ctl3D = False
+              DataField = 'PIS_ALIQE'
+              DataSource = DM1.Src_UF
+              ParentCtl3D = False
+              TabOrder = 58
+            end
+            object DBE_PIS_ALIQF: TDBEdit
+              Left = 458
+              Top = 132
+              Width = 60
+              Height = 19
+              Color = 13828095
+              Ctl3D = False
+              DataField = 'PIS_ALIQF'
+              DataSource = DM1.Src_UF
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -11
+              Font.Name = 'MS Sans Serif'
+              Font.Style = [fsBold]
+              ParentCtl3D = False
+              ParentFont = False
+              TabOrder = 59
+            end
+            object DBE_PIS_ALIQG: TDBEdit
+              Left = 458
+              Top = 150
+              Width = 60
+              Height = 19
+              Color = 16776176
+              Ctl3D = False
+              DataField = 'PIS_ALIQF'
+              DataSource = DM1.Src_UF
+              ParentCtl3D = False
+              TabOrder = 60
+            end
+            object DBE_PIS_ALIQH: TDBEdit
+              Left = 458
+              Top = 168
+              Width = 60
+              Height = 19
+              Color = 13828095
+              Ctl3D = False
+              DataField = 'PIS_ALIQH'
+              DataSource = DM1.Src_UF
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -11
+              Font.Name = 'MS Sans Serif'
+              Font.Style = [fsBold]
+              ParentCtl3D = False
+              ParentFont = False
+              TabOrder = 61
+            end
+            object DBE_PIS_ALIQI: TDBEdit
+              Left = 458
+              Top = 186
+              Width = 60
+              Height = 19
+              Color = 16776176
+              Ctl3D = False
+              DataField = 'PIS_ALIQI'
+              DataSource = DM1.Src_UF
+              ParentCtl3D = False
+              TabOrder = 62
+            end
           end
           object gb_aliqSt: TGroupBox
-            Left = 477
+            Left = 538
             Top = 18
             Width = 205
             Height = 55
@@ -2483,7 +2631,7 @@ inherited Frm_UF: TFrm_UF
             end
           end
           object gb_iva: TGroupBox
-            Left = 478
+            Left = 539
             Top = 74
             Width = 204
             Height = 72
@@ -2618,7 +2766,7 @@ inherited Frm_UF: TFrm_UF
             end
           end
           object dbcb_pmc: TDBCheckBox
-            Left = 479
+            Left = 540
             Top = 146
             Width = 203
             Height = 17
@@ -2639,7 +2787,7 @@ inherited Frm_UF: TFrm_UF
             ValueUnchecked = 'N'
           end
           object dbcb_subvlrliq: TDBCheckBox
-            Left = 479
+            Left = 540
             Top = 163
             Width = 207
             Height = 17
@@ -2660,7 +2808,7 @@ inherited Frm_UF: TFrm_UF
             ValueUnchecked = '0'
           end
           object gb_redutst: TGroupBox
-            Left = 688
+            Left = 749
             Top = 18
             Width = 210
             Height = 185

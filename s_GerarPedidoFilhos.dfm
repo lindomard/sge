@@ -780,6 +780,11 @@ object Frm_GerarPedidoFilhos: TFrm_GerarPedidoFilhos
       FieldName = 'al_ibs_uf'
       Calculated = True
     end
+    object cds_aliquotasal_is: TFloatField
+      FieldKind = fkCalculated
+      FieldName = 'al_is'
+      Calculated = True
+    end
   end
   object src_aliquotas: TDataSource
     DataSet = cds_aliquotas
@@ -1021,6 +1026,9 @@ object Frm_GerarPedidoFilhos: TFrm_GerarPedidoFilhos
     end
     object tb_ped02_preP2NRECEITUARIO: TStringField
       FieldName = 'P2NRECEITUARIO'
+    end
+    object tb_ped02_preP2IS_ALIQ: TFloatField
+      FieldName = 'P2IS_ALIQ'
     end
   end
 end

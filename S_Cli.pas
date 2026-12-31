@@ -665,6 +665,16 @@ type
     bbSitCred: TBitBtn;
     Label85: TLabel;
     RxDBComboBox2: TRxDBComboBox;
+    Label133: TLabel;
+    DBE_CIS_ALIQA: TDBEdit;
+    DBE_CIS_ALIQB: TDBEdit;
+    DBE_CIS_ALIQC: TDBEdit;
+    DBE_CIS_ALIQD: TDBEdit;
+    DBE_CIS_ALIQE: TDBEdit;
+    DBE_CIS_ALIQF: TDBEdit;
+    DBE_CIS_ALIQG: TDBEdit;
+    DBE_CIS_ALIQH: TDBEdit;
+    DBE_CIS_ALIQI: TDBEdit;
     procedure BBnAtuClick(Sender: TObject);
     procedure DBEdit1Exit(Sender: TObject);
     procedure db_razaoKeyPress(Sender: TObject; var Key: Char);

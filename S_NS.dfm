@@ -77,7 +77,6 @@ inherited Frm_NS: TFrm_NS
     Top = 63
     Width = 1045
     Height = 407
-    ActivePage = TsNFE
     OnChange = PC1Change
     inherited tsCad: TTabSheet
       object Label2: TLabel
@@ -3943,7 +3942,7 @@ inherited Frm_NS: TFrm_NS
       ''
       ''
       '')
-    Left = 628
+    Left = 620
     Top = 127
     object Query_ocorrenciasORDEM: TFloatField
       FieldName = 'ORDEM'
